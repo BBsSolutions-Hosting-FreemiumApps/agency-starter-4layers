@@ -17,3 +17,6 @@
 # CI, workflows, PR-template en dit CODEOWNERS-bestand zelf
 /.github/                 @[GITHUB-TEAM-NAAM]
 /scripts/                 @[GITHUB-TEAM-NAAM]
+
+# GitHub Pages-documentatie (enige gepubliceerde map op de Pages-site)
+/docs/                    @[GITHUB-TEAM-NAAM]

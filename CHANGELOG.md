@@ -112,3 +112,22 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A: reference-code + tests (bronwijziging in variant conform contract uit `basis-0/content/README.md`)
 - [ ] Variant B (WordPress) — nog geen code in template
 - [ ] Variant C (Next.js / App) — nog geen code in template
+
+## [2026-11-28] - Ronde 6: Pages-overzichtspagina en afscherming interne bronbestanden
+### reden
+- De GitHub Pages-omgeving publiceerde de volledige repo-root: interne bronbestanden (`basis-0/`), validators en variant-code waren publiek URL-bereikbaar, de site was niet `noindex` en de Pages-omgeving was nergens geregistreerd. Dit staat op gespannen voet met `AGENTS.md` (Stap 5 en regels 5-6) en `basis-0/content/README.md` (geen ruwe bron- of meta-JSON op publieke URL's; preview altijd `noindex, nofollow`).
+
+### Toegevoegd
+- `docs/index.html` (nieuw): statische documentatie-overzichtspagina als enige gepubliceerde content — samenvatting van de README-aanlooproute, de actuele status- en variantentabel uit `STATUS.md` (`live_variant: none`; alle varianten `STANDBY`) en een mappenoverzicht met klikbare verwijzingen naar de bestanden op GitHub. `noindex, nofollow` via meta-robots; geen ruwe bron-, meta- of debug-JSON op de pagina. NB: pas in de klantkopie de org/repo-verwijzingen in dit bestand aan.
+- `.github/CODEOWNERS`: `/docs/` toegevoegd als verplicht review-pad (enige gepubliceerde map op de Pages-site).
+
+### Gewijzigd
+- `README.md`: aanlooproute uitgebreid met `docs/` — GitHub Pages publiceert uitsluitend deze map (Pages-source: `main` / `docs`), zodat `basis-0/`, `scripts/` en variant-code niet publiek bereikbaar zijn.
+- `scripts/validate-governance.mjs`: `github.com` toegevoegd aan `ALLOWED_HOSTS` (infrastructuur-host voor klikbare GitHub-verwijzingen in `docs/index.html`; geen klantdomein, dus zonder effect op de DNS-neutraliteitseis voor klantdomeinen).
+
+### Governance-check
+- `basis-0/`, `variant-a-edge/`, `variant-b-wordpress/` en `variant-c-app/` zijn **niet aangeraakt**; `STATUS.md` is **ongewijzigd** (`live_variant: none`, geen live-wissel; 1-Live-regel intact).
+- Handmatige actie na merge (niet via commit te regelen): zet in GitHub Settings, Pages de source om van "Deploy from a branch: `main` / `(root)`" naar "`main` / `/docs`". Daarmee zijn `basis-0/`, `scripts/` en de variant-code niet langer publiek bereikbaar; `docs/index.html` is dan de enige pagina op de Pages-site.
+
+### Sync-status naar varianten
+- [x] Documentatie-sync (template-governance zonder variantimpact; geen codewijziging in `basis-0/` of varianten)
