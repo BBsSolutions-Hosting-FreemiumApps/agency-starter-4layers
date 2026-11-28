@@ -94,3 +94,21 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 ### Sync-status naar varianten
 - [x] Documentatie-sync in README's van Variant A, B en C (generator-verwijzing + debug-authenticatie); geen codewijziging nodig — Basis 0-content ongewijzigd
 - De open vinkjes bij "Initiële setup" en "Ronde 3" betroffen template-governance zonder variantimpact; met bovenstaande documentatie-sync zijn de variant-README's synchroon met Basis 0. In de template is geen live-wissel gepland.
+
+## [2026-11-28] - Ronde 5: Variant A reference-renderer met runtime-afdwinging van het publieke contract
+### reden
+- De audit-synthese wees uit dat `visibility: internal`, de whitelist en de debug/noindex-regels tot dan alleen als proza/CI-check bestonden — er was geen applicatiecode die ze runtime afdwingt (varianten bevatten alleen README's).
+
+### Toegevoegd
+- `variant-a-edge/src/allowlist.mjs`: `toPublicDto()` — expliciete allowlist/DTO (`navigation`, `cta`, `pages` + per veld whitelists); interne keys en onbekende velden worden weggefilterd, missende publieke key → fail-fast.
+- `variant-a-edge/src/guard.mjs`: `assertNoInternalLeak()` — harde blokkade vóór elke response/build (raw + geëscapete vorm); gooit bij lek van interne keys, `"visibility"`-marker of geserialiseerde interne JSON.
+- `variant-a-edge/src/render.mjs` + `html.mjs`: statische renderer (geen client-side JS) die alleen de DTO rendert, guard draait vóór output; debugblok alleen als `debug: true` (nooit in productie).
+- `variant-a-edge/src/server.mjs`: edge-style handler — non-productie krijgt `X-Robots-Tag: noindex, nofollow` op élke response; staging/preview achter HTTP basic auth (`STAGING_USER`/`STAGING_PASS`); `?debug=1` in productie → 404, elders alleen ná auth; routes: pagina-slugs + `/api/pages` (DTO-only), alles else 404; guard-blokkade → 404 zonder body-lek.
+- `variant-a-edge/src/build.mjs` (statische preview-build naar `dist/` met noindex meta + `_headers`), `src/serve.mjs` (lokale preview-server), `package.json`, `.gitignore`.
+- `variant-a-edge/test/` (nieuw, `node --test`, 19 tests): allowlist/DTO-filtering incl. gepoisonde bron, guard-blokkades, server: productie 200 zonder noindex/debug, `?debug=1`→404 in productie, staging 401 zónder auth / 200 mét auth + noindex header én meta, debugblok onderaan, API DTO-only, onbekende routes 404, build-smoke.
+- `.github/workflows/validate.yml`: CI-stap `node --test "variant-a-edge/test/*.test.mjs"` + build-smoke.
+
+### Sync-status naar varianten
+- [x] Variant A: reference-code + tests (bronwijziging in variant conform contract uit `basis-0/content/README.md`)
+- [ ] Variant B (WordPress) — nog geen code in template
+- [ ] Variant C (Next.js / App) — nog geen code in template

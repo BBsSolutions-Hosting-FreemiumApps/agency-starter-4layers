@@ -35,6 +35,11 @@ jobs:
       - name: tokens.css actueel? (gegenereerd uit tokens.json)
         run: node scripts/generate-tokens-css.mjs --check
 
+      - name: Variant A — reference-renderer tests (allowlist/guard/debug/noindex) + build-smoke
+        run: |
+          node --test "variant-a-edge/test/*.test.mjs"
+          node variant-a-edge/src/build.mjs
+
       - name: JSON Schema-validatie van pages.json (ajv, draft 2020-12)
         run: npx -y ajv-cli@5.0.0 validate --spec=draft2020 -s basis-0/content/pages.schema.json -d basis-0/content/pages.json
 
