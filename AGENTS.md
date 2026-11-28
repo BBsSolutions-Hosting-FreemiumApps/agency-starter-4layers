@@ -12,6 +12,8 @@ Werk bij elk project volgens onderstaande vaste structuur en synchronisatieregel
 
 **Migratie van een bestaande site** (WordPress, headless of statisch) naar deze structuur volgt het vaste recept in `MIGRATION.md`: altijd via Basis 0, nooit direct van variant naar variant, en de live bron-site wordt tijdens de migratie uitsluitend gelezen.
 
+**Pages CMS (content-only, optioneel):** de git-based CMS-werkwijze op GitHub + Cloudflare Pages. De klant bewerkt uitsluitend **content en media** via e-mailinvite (inhoud van `basis-0/content/` en media) — nooit tokens, structuur of configuratie; de opbouw van de site en de configuratie (Pages-source, CI, CODEOWNERS) blijven bij de projecteigenaar. Elke contentwijziging door de klant verloopt via een PR die de schema-validatie passeert (`pages.schema.json` + CI-gate `validate.yml`) en een `CHANGELOG.md`-entry krijgt (datum, auteur, reden + sync-checkboxes).
+
 ---
 
 ## 2. Verplichte werkwijze bij elke taak
@@ -21,16 +23,16 @@ Lees vóór elke wijziging welke variant momenteel `LIVE` is en welke op `STANDB
 
 ### Stap 2: Wijzig altijd eerst in Basis 0
 - Gaat het om design tokens (kleuren, fonts, spacing), structuur of algemene teksten? Pas dit **eerst** aan in **Basis 0**.
-- Voeg één korte regel toe aan `CHANGELOG.md` met datum, wat er is gewijzigd en waarom.
+- Voeg één entry toe aan `CHANGELOG.md` met datum, wat er is gewijzigd en waarom — plus auteur en de sync-checkboxes per variant (zie de conventies bovenaan `CHANGELOG.md`).
 
 ### Stap 3: Synchroniseer gericht naar de gevraagde variant(en)
-- **Code-varianten (A en C):** Werk `tokens.json` bij (enige bron — regenereer `tokens.css` daarna met `node scripts/generate-tokens-css.mjs`; CI controleert de sync met `--check`) en gedeelde componenten in de bijbehorende map of Git-branch (`variant-a`, `variant-c`). Houd HTML semantisch en CSS gebaseerd op gedeelde variabelen. **Map vs. branch:** in deze template leven de varianten als mappen in deze repo; in de klantkopie mogen varianten A en C ook als aparte branches (`variant-a`, `variant-c`) worden bijgehouden — `STATUS.md` en `CHANGELOG.md` op `main` blijven daarbij de enige gezaghebbende bron.
+- **Code-varianten (A en C):** Werk `tokens.json` bij (enige bron — regenereer `tokens.css` daarna met `node scripts/generate-tokens-css.mjs`; CI controleert de sync met `--check`) en gedeelde componenten in de bijbehorende map (`variant-a-edge/`, `variant-c-app/`) of Git-branch (`variant-a`, `variant-c`). Houd HTML semantisch en CSS gebaseerd op gedeelde variabelen. **Map vs. branch:** in deze template leven de varianten als mappen in deze repo (`variant-a-edge/`, `variant-c-app/`); in de klantkopie mogen varianten A en C ook als aparte branches (`variant-a`, `variant-c`) worden bijgehouden — `STATUS.md` en `CHANGELOG.md` op `main` blijven daarbij de enige gezaghebbende bron.
 - **WordPress-variant (B):** Pas alleen de betrokken globale stijlen, templates of secties aan op staging/kopie (via CrocoBuilder / Elementor / MCP-workflow met goedkeuring vooraf). Bouw nooit onnodig de hele site opnieuw op.
 
 ### Stap 4: Test op staging vóór live-wissel
 - Controleer na elke sync: desktop/mobiel layout, links, formulieren en console/build-fouten op de staging-URL.
 - Bij een verzoek om van live-variant te wisselen: werk `STATUS.md` bij in één statuscommit — de oude variant op `STANDBY` én de nieuwe op `LIVE` (frontmatter én tabel), atomair en altijd vóór de DNS/routing-mutatie — met daarna verificatie op live en rollback (DNS én status terug naar `rollback_target`) bij falen. Zie het wissel-overzicht in `STATUS.md`.
-- **Goedkeuringspad:** elke live-wissel of DNS-mutatie vereist voorafgaande goedkeuring van de **benoemde approver** — in de klantkopie de projecteigenaar/opdrachtgever of een daarvoor aangestelde beheerder; in de template is nog niemand benoemd (`approved_by: null`). Leg goedkeuring vast in `STATUS.md` (`last_switch.approved_by` + `approval_ref`) én in de wissel-entry in `CHANGELOG.md` (vóór-/nástatus, artefact, approver, routecontrole, rollbackdoel). Zonder vastgelegde goedkeuring geen DNS-mutatie.
+- **Goedkeuringspad:** elke live-wissel of DNS-mutatie vereist voorafgaande goedkeuring van de **benoemde approver** — in de klantkopie de projecteigenaar/opdrachtgever of een daarvoor aangestelde beheerder; in de template is nog niemand benoemd (`approved_by: null`). Leg goedkeuring vast in `STATUS.md` (`last_switch.approved_by` + `approval_ref`) én in de wissel-entry in `CHANGELOG.md` (vóór-/nástatus, artefact, approver, routecontrole, rollbackdoel). Vul bij elke wissel ook `last_switch.built_by` en `last_switch.reviewed_by` in (bouwer en reviewer van de PR/wissel — zie `STATUS.md`). Zonder vastgelegde goedkeuring geen DNS-mutatie.
 
 ### Stap 5: Preview- en publicatiecheck (bij elke deploy naar een publieke URL)
 - Publieke previewpagina's tonen **nooit** ruwe bron-, meta- of debug-JSON prominent in de zichtbare pagina. Renderer-contract: uitsluitend de whitelist `navigation`, `cta` en `pages` uit `basis-0/content/pages.json` wordt gerenderd; elke andere top-level key is verplicht `"visibility": "internal"` en wordt nooit meegerenderd (ook niet in HTML, clientbundles, API-responses of sourcemaps). Zie `basis-0/content/README.md` en `pages.schema.json`.
