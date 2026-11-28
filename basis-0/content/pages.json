@@ -2,9 +2,11 @@
   "meta": {
     "layer": "basis-0",
     "role": "content-source",
+    "visibility": "internal",
+    "render": "nooit op publieke pagina's — alleen intern/bron",
     "language": "nl",
     "brandName": "[Klantnaam]",
-    "domain": "https://www.klantnaam.nl"
+    "domain": "[live-domein]"
   },
   "navigation": {
     "header": [
