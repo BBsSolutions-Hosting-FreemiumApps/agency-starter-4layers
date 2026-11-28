@@ -32,6 +32,9 @@ jobs:
       - name: JSON-syntax, schema-regels, nav-pages-invariant, tokens-drift
         run: node scripts/validate-content.mjs
 
+      - name: tokens.css actueel? (gegenereerd uit tokens.json)
+        run: node scripts/generate-tokens-css.mjs --check
+
       - name: JSON Schema-validatie van pages.json (ajv, draft 2020-12)
         run: npx -y ajv-cli@5.0.0 validate --spec=draft2020 -s basis-0/content/pages.schema.json -d basis-0/content/pages.json
 

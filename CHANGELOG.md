@@ -80,3 +80,17 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [ ] Variant A (Edge / Astro)
 - [ ] Variant B (WordPress)
 - [ ] Variant C (Next.js / App)
+
+## [2026-11-28] - Ronde 4: open restpunten weggewerkt (neutraliteit, generator, debug-auth, definities)
+### Gewijzigd
+- `.github/CODEOWNERS`: de ingevuld echte GitHub-handle (incl. TODO-comment) vervangen door de placeholder `@[GITHUB-TEAM-NAAM]` met invulinstructie — de template blijft neutraal (AGENTS.md regel 7: geen echte GitHub-gebruikers/teams in de template); sluit nu aan bij de claim in de ronde-3-entry en `README.md`.
+- `scripts/generate-tokens-css.mjs` (nieuw): dependency-vrije generator die `tokens.css` uit `tokens.json` genereert, met `--check`-modus (exit 1 bij drift) voor CI. `tokens.css` is na regeneratie byte-identiek — het "gegenereerde artefact" is nu aantoonbaar synchroon met de enige bron.
+- `.github/workflows/validate.yml`: extra CI-stap `node scripts/generate-tokens-css.mjs --check` (tokens-driftpreventie op PR's en pushes naar `main`).
+- `AGENTS.md`: **map vs. branch gedefinieerd** — in de template leven varianten als mappen; in de klantkopie mogen A/C ook als branches (`variant-a`/`variant-c`), met `STATUS.md`/`CHANGELOG.md` op `main` als enige gezaghebbende bron. Tokens-sync vermeldt de generator. Debugweergave op staging nu expliciet `noindex` **én achter authenticatie** (bijv. HTTP basic auth) — `?debug=1` zonder auth is geen afgeschermde weergave.
+- `STATUS.md`: definitie van "synchroon met Basis 0" in het wissel-overzicht stap 1 (`variants.<id>.basis0_commit` ingevuld/gelijk aan de basis-0-commit én geen open sync-vinkje in `CHANGELOG.md`).
+- `basis-0/content/README.md` en de README's van Variant A, B en C: debugregel aangescherpt (staging-debug achter authenticatie) en tokens-bullet verwijst naar de generator.
+- `README.md`: scripts-index vermeldt nu ook de tokens-generator.
+
+### Sync-status naar varianten
+- [x] Documentatie-sync in README's van Variant A, B en C (generator-verwijzing + debug-authenticatie); geen codewijziging nodig — Basis 0-content ongewijzigd
+- De open vinkjes bij "Initiële setup" en "Ronde 3" betroffen template-governance zonder variantimpact; met bovenstaande documentatie-sync zijn de variant-README's synchroon met Basis 0. In de template is geen live-wissel gepland.

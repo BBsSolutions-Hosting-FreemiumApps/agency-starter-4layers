@@ -6,7 +6,7 @@
 Deze variant gebruikte **Astro** of pure **HTML5/CSS/JS** voor een statische, light-weight opzet. De opmaak en structuur zijn gebaseerd op de centrale bron in `basis-0/`.
 
 ## Gebruikte bronnen uit Basis 0
-- **Tokens:** `basis-0/tokens/tokens.json` (enige bron) → `basis-0/tokens/tokens.css` (gegenereerd artefact, niet direct bewerken; CSS custom properties voor kleuren, fonts, spacing, etc.)
+- **Tokens:** `basis-0/tokens/tokens.json` (enige bron) → `basis-0/tokens/tokens.css` (gegenereerd artefact — regenereer met `node scripts/generate-tokens-css.mjs`, niet direct bewerken; CSS custom properties voor kleuren, fonts, spacing, etc.)
 - **Content:** `basis-0/content/pages.json` (structuur en teksten voor alle pagina's; elke `navigation`-slug verwijst naar een bestaande pagina in `pages[]`). Valideer bij elke sync tegen `basis-0/content/pages.schema.json` — daar staan de toegestane `sections[].type`-waarden en verplichte velden.
 
 ## Werkwijze
@@ -18,7 +18,7 @@ Deze variant gebruikte **Astro** of pure **HTML5/CSS/JS** voor een statische, li
 
 ## Preview & debug (publieke pagina's)
 - Render uitsluitend de whitelist `navigation`, `cta` en `pages` uit `basis-0/content/pages.json`; elke andere top-level key met `"visibility": "internal"` (zoals `meta`) wordt **nooit** meegerenderd — in geen enkele payload (HTML, clientbundles, API-responses, sourcemaps). `visibility: internal` is een classificatieveld; de whitelist is de afdwinging. Zie `basis-0/content/README.md`.
-- Geen ruwe bron-, meta- of debug-JSON in de zichtbare pagina. Debug-info (bijv. via `?debug=1`) alleen op staging, `noindex`, in een ingeklapt `<details>`-blok onderaan de pagina — nooit prominent, nooit op live; op de live-omgeving is debug volledig uit en wordt `?debug=1` genegeerd of geeft 404.
+- Geen ruwe bron-, meta- of debug-JSON in de zichtbare pagina. Debug-info (bijv. via `?debug=1`) alleen op staging (`noindex`, achter authenticatie), in een ingeklapt `<details>`-blok onderaan de pagina — nooit prominent, nooit op live; op de live-omgeving is debug volledig uit en wordt `?debug=1` genegeerd of geeft 404.
 
 ## Standaardopzet
 - **Framework:** Astro (statisch) of pure HTML5/CSS/JS

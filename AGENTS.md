@@ -22,7 +22,7 @@ Lees vóór elke wijziging welke variant momenteel `LIVE` is en welke op `STANDB
 - Voeg één korte regel toe aan `CHANGELOG.md` met datum, wat er is gewijzigd en waarom.
 
 ### Stap 3: Synchroniseer gericht naar de gevraagde variant(en)
-- **Code-varianten (A en C):** Werk `tokens.json` bij (enige bron — `tokens.css` is een gegenereerd artefact) en gedeelde componenten in de bijbehorende map of Git-branch (`variant-a`, `variant-c`). Houd HTML semantisch en CSS gebaseerd op gedeelde variabelen.
+- **Code-varianten (A en C):** Werk `tokens.json` bij (enige bron — regenereer `tokens.css` daarna met `node scripts/generate-tokens-css.mjs`; CI controleert de sync met `--check`) en gedeelde componenten in de bijbehorende map of Git-branch (`variant-a`, `variant-c`). Houd HTML semantisch en CSS gebaseerd op gedeelde variabelen. **Map vs. branch:** in deze template leven de varianten als mappen in deze repo; in de klantkopie mogen varianten A en C ook als aparte branches (`variant-a`, `variant-c`) worden bijgehouden — `STATUS.md` en `CHANGELOG.md` op `main` blijven daarbij de enige gezaghebbende bron.
 - **WordPress-variant (B):** Pas alleen de betrokken globale stijlen, templates of secties aan op staging/kopie (via CrocoBuilder / Elementor / MCP-workflow met goedkeuring vooraf). Bouw nooit onnodig de hele site opnieuw op.
 
 ### Stap 4: Test op staging vóór live-wissel
@@ -32,7 +32,7 @@ Lees vóór elke wijziging welke variant momenteel `LIVE` is en welke op `STANDB
 
 ### Stap 5: Preview- en publicatiecheck (bij elke deploy naar een publieke URL)
 - Publieke previewpagina's tonen **nooit** ruwe bron-, meta- of debug-JSON prominent in de zichtbare pagina. Renderer-contract: uitsluitend de whitelist `navigation`, `cta` en `pages` uit `basis-0/content/pages.json` wordt gerenderd; elke andere top-level key is verplicht `"visibility": "internal"` en wordt nooit meegerenderd (ook niet in HTML, clientbundles, API-responses of sourcemaps). Zie `basis-0/content/README.md` en `pages.schema.json`.
-- Technische broninfo (debug-dumps, source-JSON) uitsluitend via een afgeschermde debugweergave (bijv. `?debug=1`), in een ingeklapt `<details>`-blok onderaan de pagina — nooit in de hoofdcontent en nooit op de live-omgeving, waar debug volledig uitstaat en `?debug=1` wordt genegeerd of een 404 geeft.
+- Technische broninfo (debug-dumps, source-JSON) uitsluitend via een afgeschermde debugweergave (bijv. `?debug=1`) op staging — altijd `noindex` én achter authenticatie (bijv. HTTP basic auth) — in een ingeklapt `<details>`-blok onderaan de pagina; nooit in de hoofdcontent en nooit op de live-omgeving, waar debug volledig uitstaat en `?debug=1` wordt genegeerd of een 404 geeft.
 - Elke staging/preview-URL krijgt `noindex, nofollow` (via `<meta name="robots">` of `X-Robots-Tag`), zodat bron- en debugpagina's niet indexeerbaar zijn.
 
 ---
@@ -46,7 +46,7 @@ Lees vóór elke wijziging welke variant momenteel `LIVE` is en welke op `STANDB
    - Welke bestanden/onderdelen zijn gewijzigd
    - Of de `LIVE`-variant nog synchroon loopt met `Basis 0`
    - Of publieke previewpagina's vrij zijn van ruwe bron-, meta- of debug-JSON
-5. **Geen bron- of debuginfo op publieke pagina's:** Renderers (Variant A, B en C) gebruiken uitsluitend de publieke whitelist `navigation`, `cta` en `pages` uit `basis-0/content/pages.json`; elke andere top-level key met `"visibility": "internal"` (in `pages.json`, `tokens.json` en toekomstige bronbestanden) wordt nooit gerenderd. `visibility: internal` is een classificatieveld — de afdwinging zit in de whitelist, niet in het label. Debug/source-dumps alleen via `?debug=1` op een `noindex`-stagingpagina, in een ingeklapt `<details>`-blok onderaan — nooit prominent, nooit op live; op de live-omgeving is debug volledig uit en wordt `?debug=1` genegeerd of geeft 404.
+5. **Geen bron- of debuginfo op publieke pagina's:** Renderers (Variant A, B en C) gebruiken uitsluitend de publieke whitelist `navigation`, `cta` en `pages` uit `basis-0/content/pages.json`; elke andere top-level key met `"visibility": "internal"` (in `pages.json`, `tokens.json` en toekomstige bronbestanden) wordt nooit gerenderd. `visibility: internal` is een classificatieveld — de afdwinging zit in de whitelist, niet in het label. Debug/source-dumps alleen via `?debug=1` op een `noindex`-stagingpagina achter authenticatie, in een ingeklapt `<details>`-blok onderaan — nooit prominent, nooit op live; op de live-omgeving is debug volledig uit en wordt `?debug=1` genegeerd of geeft 404.
 6. **Preview = noindex:** Elke staging/preview-omgeving staat op `noindex, nofollow`. Controleer dit vóór elke deploy van een publieke preview-URL.
 7. **Template blijft neutraal:** De starter-template bevat geen klantspecifieke testdata (geen echte klantnamen, domeinen, GitHub-organisaties of een vooraf ingestelde `LIVE`-variant). Placeholders zoals `[Klantnaam]` worden pas in de klantkopie ingevuld, nooit in de template zelf. Domeinplaceholders zijn altijd DNS-neutraal (`.example`/`.invalid`) zodat ze nooit resolveren.
 

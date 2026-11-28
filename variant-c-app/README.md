@@ -6,7 +6,7 @@
 Deze variant gebruikte **Next.js** (of een alternatieve headless CMS-opzet zoals Sanity + Astro) voor een dynamische, app-achtige ervaring. De opmaak en content zijn gekoppeld aan de centrale bron in `basis-0/`.
 
 ## Gebruikte bronnen uit Basis 0
-- **Tokens:** `basis-0/tokens/tokens.json` (enige bron) → `tokens.css` (gegenereerd artefact, niet direct bewerken) of een Next.js-compatibele vertaling (bijv. via `globals.css` of een design-system module).
+- **Tokens:** `basis-0/tokens/tokens.json` (enige bron) → `tokens.css` (gegenereerd artefact — regenereer met `node scripts/generate-tokens-css.mjs`, niet direct bewerken) of een Next.js-compatibele vertaling (bijv. via `globals.css` of een design-system module).
 - **Content:** `basis-0/content/pages.json` (als databron voor dynamische pagina's; elke `navigation`-slug verwijst naar een bestaande pagina in `pages[]`). Valideer bij elke sync tegen `basis-0/content/pages.schema.json` — daar staan de toegestane `sections[].type`-waarden en verplichte velden.
 
 ## Werkwijze
@@ -18,7 +18,7 @@ Deze variant gebruikte **Next.js** (of een alternatieve headless CMS-opzet zoals
 
 ## Preview & debug (publieke pagina's)
 - Render uitsluitend de whitelist `navigation`, `cta` en `pages` uit `basis-0/content/pages.json`; elke andere top-level key met `"visibility": "internal"` (zoals `meta`) wordt **nooit** meegerenderd — in geen enkele payload (HTML, clientbundles, RSC-data, API-responses, sourcemaps). `visibility: internal` is een classificatieveld; de whitelist is de afdwinging. Zie `basis-0/content/README.md`.
-- Geen ruwe bron-, meta- of debug-JSON in de zichtbare pagina (ook niet via API-routes in de page body). Debug-info (bijv. via `?debug=1`) alleen op staging, `noindex`, in een ingeklapt `<details>`-blok onderaan de pagina — nooit prominent, nooit op live; op de live-omgeving is debug volledig uit en wordt `?debug=1` genegeerd of geeft 404.
+- Geen ruwe bron-, meta- of debug-JSON in de zichtbare pagina (ook niet via API-routes in de page body). Debug-info (bijv. via `?debug=1`) alleen op staging (`noindex`, achter authenticatie), in een ingeklapt `<details>`-blok onderaan de pagina — nooit prominent, nooit op live; op de live-omgeving is debug volledig uit en wordt `?debug=1` genegeerd of geeft 404.
 
 ## Standaardopzet
 - **Framework:** Next.js (App Router)
