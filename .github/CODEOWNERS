@@ -1,18 +1,18 @@
 # CODEOWNERS — verplichte review voor kritieke paden
 # Laatste matchende regel geldt. Zie AGENTS.md (sectie 4, Afdwinging).
 #
-# TODO bij de klantkopie: vervang @[GITHUB-TEAM-NAAM] overal door de echte
+# TODO bij de klantkopie: vervang @BenjaminSmitBBsS overal door de echte
 # GitHub-gebruiker of het echte team (benoemde approver-eigenaar).
 
 # Bron van waarheid — Basis 0 (content, schema's, tokens, Figma-afspraken)
-/basis-0/                 @[GITHUB-TEAM-NAAM]
+/basis-0/                 @BenjaminSmitBBsS
 
 # Governance- en statusdocumenten (1-Live-regel, goedkeuringspad, log)
-/AGENTS.md                @[GITHUB-TEAM-NAAM]
-/STATUS.md                @[GITHUB-TEAM-NAAM]
-/CHANGELOG.md             @[GITHUB-TEAM-NAAM]
-/README.md                @[GITHUB-TEAM-NAAM]
+/AGENTS.md                @BenjaminSmitBBsS
+/STATUS.md                @BenjaminSmitBBsS
+/CHANGELOG.md             @BenjaminSmitBBsS
+/README.md                @BenjaminSmitBBsS
 
 # CI, workflows, PR-template en dit CODEOWNERS-bestand zelf
-/.github/                 @[GITHUB-TEAM-NAAM]
-/scripts/                 @[GITHUB-TEAM-NAAM]
+/.github/                 @BenjaminSmitBBsS
+/scripts/                 @BenjaminSmitBBsS
