@@ -17,9 +17,9 @@ variants:
   a:
     status: standby                    # standby | live
     preview_url: "https://a.klantnaam.example"
-    basis0_commit: null                # laatste gesynchroniseerde basis-0-commit
-    deploy_commit: null                # commit/artefact dat op preview draait
-    test_status: null                  # laatste staging-testuitslag (bijv. "pass 2026-01-01")
+    basis0_commit: "cfbdd837e6eb47934b01dbf4fc5a19370cda91ac"  # laatste gesynchroniseerde basis-0-commit (Ronde 4; Variant A-code synchroon in Ronde 5, commit 91eb1cc)
+    deploy_commit: "n.v.t. (template)" # in de template draait geen preview-deploy — preview_url is een DNS-neutrale placeholder
+    test_status: "pass 2026-11-28 — node --test, 19 tests (Ronde 5, commit 91eb1cc)"  # staging-preview n.v.t. in de template
   b:
     status: standby
     preview_url: "https://staging.klantnaam.example"
@@ -42,7 +42,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 
 - **Live domein (bestemming voor de LIVE-variant):** `https://www.klantnaam.example` (DNS-neutrale placeholder — in te vullen in de klantkopie)
 - **Actieve LIVE-variant:** geen (template) — kies A, B of C bij de eerste livegang
-- **Laatste sync met Basis 0:** n.v.t. (template)
+- **Laatste sync met Basis 0:** Variant A synchroon t/m `cfbdd83` (Ronde 5, tests `pass 2026-11-28` — zie frontmatter); B en C: n.v.t. (template)
 
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
