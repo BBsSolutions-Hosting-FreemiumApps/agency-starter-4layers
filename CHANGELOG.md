@@ -180,3 +180,19 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 
 ### Sync-status naar varianten
 - [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` ongewijzigd)
+## [2026-11-28] - Ronde 10: merge- en PR-regels afgestemd op de bouwfase-automatisering
+### auteur
+- Vibe (regisseur), op besluit van Ben (projecteigenaar), naar aanleiding van de rolverificatie door Devin (28-11-2026).
+
+### reden
+- De projecteigenaar heeft besloten squash-only en branch protection (required reviews + required check Validate) voor deze template niet in te schakelen, omdat dit de geautomatiseerde AI-bouw in de bouwfase frictie geeft. De rolverificatie wees op drift tussen AGENTS.md en de repo-praktijk (niet-squash merges, directe commits op main); de regel is nu aangepast in plaats van de instelling.
+
+### Gewijzigd
+- `AGENTS.md` sectie 4: branch protection en review-verplichting expliciet als advies voor klantkopieën gemarkeerd; voor de template zelf bewust niet ingeschakeld.
+- `AGENTS.md` sectie 5: bouwers leveren bij voorkeur branch + PR, met directe commits op main toegestaan in de bouwfase (één bouwer tegelijk, CHANGELOG-plicht); squash is voorkeur, niet verplicht; de goedkeuringsplicht blijft staan voor DNS-mutaties en live-wissels.
+
+### Governance-check
+- Geen live-wissel: `live_variant: none`; de 1-Live-regel is intact. `basis-0/` en de variant-mappen zijn niet aangeraakt; geen content- of tokens-wijziging; `STATUS.md` ongewijzigd.
+
+### Sync-status naar varianten
+- [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` ongewijzigd)

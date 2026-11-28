@@ -57,7 +57,7 @@ Lees vóór elke wijziging welke variant momenteel `LIVE` is en welke op `STANDB
 ## 4. Afdwinging (CI, CODEOWNERS, PR-gate)
 De regels hierboven worden niet alleen door discipline afgedwongen, maar ook door tooling:
 - **CI:** `.github/workflows/validate.yml` faalt op JSON-parsefouten, `pages.json` die niet aan `pages.schema.json` voldoet, navigatie zonder pagina in `pages[]`, tokens-drift tussen `tokens.json` en `tokens.css`, meer dan één `LIVE`-variant of frontmatter/tabel-drift in `STATUS.md`, hoofddomein als actieve URL bij een `STANDBY`-variant, en resolverende domeinplaceholders. De checks draaien dependency-vrij via `scripts/validate-content.mjs` en `scripts/validate-governance.mjs` (ook lokaal te draaien).
-- **CODEOWNERS:** `.github/CODEOWNERS` wijst owners toe voor `basis-0/`, de governance-docs, `.github/` en `scripts/` — combineer met branch protection op `main` (required reviews + required check `Validate`).
+- **CODEOWNERS:** `.github/CODEOWNERS` wijst owners toe voor `basis-0/`, de governance-docs, `.github/` en `scripts/` — bedoeld voor klantkopieën, alwaar branch protection op `main` (required reviews + required check `Validate`) aan te raden is. Voor deze template zelf zijn branch protection en review-verplichting bewust niet ingeschakeld: de projecteigenaar stuurt de bouw aan en kiest per ronde voor een directe commit of een PR.
 - **PR-gate:** `.github/pull_request_template.md` is de verplichte checklist per PR, inclusief het goedkeurings- en rollbackpad bij live-wissels (Stap 4).
 
 
@@ -70,15 +70,15 @@ GitHub is de bron van waarheid; dit bestand is de hoogste norm voor elke agent d
 - **Regisseur (Vibe):** formuleert de opdracht als GitHub-issue met acceptatiecriteria en definitie van klaar, stuurt alle fasen aan, synthetiseert bevindingen en bereidt de mergebeslissing voor. Bouwt niet zelf zolang een bouwer aan zet is.
 - **Ontwerp- en reviewfase (Antigravity + EGM):** brainstorm en design vóór het bouwen — houdt de volledige context, interviewt de projecteigenaar en schrijft het design-document (geen code); stateless subagents vallen het document koud aan op hiaten, ambiguïteit en implementeerbaarheid. Daarnaast late architectuur- en templatereview.
 - **Onderzoeker / meetende inspecteur (Perplexity, read-only):** vooronderzoek en meetbare bevindingen; meet de preview/live-URL tegen de acceptatiecriteria (echte browser, inclusief 360px). Schrijf- en merge-tools uit.
-- **Bouwers (Mistral Code CLI, Cline, Devin, Antigravity):** leveren branch + PR. Vaste rotatie: Mistral Code CLI als eerste bouwer; Cline voor CrocoBuilder/WordPress-werk; Devin voor afgeronde bouw- en PR-rondes; Antigravity alleen bij nood (is nodig als ontwerp- en reviewtool).
+- **Bouwers (Mistral Code CLI, Cline, Devin, Antigravity):** leveren bij voorkeur branch + PR; in de bouwfase van de template zijn directe commits op `main` ook toegestaan (altijd één bouwer tegelijk en een `CHANGELOG.md`-regel per ronde). Vaste rotatie: Mistral Code CLI als eerste bouwer; Cline voor CrocoBuilder/WordPress-werk; Devin voor afgeronde bouw- en PR-rondes; Antigravity alleen bij nood (is nodig als ontwerp- en reviewtool).
 - **PR-reviewer (Copilot):** reviewt elke PR tegen dit bestand en de PR-checklist (review_on_push uit).
 - **Onafhankelijke auditors (Claude, ChatGPT, DeepSeek — gratis):** audits buiten de bouwlijn.
-- **Eindkeuring en merge (projecteigenaar):** keurt en merged altijd zelf — squash-only; main eerst, daarna readme-sync. Zonder goedkeuring geen merge, DNS-mutatie of live-wissel.
+- **Eindkeuring en merge (projecteigenaar):** keurt en merged PR's zelf; squash is voorkeur, niet verplicht. Gewone bouw- en fixrondes mogen in de bouwfase direct op `main` landen, mits één bouwer tegelijk werkt en de ronde in `CHANGELOG.md` staat. Zonder goedkeuring geen DNS-mutatie of live-wissel. Main eerst, daarna readme-sync.
 
 ### Vaste taakvolgorde per opdracht
 1. De regisseur formuleert het GitHub-issue met acceptatiecriteria en definitie van klaar.
 2. Voorfase op vraagtype: ontwerpvraagstuk → eerst EGM/design-doc; feitelijk vraagstuk → eerst Perplexity. De voorfase levert een design-doc plus harde cijfers, geen wijzigingen.
 3. Audit eerst: de auditronde rapporteert uitsluitend; een fixronde start pas na expliciete goedkeuring van de projecteigenaar.
-4. Bouw: één bouwer tegelijk — nooit twee AI-tools tegelijk op dezelfde repo — levert branch + PR.
+4. Bouw: één bouwer tegelijk — nooit twee AI-tools tegelijk op dezelfde repo — levert bij voorkeur branch + PR; directe commits op `main` zijn in de bouwfase toegestaan.
 5. PR-review (Copilot) en, waar gevraagd, onafhankelijke audit en late architectuurreview (Antigravity/Gemini).
-6. De regisseur synthetiseert alles en bereidt de merge voor; de projecteigenaar keurt en merged (squash-only, main eerst, daarna readme-sync).
+6. De regisseur synthetiseert alles en bereidt de merge voor; de projecteigenaar keurt en merged (squash is voorkeur; main eerst, daarna readme-sync).
