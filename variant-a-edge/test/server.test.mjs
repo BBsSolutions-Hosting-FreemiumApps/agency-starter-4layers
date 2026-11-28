@@ -75,6 +75,46 @@ test('staging: ?debug=1 zónder auth → 401 (debug zit achter authenticatie)', 
   assert.equal(res.status, 401);
 });
 
+// --- fail-closed debug op non-productie ZONDER geconfigureerde authenticatie (HOOG-fix) ---
+test('non-productie zónder STAGING_USER: ?debug=1 → 404 (fail-closed, net als in productie)', async () => {
+  const env = { NODE_ENV: 'staging' }; // geen STAGING_USER/STAGING_PASS geconfigureerd
+  const res = await call('/?debug=1', env);
+  assert.equal(res.status, 404);
+  assert.ok(!(await res.text()).includes('<details'));
+  // óók mét authorization-header: zonder geconfigureerde auth valt er niets te autoriseren
+  const res2 = await call('/?debug=1', env, { authorization: BASIC });
+  assert.equal(res2.status, 404);
+});
+
+test('non-productie zónder STAGING_USER: gewone pagina → 200 mét noindex (debug-gate raakt publieke pagina niet)', async () => {
+  const res = await call('/', { NODE_ENV: 'staging' });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
+  assert.ok(!(await res.text()).includes('<details'));
+});
+
+// --- /tokens.css-route (statische asset uit basis-0/tokens) ---
+test('productie: /tokens.css → 200 text/css met exact de inhoud van basis-0/tokens/tokens.css', async () => {
+  const res = await call('/tokens.css', PROD);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /^text\/css/);
+  assert.equal(res.headers.get('x-robots-tag'), null);
+  const expected = readFileSync(new URL('../../basis-0/tokens/tokens.css', import.meta.url), 'utf8');
+  assert.equal(await res.text(), expected);
+});
+
+test('staging mét auth: /tokens.css → 200 text/css mét X-Robots-Tag noindex', async () => {
+  const res = await call('/tokens.css', STAGING, { authorization: BASIC });
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /^text\/css/);
+  assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
+});
+
+test('staging zónder auth → 401 treft óók /tokens.css (hele staging zit achter auth als STAGING_USER gezet is)', async () => {
+  const res = await call('/tokens.css', STAGING);
+  assert.equal(res.status, 401);
+});
+
 test('staging: API-response heeft óók X-Robots-Tag noindex', async () => {
   const res = await call('/api/pages', STAGING, { authorization: BASIC });
   assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');

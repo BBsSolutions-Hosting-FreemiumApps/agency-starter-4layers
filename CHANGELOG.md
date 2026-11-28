@@ -271,3 +271,23 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact. `basis-0/content`, `basis-0/tokens` en de code van de varianten zijn niet aangeraakt. `node scripts/validate-content.mjs` en `node scripts/validate-governance.mjs` geslaagd.
 ### Sync-status naar varianten
 - [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` en variant-code ongewijzigd)
+## [2026-11-28] - Ronde 13: drie HOOG-bevindingen Antigravity-audit + meenemers (issue #10)
+### auteur
+- Vibe (bouwer, ronde 13), in opdracht van de projecteigenaar via issue #10 (drie HOOG-bevindingen uit de Antigravity-audit van 28-11-2026, onafhankelijk geverifieerd door de regisseur, plus twee goedkope meenemers).
+### reden
+- Drie HOOG-bevindingen waren reëel: (1) fail-open `?debug=1` op non-productie — zonder geconfigureerde auth (STAGING_USER leeg) serveerde de server de ruwe bron-JSON zonder login; (2) escape-bug in `guard.mjs` — de guard zocht ruwe naalden in `escapeHtml(output)`, waardoor geëscapete HTML-lekken (incl. het pretty-printed debug-blok) onopgemerkt bleven; (3) Variant A miste een `/tokens.css`-route en `tokens.css` bevatte geen enkele selector die de tokens toepaste. Meenemers: `/MIGRATION.md` ontbrak in CODEOWNERS en `tokens.json` noemde abusievelijk nog "Astro".
+### Gewijzigd
+- `variant-a-edge/src/server.mjs`: `?debug=1` is nu fail-closed — in productie én op non-productie zonder geconfigureerde authenticatie → 404; alleen na geslaagde auth volgt de debugweergave (code nu consistent met de comment bovenin het bestand). Nieuwe `/tokens.css`-route serveert `basis-0/tokens/tokens.css` met `content-type: text/css` (op non-productie mét `X-Robots-Tag: noindex`). Het debugblok wordt ná de server-guard appended, zodat de gefixte guard de legitieme geauthenticeerde debugweergave niet blokkeert.
+- `variant-a-edge/src/guard.mjs`: escape-bug hersteld — elke naald wordt zowel ruw als geëscapet (`escapeHtml` van de naald) in de output gezocht; whitespace wordt genormaliseerd zodat pretty-printed (geformatteerde) JSON-lekken óók worden gevangen; de geserialiseerde check dekt compact, pretty-printed en per-veld geëscapete vormen.
+- `variant-a-edge/src/render.mjs`: `appendDebugBlock` geëxporteerd; rendercontract ongewijzigd (guard vóór append van het debugblok).
+- `scripts/generate-tokens-css.mjs`: vaste thematische sectie in de templating — `tokens.css` past de `:root`-variabelen nu toe op `body`, `header`, `.hero`, `.cta`, `.highlights`, `.page-header`, `.contact-block` en `footer` via `var(--color-*)`, `var(--font-*)` en `var(--space-*)`. `tokens.css` opnieuw gegenereerd uit `tokens.json` (nooit handmatig bewerkt) — CI `--check` ziet geen drift.
+- `variant-a-edge/src/build.mjs`: ongewijzigd; de statische build kopieert `tokens.css` nog steeds naar `dist/` (build-smoke groen).
+- `.github/CODEOWNERS`: `/MIGRATION.md` toegevoegd als beschermd governance-document.
+- `basis-0/tokens/tokens.json`: `meta.description` — "Astro" vervangen door de werkelijke stack "Edge/Node-renderer" (Ronde 12-naamgeving).
+- Tests: 19 → 29 (`node --test`, alle groen): fail-closed debug zonder auth-config (404, óók mét authorization-header), `?debug=1` mét auth → 200 met `<details>`-blok onderaan, `/tokens.css` → 200 `text/css` (noindex op staging, 401 zonder auth), guard blokkeert geëscapet lek / pretty-printed debug-blok / per-veld geëscapete waarden, legitieme debugweergave blijft werken, en `dist/tokens.css` bevat de token-toepassing op alle genoemde selectoren.
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact; geen DNS-mutatie. `basis-0/content` en de DTO/allowlist-structuur zijn ongewijzigd. `node --test` (29 pass), `node scripts/validate-content.mjs`, `node scripts/validate-governance.mjs` en `node scripts/generate-tokens-css.mjs --check` geslaagd. Geen ruwe bron-, meta- of debug-JSON op publieke pagina's; `?debug=1` blijft noindex, achter auth, in een ingeklapt `<details>`-blok onderaan.
+### Sync-status naar varianten
+- [x] Variant A (Edge / Node-renderer) — code- en tokens-sync in deze PR (`server.mjs`/`guard.mjs`/`render.mjs` + gegenereerde `tokens.css`; build-smoke naar `dist/` groen)
+- [x] Variant B (WordPress) — n.v.t. in de template (standby, geen code)
+- [x] Variant C (Next.js / App) — n.v.t. in de template (standby, geen code)

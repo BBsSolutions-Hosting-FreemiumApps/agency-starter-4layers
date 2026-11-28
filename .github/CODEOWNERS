@@ -15,6 +15,7 @@
 /STATUS.md                @BenjaminSmitBBsS
 /CHANGELOG.md             @BenjaminSmitBBsS
 /README.md                @BenjaminSmitBBsS
+/MIGRATION.md             @BenjaminSmitBBsS
 
 # CI, workflows, PR-template en dit CODEOWNERS-bestand zelf
 /.github/                 @BenjaminSmitBBsS

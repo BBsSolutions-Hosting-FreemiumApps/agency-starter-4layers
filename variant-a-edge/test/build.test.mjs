@@ -20,6 +20,14 @@ test('build genereert per pagina index.html met noindex meta, plus _headers en t
     }
     assert.ok(readFileSync(join(out, '_headers'), 'utf8').includes('X-Robots-Tag: noindex, nofollow'));
     assert.ok(existsSync(join(out, 'tokens.css')));
+
+    // tokens.css is functioneel: :root-variabelen én thematische toepassing op de Variant A-selectoren
+    const css = readFileSync(join(out, 'tokens.css'), 'utf8');
+    assert.ok(css.includes(':root') && css.includes('--color-primary:'), 'tokens.css bevat geen :root-variabelen');
+    for (const sel of ['body', 'header', '.hero', '.cta', '.highlights', '.page-header', '.contact-block', 'footer'])
+      assert.ok(css.includes(sel + ' {') || css.includes(sel + ','), `tokens.css past geen tokens toe op ${sel}`);
+    for (const v of ['var(--color-bg)', 'var(--font-sans)', 'var(--space-4)'])
+      assert.ok(css.includes(v), `tokens.css gebruikt ${v} niet`);
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

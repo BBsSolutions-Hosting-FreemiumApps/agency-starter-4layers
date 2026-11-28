@@ -42,9 +42,16 @@ const renderSection = (s, cta) => {
   }
 };
 
+// Voegt het afgeschermde debugblok toe ná de guard: het blok bevat expres de (geëscapete) bron-JSON
+// en is alleen legitiem op non-productie ná geslaagde auth (zie server.mjs) — de guard moet de
+// publieke pagina zónder dit blok checken, anders blokkeert hij de legitieme debugweergave.
+export function appendDebugBlock(html, source) {
+  return html.replace('</body>', `  <details class="debug"><summary>Debug (alleen staging)</summary><pre>${escapeHtml(JSON.stringify(source, null, 2))}</pre></details>\n</body>`);
+}
+
 // Rendert één pagina. Retourneert null bij onbekende slug (→ 404).
 // noindex: true → <meta name="robots" content="noindex, nofollow"> in de head (staging/preview).
-// debug: true → afgeschermd <details>-blok onderaan met bron-JSON (alleen staging, achter auth; noint in productie).
+// debug: true → afgeschermd <details>-blok onderaan met bron-JSON (alleen staging, achter auth; noindex in productie).
 export function renderPage({ source, slug, noindex = false, debug = false }) {
   const dto = toPublicDto(source);
   const page = dto.pages.find((p) => p.slug === slug);
@@ -78,9 +85,8 @@ ${sections}
   // Harde blokkade vóór output: bij een lek gooit de guard en retourneert de server 404 / faalt de build.
   assertNoInternalLeak(html, source);
 
-  if (!debug) return html;
   // Debugblok (alleen bereikbaar op non-productie mét auth — zie server.mjs) wordt ná de guard appended.
-  return html.replace('</body>', `  <details class="debug"><summary>Debug (alleen staging)</summary><pre>${escapeHtml(JSON.stringify(source, null, 2))}</pre></details>\n</body>`);
+  return debug ? appendDebugBlock(html, source) : html;
 }
 
 // Publieke JSON-response (bijv. /api/pages): DTO-only, guard vóór response.
