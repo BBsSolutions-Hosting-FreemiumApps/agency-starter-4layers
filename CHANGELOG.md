@@ -11,3 +11,9 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [ ] Variant A (Edge / Astro)
 - [ ] Variant B (WordPress)
 - [ ] Variant C (Next.js / App)
+
+## [2027-XX-XX] - Starter-bestanden voor varianten
+### Toegevoegd
+- `variant-a-edge/README.md` met uitleg over de Edge/Astro/HTML5-variant en koppeling met `basis-0/tokens/tokens.css` en `basis-0/content/pages.json`.
+- `variant-b-wordpress/README.md` met uitleg over de WordPress + CrocoBuilder-variant (LIVE) en werkafspraak voor synchronisatie via staging.
+- `variant-c-app/README.md` met uitleg over de Next.js/App-variant en overdracht van tokens/content uit `basis-0/`.
