@@ -10,6 +10,8 @@ Werk bij elk project volgens onderstaande vaste structuur en synchronisatieregel
 
 **Live-regel (harde regel):** Er is altijd **maximaal één** variant (A, B of C) `LIVE` op het live hoofddomein — nooit twee tegelijk. De overige varianten draaien uitsluitend op staging/preview-omgevingen of branches en staan op `STANDBY`. Bij een wissel geldt altijd de canonieke volgorde (status vóór DNS): werk eerst `STATUS.md` bij in één statuscommit — de oude `LIVE`-variant op `STANDBY` én de nieuwe variant op `LIVE`, atomair — en muteer pas daarna de DNS/routing.
 
+**Migratie van een bestaande site** (WordPress, headless of statisch) naar deze structuur volgt het vaste recept in `MIGRATION.md`: altijd via Basis 0, nooit direct van variant naar variant, en de live bron-site wordt tijdens de migratie uitsluitend gelezen.
+
 ---
 
 ## 2. Verplichte werkwijze bij elke taak
