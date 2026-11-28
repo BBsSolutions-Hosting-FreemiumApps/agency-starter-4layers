@@ -32,14 +32,21 @@ test('build genereert per pagina index.html met noindex meta, plus _headers en t
     }
     assert.ok(readFileSync(join(out, '_headers'), 'utf8').includes('X-Robots-Tag: noindex, nofollow'));
     assert.ok(existsSync(join(out, 'tokens.css')));
+    assert.ok(existsSync(join(out, 'theme.css')), 'theme.css ontbreekt in dist');
 
-    // tokens.css is functioneel: :root-variabelen én thematische toepassing op de Variant A-selectoren
+    // Het GEDEELDE artefact (tokens.css) bevat uitsluitend :root-variabelen — geen selectoren,
+    // zodat Variant B/C geen Edge-layout erven. De thematische toepassing staat in theme.css.
     const css = readFileSync(join(out, 'tokens.css'), 'utf8');
     assert.ok(css.includes(':root') && css.includes('--color-primary:'), 'tokens.css bevat geen :root-variabelen');
+    assert.ok(!/^[a-z.]+\s*\{/m.test(css.replace(/:root\s*\{/, '')), 'tokens.css bevat selectoren buiten :root');
+    const theme = readFileSync(join(out, 'theme.css'), 'utf8');
     for (const sel of ['body', 'header', '.hero', '.cta', '.highlights', '.page-header', '.contact-block', 'footer'])
-      assert.ok(css.includes(sel + ' {') || css.includes(sel + ','), `tokens.css past geen tokens toe op ${sel}`);
+      assert.ok(theme.includes(sel + ' {') || theme.includes(sel + ','), `theme.css past geen tokens toe op ${sel}`);
     for (const v of ['var(--color-bg)', 'var(--font-sans)', 'var(--space-4)'])
-      assert.ok(css.includes(v), `tokens.css gebruikt ${v} niet`);
+      assert.ok(theme.includes(v), `theme.css gebruikt ${v} niet`);
+    // de pagina's linken beide stylesheets
+    const home = readFileSync(join(out, 'index.html'), 'utf8');
+    assert.ok(home.includes('href="/tokens.css"') && home.includes('href="/theme.css"'), 'pagina linkt tokens.css/theme.css niet');
   } finally {
     rmSync(out, { recursive: true, force: true });
   }
@@ -62,6 +69,7 @@ test('productie-build (--production): géén noindex-meta, géén _headers, wél
     }
     assert.ok(!existsSync(join(out, '_headers')), 'productie-build schrijft géén _headers');
     assert.ok(existsSync(join(out, 'tokens.css')), 'tokens.css ontbreekt in productie-build');
+    assert.ok(existsSync(join(out, 'theme.css')), 'theme.css ontbreekt in productie-build');
   } finally {
     rmSync(out, { recursive: true, force: true });
   }

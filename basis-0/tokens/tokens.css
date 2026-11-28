@@ -1,8 +1,10 @@
 /* Basis 0 — Design Tokens (Gegenereerd artefact)
  * GEGENEREERD UIT tokens.json — NIET DIRECT BEWERKEN.
- * Wijzig kleuren, typografie, spacing en radius eerst in
+ * Wijzig kleuren, typografie, spacing, breakpoints en radius eerst in
  * basis-0/tokens/tokens.json (enige bron) en genereer/synchroniseer
  * dit bestand daarna opnieuw; sync vervolgens gericht naar de actieve variant.
+ * Dit bestand bevat UITSLUITEND :root-variabelen — thematische toepassing
+ * (selectoren met var(--...)) hoort bij de variant (bijv. variant-a-edge/src/theme.css).
  */
 
 :root {
@@ -48,110 +50,4 @@
   --z-base: 1;
   --z-header: 20;
   --z-modal: 50;
-}
-
-/* Thematische toepassing (templating) — selectoren passen de :root-tokens toe */
-body {
-  margin: 0;
-  background: var(--color-bg);
-  color: var(--color-text);
-  font-family: var(--font-sans);
-  font-size: var(--font-size-base);
-  line-height: var(--line-height-base);
-}
-
-header {
-  position: sticky;
-  top: 0;
-  z-index: var(--z-header);
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  padding: var(--space-4) var(--space-6);
-}
-
-header nav,
-footer nav {
-  display: flex;
-  gap: var(--space-6);
-  max-width: var(--container-max);
-  margin: 0 auto;
-}
-
-.hero,
-.highlights,
-.page-header,
-.contact-block {
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding: var(--space-8) var(--space-6);
-}
-
-.hero h1,
-.page-header h1 {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-2xl);
-  line-height: var(--line-height-tight);
-}
-
-.hero p,
-.page-header p {
-  margin: 0 0 var(--space-6);
-  font-size: var(--font-size-lg);
-  color: var(--color-text-muted);
-}
-
-.cta {
-  display: inline-block;
-  padding: var(--space-3) var(--space-6);
-  background: var(--color-primary);
-  color: var(--color-primary-contrast);
-  font-weight: 600;
-  text-decoration: none;
-  border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
-}
-
-.cta:hover,
-.cta:focus {
-  box-shadow: var(--shadow-md);
-}
-
-.highlights h2,
-.contact-block h2 {
-  margin: 0 0 var(--space-4);
-  font-size: var(--font-size-xl);
-}
-
-.highlights ul {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  display: grid;
-  gap: var(--space-6);
-}
-
-.highlights h3 {
-  margin: 0 0 var(--space-2);
-  font-size: var(--font-size-lg);
-}
-
-.highlights p,
-.contact-block p {
-  margin: 0;
-  color: var(--color-text-muted);
-}
-
-footer {
-  margin-top: var(--space-12);
-  padding: var(--space-6);
-  background: var(--color-surface);
-  border-top: 1px solid var(--color-border);
-}
-
-.debug {
-  max-width: var(--container-max);
-  margin: var(--space-8) auto;
-  padding: var(--space-4) var(--space-6);
-  font-family: var(--font-mono);
-  font-size: var(--font-size-sm);
 }

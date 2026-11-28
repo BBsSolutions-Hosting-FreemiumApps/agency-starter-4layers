@@ -21,6 +21,10 @@ const repoRoot = resolve(variantRoot, '..');
 const sourcePath = join(here, '../../basis-0/content/pages.json');
 const tokensCssPath = join(here, '../../basis-0/tokens/tokens.css');
 
+// Thematische Variant A-CSS (selectoren die var(--...) toepassen) — variant-eigen, staat NIET
+// in het gedeelde basis-0/tokens/tokens.css (dat bevat uitsluitend :root-variabelen).
+const themeCssPath = join(here, 'theme.css');
+
 // Strikte slug voor de output-map: "/" of ^/[a-z0-9-]+(/[a-z0-9-]+)*$ (geen "..", geen traversal).
 const SLUG_RE = /^\/[a-z0-9-]+(\/[a-z0-9-]+)*$/;
 
@@ -81,6 +85,7 @@ export function build({ outDir, sourcePath: src = sourcePath, production = false
     writeFileSync(join(dir, 'index.html'), html);
   }
   copyFileSync(tokensCssPath, join(out, 'tokens.css'));
+  copyFileSync(themeCssPath, join(out, 'theme.css'));
   // Alleen de preview-build krijgt noindex op élke response (ook 404's/assets) via _headers;
   // de productie-build is indexeerbaar en schrijft géén _headers.
   if (!production)

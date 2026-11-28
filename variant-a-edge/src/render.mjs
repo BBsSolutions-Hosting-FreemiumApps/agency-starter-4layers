@@ -13,7 +13,9 @@ const navHtml = (items) =>
 const renderSection = (s, cta) => {
   switch (s.type) {
     case 'hero': {
-      const c = cta[s.ctaKey] ?? cta.primary;
+      // Onbekende ctaKey → fail-fast (gooien), geen stille fallback naar primary.
+      const c = cta[s.ctaKey];
+      if (!c) throw new Error(`onbekende ctaKey "${s.ctaKey}" in sectie "hero" — voeg de cta toe aan cta in pages.json (of kies een bestaande key)`);
       return `<section class="hero">
   <h1>${escapeHtml(s.heading)}</h1>
   <p>${escapeHtml(s.subheading)}</p>
@@ -68,6 +70,7 @@ export function renderPage({ source, slug, noindex = false, debug = false }) {
 ${robots}  <title>${escapeHtml(page.title)}</title>
   <meta name="description" content="${escapeHtml(page.description)}">
   <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/theme.css">
 </head>
 <body>
   <header><nav>

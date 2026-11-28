@@ -167,3 +167,126 @@ test('/tokens.css passeert de leak-guard; een CSS met een interne veldwaarde →
     rmSync(cleanCss, { force: true });
   }
 });
+
+// --- Ronde 15: /theme.css-route (variant-eigen thematische CSS uit variant-a-edge/src) ---
+test('productie: /theme.css → 200 text/css met exact de inhoud van variant-a-edge/src/theme.css', async () => {
+  const res = await call('/theme.css', PROD);
+  assert.equal(res.status, 200);
+  assert.match(res.headers.get('content-type'), /^text\/css/);
+  assert.equal(res.headers.get('x-robots-tag'), null);
+  const expected = readFileSync(new URL('../src/theme.css', import.meta.url), 'utf8');
+  assert.equal(await res.text(), expected);
+  assert.ok(expected.includes('var(--color-bg)'), 'theme.css past geen tokens toe');
+});
+
+test('staging mét auth: /theme.css → 200 mét X-Robots-Tag noindex; zónder auth → 401', async () => {
+  const res = await call('/theme.css', STAGING, { authorization: BASIC });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
+  const res401 = await call('/theme.css', STAGING);
+  assert.equal(res401.status, 401);
+});
+
+// --- Ronde 15: kapotte bron (JSON.parse binnen de try) → 404, nooit een hangend verzoek ---
+test('kapotte pages.json-bron → 404 (parsefout binnen de try)', async () => {
+  const broken = join(tmpdir(), `variant-a-broken-${process.pid}.json`);
+  writeFileSync(broken, '{ "pages": [ dit is geen geldige JSON ');
+  try {
+    const res = await call('/', PROD, {}, { source: undefined, sourcePath: broken });
+    assert.equal(res.status, 404, 'kapotte bron moet 404 geven');
+    assert.equal(await res.text(), 'Not Found');
+  } finally {
+    rmSync(broken, { force: true });
+  }
+});
+
+// --- Ronde 15: auth ALLEEN actief als STAGING_USER én STAGING_PASS gezet; lege pass → fail-closed ---
+test('staging met STAGING_USER maar LEGE STAGING_PASS → 401 fail-closed (ook mét auth-header)', async () => {
+  const env = { NODE_ENV: 'staging', STAGING_USER: 'user', STAGING_PASS: '' };
+  const res = await call('/', env);
+  assert.equal(res.status, 401, 'lege pass is ongeldig → fail-closed 401, nóóit een lege-pass-match');
+  const resHeader = await call('/', env, { authorization: 'Basic ' + Buffer.from('user:').toString('base64') });
+  assert.equal(resHeader.status, 401, '"user:" met lege pass mag nóóit autoriseren');
+  const resWrong = await call('/', env, { authorization: BASIC });
+  assert.equal(resWrong.status, 401);
+  // ?debug=1 is in deze misconfiguratie óók hard uit
+  const resDebug = await call('/?debug=1', env, { authorization: BASIC });
+  assert.equal(resDebug.status, 401);
+});
+
+test('staging met STAGING_USER maar ontbrekende STAGING_PASS → eveneens fail-closed 401', async () => {
+  const res = await call('/', { NODE_ENV: 'staging', STAGING_USER: 'user' });
+  assert.equal(res.status, 401);
+});
+
+// --- Ronde 15: timing-safe vergelijking — verkeerde/andere-lengte headers → 401 zonder crash ---
+test('timing-safe auth: verkeerd wachtwoord, verkeerde user, lege header en lange header → allemaal 401', async () => {
+  const wrongPass = 'Basic ' + Buffer.from('user:fout').toString('base64');
+  const wrongUser = 'Basic ' + Buffer.from('ander:pass').toString('base64');
+  const longHeader = 'Basic ' + Buffer.from('user:pass' + 'x'.repeat(500)).toString('base64');
+  for (const h of [wrongPass, wrongUser, longHeader]) {
+    const res = await call('/', STAGING, { authorization: h });
+    assert.equal(res.status, 401, 'ongeldige credentials moeten 401 geven');
+  }
+  const noHeader = await call('/', STAGING);
+  assert.equal(noHeader.status, 401);
+  const ok = await call('/', STAGING, { authorization: BASIC });
+  assert.equal(ok.status, 200, 'geldige credentials moeten 200 geven');
+});
+
+// --- Ronde 15: Cache-Control: private, no-store + Vary: Authorization op auth-afhankelijke responses ---
+test('auth-actieve staging: 401, pagina (200), debug (200) en API dragen private/no-store + Vary: Authorization', async () => {
+  const res401 = await call('/', STAGING);
+  assert.equal(res401.status, 401);
+  assert.equal(res401.headers.get('cache-control'), 'private, no-store');
+  assert.equal(res401.headers.get('vary'), 'Authorization');
+
+  const resPage = await call('/diensten', STAGING, { authorization: BASIC });
+  assert.equal(resPage.status, 200);
+  assert.equal(resPage.headers.get('cache-control'), 'private, no-store');
+  assert.equal(resPage.headers.get('vary'), 'Authorization');
+
+  const resDebug = await call('/?debug=1', STAGING, { authorization: BASIC });
+  assert.equal(resDebug.status, 200);
+  assert.equal(resDebug.headers.get('cache-control'), 'private, no-store');
+  assert.equal(resDebug.headers.get('vary'), 'Authorization');
+
+  const resApi = await call('/api/pages', STAGING, { authorization: BASIC });
+  assert.equal(resApi.status, 200);
+  assert.equal(resApi.headers.get('cache-control'), 'private, no-store');
+  assert.equal(resApi.headers.get('vary'), 'Authorization');
+
+  const resCss = await call('/tokens.css', STAGING, { authorization: BASIC });
+  assert.equal(resCss.headers.get('cache-control'), 'private, no-store');
+  assert.equal(resCss.headers.get('vary'), 'Authorization');
+});
+
+test('geen auth geconfigureerd (non-productie): pagina zónder cache/vary; productie: nóóit cache/vary', async () => {
+  const resOpen = await call('/', { NODE_ENV: 'staging' });
+  assert.equal(resOpen.status, 200);
+  assert.equal(resOpen.headers.get('cache-control'), null);
+  assert.equal(resOpen.headers.get('vary'), null);
+  const resProd = await call('/', PROD);
+  assert.equal(resProd.headers.get('cache-control'), null);
+  assert.equal(resProd.headers.get('vary'), null);
+  const resProd401 = await call('/?debug=1', PROD);
+  assert.equal(resProd401.status, 404);
+  assert.equal(resProd401.headers.get('cache-control'), null);
+});
+
+// --- Ronde 15: onbekende ctaKey → fail-fast (404), géén stille fallback naar primary ---
+test('onbekende ctaKey in een hero-sectie → fail-fast: server 404 (geen fallback naar primary)', async () => {
+  const bad = structuredClone(source);
+  bad.pages[0].sections[0].ctaKey = 'bestaat-niet';
+  const res = await call('/', PROD, {}, { source: bad });
+  assert.equal(res.status, 404, 'onbekende ctaKey moet fail-fast 404 geven');
+  const body = await res.text();
+  assert.ok(!body.includes('Plan een kennismaking'), 'fallback naar primary-cta lekt alsnog');
+});
+
+test('renderPage gooit bij onbekende ctaKey (fail-fast in de renderer zelf)', async () => {
+  const { renderPage } = await import('../src/render.mjs');
+  const bad = structuredClone(source);
+  bad.pages[0].sections[0].ctaKey = 'onbekend';
+  assert.throws(() => renderPage({ source: bad, slug: '/', noindex: true }), /onbekende ctaKey/);
+});

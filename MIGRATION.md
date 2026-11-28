@@ -20,13 +20,13 @@ De auditronde inventariseert de bron-site en rapporteert uitsluitend: pagina-ove
 Vergelijk de geïnventariseerde secties met de toegestane `sections[].type`-waarden in `pages.schema.json`. Ontbreekt een type, dan wordt dat eerst uitgebreid: nieuw type in `pages.schema.json` + de tabel in `basis-0/content/README.md` + een `CHANGELOG.md`-entry, vóórdat renderers het gebruiken.
 
 ### Stap 2 — Design terug naar tokens
-Normaliseer kleuren, fonts, spacing en breakpoints naar `basis-0/tokens/tokens.json` (enige bron) en regenereer `tokens.css` met `node scripts/generate-tokens-css.mjs`. Geen hardcoded waarden overnemen als er een token bestaat.
+Normaliseer kleuren, fonts, spacing en breakpoints naar `basis-0/tokens/tokens.json` (enige bron) en regenereer `tokens.css` met `node scripts/generate-tokens-css.mjs`. Geen hardcoded waarden overnemen als er een token bestaat. De ondersteunde groepen (incl. `breakpoints`) staan in `scripts/tokens-shared.mjs` — een onbekende groep faalt hard in de generator, en `validate-content.mjs` checkt de drift op naam plus waarde.
 
 ### Stap 3 — Content normaliseren
 Zet teksten en structuur om naar `basis-0/content/pages.json`: alleen de whitelist `navigation`, `cta` en `pages`; alle andere top-level keys krijgen `"visibility": "internal"`. Elke `navigation`-slug verwijst naar een bestaande pagina in `pages[]`. Valideer tegen `pages.schema.json` en draai de validators lokaal (`validate-content.mjs`, `validate-governance.mjs`).
 
 ### Stap 4 — Bron eerst, dan uitzetten
-Leg alles vast in `basis-0/` met een `CHANGELOG.md`-entry (datum, auteur, reden; sync-checkboxes). Zet pas daarna uit naar de gevraagde variant(en): A en C via tokens/content-sync, B via de CrocoBuilder/Novamira-workflow op staging. Direct van bron-variant naar doel-variant zonder Basis 0 is verboden.
+Leg alles vast in `basis-0/` met een `CHANGELOG.md`-entry (datum, auteur, reden; sync-checkboxes). Zet pas daarna uit naar de gevraagde variant(en): A en C via tokens/content-sync, B via de CrocoBuilder/Elementor/MCP-workflow (met goedkeuring vooraf) op staging. Direct van bron-variant naar doel-variant zonder Basis 0 is verboden.
 
 ### Stap 5 — Testen en afronden
 Test op staging (desktop/mobiel, links, formulieren, console-fouten; `noindex`). Rapporteer per wijziging welke laag en bestanden zijn aangepast en of de LIVE-variant synchroon loopt met Basis 0. Levert de migratie een live-wissel op, dan geldt het canonieke wissel-overzicht in `STATUS.md` (statuscommit vóór DNS).

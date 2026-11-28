@@ -10,7 +10,8 @@
     Enige gepubliceerde pagina van de GitHub Pages-site (Pages-source: main /docs).
     Documentatiepagina (geen variant-render): styligt bewust zelfstandig, zonder koppeling
     naar basis-0/tokens/tokens.css, zodat er geen publiek pad naar de bronmap ontstaat.
-    NB klantkopie: pas de org/repo-onderdelen van de github.com-verwijzingen aan.
+    NB klantkopie: vervang de org/repo-placeholders ([org]/[repo]) in alle
+    github.com-verwijzingen hieronder door de eigen GitHub-org en -repo.
     De repository is privé: de github.com-links werken alleen voor teamleden met
     repo-toegang — dit beleid staat zichtbaar vermeld op de pagina (zie AGENTS.md, Stap 5).
   -->
@@ -110,22 +111,22 @@
       <h2>Aanlooproute</h2>
       <p class="muted">Deze GitHub-links werken alleen voor teamleden met toegang tot deze privé-repository; buitenstaanders zien de bronbestanden pas na toegang. De Pages-site zelf is publiek en staat op <code>noindex, nofollow</code>.</p>
       <ul>
-        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/blob/main/AGENTS.md"><code>AGENTS.md</code></a> — vaste workflow- en governanceregels; lees dit eerst (inclusief het goedkeurings- en rollbackpad én de vaste agentrollen en taakvolgorde, sectie 5).</li>
-        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/blob/main/STATUS.md"><code>STATUS.md</code></a> — huidige live-status: machine-leesbare frontmatter, statustabel en het canonieke wissel-overzicht (status altijd vóór DNS).</li>
-        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a> — log van wijzigingen, sync-status en live-wissels (incl. checkboxsemantiek).</li>
-        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/blob/main/MIGRATION.md"><code>MIGRATION.md</code></a> — vast migratie-recept voor het overzetten van een bestaande site (WordPress, headless of statisch) naar Basis 0.</li>
-        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/basis-0"><code>basis-0/</code></a> — bron van waarheid: <code>tokens/tokens.json</code> (enige bron; <code>tokens.css</code> is gegenereerd), <code>content/pages.json</code> + <code>pages.schema.json</code>, <code>content/README.md</code> (renderer-contract), <code>figma/</code>.</li>
-        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/variant-a-edge"><code>variant-a-edge/</code></a>, <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/variant-b-wordpress"><code>variant-b-wordpress/</code></a> en <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/variant-c-app"><code>variant-c-app/</code></a> — de drie varianten (hooguit één <code>LIVE</code>, de rest <code>STANDBY</code> op staging/preview).</li>
-        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/.github"><code>.github/</code></a> — CI-gate (<code>workflows/validate.yml</code>), <code>CODEOWNERS</code> en de PR-template.</li>
-        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/scripts"><code>scripts/</code></a> — de validators (<code>validate-content.mjs</code>, <code>validate-governance.mjs</code>) en de tokens-generator (<code>generate-tokens-css.mjs</code>, incl. <code>--check</code> voor CI).</li>
-        <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/blob/main/docs/index.html"><code>docs/</code></a> — deze overzichtspagina en de interactieve startchecklist (<a href="checklist.html"><code>checklist.html</code></a>); de enige gepubliceerde map op de GitHub Pages-site.</li>
+        <li><a href="https://github.com/[org]/[repo]/blob/main/AGENTS.md"><code>AGENTS.md</code></a> — vaste workflow- en governanceregels; lees dit eerst (inclusief het goedkeurings- en rollbackpad én de vaste agentrollen en taakvolgorde, sectie 5).</li>
+        <li><a href="https://github.com/[org]/[repo]/blob/main/STATUS.md"><code>STATUS.md</code></a> — huidige live-status: machine-leesbare frontmatter, statustabel en het canonieke wissel-overzicht (status altijd vóór DNS).</li>
+        <li><a href="https://github.com/[org]/[repo]/blob/main/CHANGELOG.md"><code>CHANGELOG.md</code></a> — log van wijzigingen, sync-status en live-wissels (incl. checkboxsemantiek).</li>
+        <li><a href="https://github.com/[org]/[repo]/blob/main/MIGRATION.md"><code>MIGRATION.md</code></a> — vast migratie-recept voor het overzetten van een bestaande site (WordPress, headless of statisch) naar Basis 0.</li>
+        <li><a href="https://github.com/[org]/[repo]/tree/main/basis-0"><code>basis-0/</code></a> — bron van waarheid: <code>tokens/tokens.json</code> (enige bron; <code>tokens.css</code> is gegenereerd), <code>content/pages.json</code> + <code>pages.schema.json</code>, <code>content/README.md</code> (renderer-contract), <code>figma/</code>.</li>
+        <li><a href="https://github.com/[org]/[repo]/tree/main/variant-a-edge"><code>variant-a-edge/</code></a>, <a href="https://github.com/[org]/[repo]/tree/main/variant-b-wordpress"><code>variant-b-wordpress/</code></a> en <a href="https://github.com/[org]/[repo]/tree/main/variant-c-app"><code>variant-c-app/</code></a> — de drie varianten (hooguit één <code>LIVE</code>, de rest <code>STANDBY</code> op staging/preview).</li>
+        <li><a href="https://github.com/[org]/[repo]/tree/main/.github"><code>.github/</code></a> — CI-gate (<code>workflows/validate.yml</code>), <code>CODEOWNERS</code> en de PR-template.</li>
+        <li><a href="https://github.com/[org]/[repo]/tree/main/scripts"><code>scripts/</code></a> — de validators (<code>validate-content.mjs</code>, <code>validate-governance.mjs</code>) en de tokens-generator (<code>generate-tokens-css.mjs</code>, incl. <code>--check</code> voor CI).</li>
+        <li><a href="https://github.com/[org]/[repo]/blob/main/docs/index.html"><code>docs/</code></a> — deze overzichtspagina en de interactieve startchecklist (<a href="checklist.html"><code>checklist.html</code></a>); de enige gepubliceerde map op de GitHub Pages-site.</li>
       </ul>
     </section>
 
     <section>
       <h2>Mappenoverzicht</h2>
       <div class="card">
-        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/basis-0">basis-0/ — bron van waarheid (nooit direct live)</a></h3>
+        <h3><a href="https://github.com/[org]/[repo]/tree/main/basis-0">basis-0/ — bron van waarheid (nooit direct live)</a></h3>
         <ul>
           <li><code>content/pages.json</code> — content en structuur (publieke whitelist: <code>navigation</code>, <code>cta</code>, <code>pages</code>); <code>pages.schema.json</code> — JSON Schema (draft 2020-12); <code>content/README.md</code> — renderer-contract en debugregels.</li>
           <li><code>tokens/tokens.json</code> — enige bewerkbare tokenbron; <code>tokens/tokens.css</code> — gegenereerd artefact (regenereren via <code>node scripts/generate-tokens-css.mjs</code>).</li>
@@ -133,26 +134,26 @@
         </ul>
       </div>
       <div class="card">
-        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/variant-a-edge">variant-a-edge/ — Edge / Node-renderer (STANDBY)</a></h3>
+        <h3><a href="https://github.com/[org]/[repo]/tree/main/variant-a-edge">variant-a-edge/ — Edge / Node-renderer (STANDBY)</a></h3>
         <ul>
           <li>Reference-renderer met runtime-afdwinging van het publieke contract: <code>src/allowlist.mjs</code> (DTO-whitelist), <code>src/guard.mjs</code> (harde lek-blokkade), <code>src/render.mjs</code>, <code>src/server.mjs</code> (noindex, basic auth, debug hard-off in productie), <code>src/build.mjs</code> en <code>src/serve.mjs</code>.</li>
           <li><code>test/</code> — 19 tests (allowlist, guard, server, build-smoke); draaien mee in de CI-gate.</li>
         </ul>
       </div>
       <div class="card">
-        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/variant-b-wordpress">variant-b-wordpress/ — WordPress + CrocoBuilder (STANDBY)</a></h3>
+        <h3><a href="https://github.com/[org]/[repo]/tree/main/variant-b-wordpress">variant-b-wordpress/ — WordPress + CrocoBuilder (STANDBY)</a></h3>
         <ul>
           <li>Werkafspraak: wijzigingen eerst in <code>basis-0/</code>, sync gericht naar staging/kopie via de CrocoBuilder-workflow met goedkeuring vooraf; debug achter authenticatie, staging altijd <code>noindex</code>.</li>
         </ul>
       </div>
       <div class="card">
-        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/variant-c-app">variant-c-app/ — Next.js / App (STANDBY)</a></h3>
+        <h3><a href="https://github.com/[org]/[repo]/tree/main/variant-c-app">variant-c-app/ — Next.js / App (STANDBY)</a></h3>
         <ul>
           <li>Headless-alternatief (Next.js of bijv. Sanity + een statische frontend); tokens/content overgenomen uit <code>basis-0/</code> volgens hetzelfde renderer-contract.</li>
         </ul>
       </div>
       <div class="card">
-        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/scripts">scripts/</a> en <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/.github">.github/</a> — afdwinging</h3>
+        <h3><a href="https://github.com/[org]/[repo]/tree/main/scripts">scripts/</a> en <a href="https://github.com/[org]/[repo]/tree/main/.github">.github/</a> — afdwinging</h3>
         <ul>
           <li><code>scripts/validate-content.mjs</code> en <code>scripts/validate-governance.mjs</code> — dependency-vrije validators (JSON-syntaxis, schema, nav↔pages, tokens-drift, 1-Live-regel, DNS-neutrale placeholders).</li>
           <li><code>scripts/generate-tokens-css.mjs</code> — tokens-generator met <code>--check</code>-modus.</li>
@@ -160,7 +161,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/blob/main/docs/index.html">docs/ — deze pagina</a></h3>
+        <h3><a href="https://github.com/[org]/[repo]/blob/main/docs/index.html">docs/ — deze pagina</a></h3>
         <ul>
           <li>Statische documentatie-overzichtspagina; uitsluitend deze map wordt op GitHub Pages gepubliceerd (Pages-source: <code>main</code> / <code>docs</code>). De pagina staat op <code>noindex, nofollow</code> en toont geen ruwe bron-, meta- of debug-JSON.</li>
           <li><code>docs/checklist.html</code> — interactieve startchecklist "website beginnen": afvinken wat je al hebt of wilt per fase, voortgang per fase, export als kant-en-klare GitHub-issue-tekst met acceptatiecriteria en download als Markdown-bestand; vinkjes worden lokaal in de browser bewaard (geen server, geen tracking).</li>
@@ -171,7 +172,7 @@
     <section>
       <h2>Zo start je een klantkopie</h2>
       <ol>
-        <li>Kopieer deze template en vul de placeholders in: <code>[Klantnaam]</code>, de DNS-neutrale domeinplaceholders (<code>.example</code> → het echte klantdomein) en vervang <code>@BenjaminSmitBBsS</code> in <code>.github/CODEOWNERS</code> door het eigen GitHub-account of team.</li>
+        <li>Kopieer deze template en vul de placeholders in: <code>[Klantnaam]</code>, de DNS-neutrale domeinplaceholders (<code>.example</code> → het echte klantdomein), vervang de org/repo-URL's (<code>github.com/[org]/[repo]</code>) in <code>docs/</code> door de eigen org/repo en vervang <code>@BenjaminSmitBBsS</code> in <code>.github/CODEOWNERS</code> door het eigen GitHub-account of team.</li>
         <li>Wijs in <code>STATUS.md</code> exact één variant aan als <code>LIVE</code> — statuscommit altijd vóór de DNS-mutatie (zie het wissel-overzicht).</li>
         <li>Schakel branch protection in op <code>main</code> in GitHub: required pull-request reviews (CODEOWNERS) + required statuscheck <code>Validate</code> — zie <code>AGENTS.md</code>, sectie 4.</li>
       </ol>
@@ -180,7 +181,7 @@
 
   <footer class="site">
     <div class="container">
-      <p>Deze pagina is de enige gepubliceerde content van deze repository op GitHub Pages en staat op <code>noindex, nofollow</code>. Bron van waarheid is de repository zelf: <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers">agency-starter-4layers op GitHub</a> (privé — de link werkt alleen voor teamleden met repo-toegang). De actuele LIVE/STANDBY-stand staat altijd in <code>STATUS.md</code>.</p>
+      <p>Deze pagina is de enige gepubliceerde content van deze repository op GitHub Pages en staat op <code>noindex, nofollow</code>. Bron van waarheid is de repository zelf: <a href="https://github.com/[org]/[repo]">agency-starter-4layers op GitHub</a> (privé — de link werkt alleen voor teamleden met repo-toegang). De actuele LIVE/STANDBY-stand staat altijd in <code>STATUS.md</code>.</p>
     </div>
   </footer>
 </body>
