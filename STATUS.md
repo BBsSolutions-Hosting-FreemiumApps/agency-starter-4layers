@@ -11,6 +11,8 @@ last_switch:                           # verplicht in te vullen bij elke live-wi
   approved_by: null                    # benoemde approver (naam/rol) die de wissel vooraf goedkeurde
   approval_ref: null                   # verwijzing naar vastgelegde goedkeuring (PR/issue/log)
   rollback_target: null                # variant/artefact waarnaar bij falen wordt teruggezet
+  built_by: null                       # bouwer (agent of mens) die de PR/wissel heeft gebouwd
+  reviewed_by: null                    # reviewer(s) van de PR (bijv. PR-reviewer + auditor)
 variants:
   a:
     status: standby                    # standby | live
@@ -58,4 +60,4 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 6. Verifieer de live-omgeving (healthcheck; geen meta-/debug-JSON op live). Bij falen: zet DNS én `STATUS.md` terug naar `rollback_target` (rollback) en leg dat vast in `CHANGELOG.md`.
 
 ## Goedkeuring (approver)
-Een live-wissel of DNS-mutatie vereist altijd voorafgaande, vastgelegde goedkeuring van de **benoemde approver**: in de klantkopie de projecteigenaar/opdrachtgever (of een daarvoor aangestelde beheerder); in deze template is nog niemand benoemd (`approved_by: null`). Vastlegging gebeurt in de frontmatter (`last_switch.approved_by`, `approval_ref`) én in de wissel-entry in `CHANGELOG.md`. Zonder vastgelegde goedkeuring vindt geen DNS-mutatie plaats.
+Een live-wissel of DNS-mutatie vereist altijd voorafgaande, vastgelegde goedkeuring van de **benoemde approver**: in de klantkopie de projecteigenaar/opdrachtgever (of een daarvoor aangestelde beheerder); in deze template is nog niemand benoemd (`approved_by: null`). Vastlegging gebeurt in de frontmatter (`last_switch.approved_by`, `approval_ref`) én in de wissel-entry in `CHANGELOG.md`. Zonder vastgelegde goedkeuring vindt geen DNS-mutatie plaats. Vul bij elke wissel ook `last_switch.built_by` en `last_switch.reviewed_by` in (bouwer en reviewer van de PR/wissel), zodat de inzet van agents machine-leesbaar vastligt — zie `AGENTS.md`, sectie 5.

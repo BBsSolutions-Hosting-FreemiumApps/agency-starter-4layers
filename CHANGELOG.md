@@ -131,3 +131,21 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 
 ### Sync-status naar varianten
 - [x] Documentatie-sync (template-governance zonder variantimpact; geen codewijziging in `basis-0/` of varianten)
+
+## [2026-11-28] - Ronde 7: agentrollen en taakvolgorde vastgelegd in AGENTS.md
+### reden
+- De audit wees uit dat `AGENTS.md` lagen, content en DNS reguleert, maar niet wie bouwt, wie reviewt en wie merged. De vaste AI/LLM-rollen en taakvolgorde bestonden alleen buiten de repo; voor een template die door agents wordt gebruikt horen ze in de hoogste norm thuis.
+
+### Toegevoegd
+- `AGENTS.md` sectie 5 (nieuw): vaste agentrollen — regisseur (Vibe), ontwerp- en reviewfase (Antigravity + EGM), onderzoeker/meetende inspecteur (Perplexity, read-only), bouwers (Mistral Code CLI, Cline, Devin, Antigravity met vaste rotatie), PR-reviewer (Copilot), onafhankelijke auditors (Claude/ChatGPT/DeepSeek) en eindkeuring/merge door de projecteigenaar — plus de vaste taakvolgorde per opdracht: GitHub-issue met acceptatiecriteria → voorfase op vraagtype (EGM bij ontwerpvraagstuk, Perplexity bij feitelijk vraagstuk) → audit eerst (alleen rapporteren) → één bouwer tegelijk (nooit twee AI-tools tegelijk op dezelfde repo) → PR-review → synthese → squash-only merge, main eerst daarna readme-sync.
+- `STATUS.md`: machine-leesbare velden `last_switch.built_by` en `last_switch.reviewed_by` (bouwer en reviewer van de PR/wissel), zodat de agentinzet ook in de statusbron vastligt.
+
+### Gewijzigd
+- `README.md` en `docs/index.html`: de `AGENTS.md`-bullet in de aanlooproute vermeldt nu de agentrollen en taakvolgorde (sectie 5).
+- `STATUS.md`: sectie "Goedkeuring" schrijft voor om `built_by`/`reviewed_by` bij elke wissel in te vullen.
+
+### Governance-check
+- Geen live-wissel: `live_variant: none`, alle varianten `STANDBY`; de 1-Live-regel is intact. `basis-0/` en de variant-mappen zijn niet aangeraakt; geen content- of tokens-wijziging.
+
+### Sync-status naar varianten
+- [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` ongewijzigd)

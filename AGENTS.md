@@ -57,3 +57,26 @@ De regels hierboven worden niet alleen door discipline afgedwongen, maar ook doo
 - **CI:** `.github/workflows/validate.yml` faalt op JSON-parsefouten, `pages.json` die niet aan `pages.schema.json` voldoet, navigatie zonder pagina in `pages[]`, tokens-drift tussen `tokens.json` en `tokens.css`, meer dan één `LIVE`-variant of frontmatter/tabel-drift in `STATUS.md`, hoofddomein als actieve URL bij een `STANDBY`-variant, en resolverende domeinplaceholders. De checks draaien dependency-vrij via `scripts/validate-content.mjs` en `scripts/validate-governance.mjs` (ook lokaal te draaien).
 - **CODEOWNERS:** `.github/CODEOWNERS` wijst owners toe voor `basis-0/`, de governance-docs, `.github/` en `scripts/` — combineer met branch protection op `main` (required reviews + required check `Validate`).
 - **PR-gate:** `.github/pull_request_template.md` is de verplichte checklist per PR, inclusief het goedkeurings- en rollbackpad bij live-wissels (Stap 4).
+
+
+---
+
+## 5. Agentrollen en taakvolgorde (AI/LLM-code-makers)
+GitHub is de bron van waarheid; dit bestand is de hoogste norm voor elke agent die aan deze repo werkt. De rolverdeling hieronder is vast; in de klantkopie kunnen toolnamen worden aangepast, de rollen zelf niet.
+
+### Vaste rollen
+- **Regisseur (Vibe):** formuleert de opdracht als GitHub-issue met acceptatiecriteria en definitie van klaar, stuurt alle fasen aan, synthetiseert bevindingen en bereidt de mergebeslissing voor. Bouwt niet zelf zolang een bouwer aan zet is.
+- **Ontwerp- en reviewfase (Antigravity + EGM):** brainstorm en design vóór het bouwen — houdt de volledige context, interviewt de projecteigenaar en schrijft het design-document (geen code); stateless subagents vallen het document koud aan op hiaten, ambiguïteit en implementeerbaarheid. Daarnaast late architectuur- en templatereview.
+- **Onderzoeker / meetende inspecteur (Perplexity, read-only):** vooronderzoek en meetbare bevindingen; meet de preview/live-URL tegen de acceptatiecriteria (echte browser, inclusief 360px). Schrijf- en merge-tools uit.
+- **Bouwers (Mistral Code CLI, Cline, Devin, Antigravity):** leveren branch + PR. Vaste rotatie: Mistral Code CLI als eerste bouwer; Cline voor CrocoBuilder/WordPress-werk; Devin voor afgeronde bouw- en PR-rondes; Antigravity alleen bij nood (is nodig als ontwerp- en reviewtool).
+- **PR-reviewer (Copilot):** reviewt elke PR tegen dit bestand en de PR-checklist (review_on_push uit).
+- **Onafhankelijke auditors (Claude, ChatGPT, DeepSeek — gratis):** audits buiten de bouwlijn.
+- **Eindkeuring en merge (projecteigenaar):** keurt en merged altijd zelf — squash-only; main eerst, daarna readme-sync. Zonder goedkeuring geen merge, DNS-mutatie of live-wissel.
+
+### Vaste taakvolgorde per opdracht
+1. De regisseur formuleert het GitHub-issue met acceptatiecriteria en definitie van klaar.
+2. Voorfase op vraagtype: ontwerpvraagstuk → eerst EGM/design-doc; feitelijk vraagstuk → eerst Perplexity. De voorfase levert een design-doc plus harde cijfers, geen wijzigingen.
+3. Audit eerst: de auditronde rapporteert uitsluitend; een fixronde start pas na expliciete goedkeuring van de projecteigenaar.
+4. Bouw: één bouwer tegelijk — nooit twee AI-tools tegelijk op dezelfde repo — levert branch + PR.
+5. PR-review (Copilot) en, waar gevraagd, onafhankelijke audit en late architectuurreview (Antigravity/Gemini).
+6. De regisseur synthetiseert alles en bereidt de merge voor; de projecteigenaar keurt en merged (squash-only, main eerst, daarna readme-sync).
