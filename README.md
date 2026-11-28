@@ -13,6 +13,6 @@ Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (
 - `docs/` — statische documentatie-overzichtspagina voor GitHub Pages (`docs/index.html`, `noindex, nofollow`) met interactieve startchecklist (`docs/checklist.html`: afvinken per fase, export als GitHub-issue of download als Markdown); publiceer uitsluitend deze map (Pages-source: `main` / `docs`) zodat `basis-0/`, `scripts/` en variant-code niet publiek bereikbaar zijn.
 
 ## Zo start je een klantkopie
-1. Kopieer deze template en vul de placeholders in: `[Klantnaam]`, de DNS-neutrale domeinplaceholders (`.example` → het echte klantdomein) en vervang `@BenjaminSmitBBsS` in `.github/CODEOWNERS` door het eigen GitHub-account of team.
+1. Kopieer deze template en vul de placeholders in: `[Klantnaam]`, de DNS-neutrale domeinplaceholders (`.example` → het echte klantdomein), vervang de org/repo-URL's in `docs/` (`github.com/[org]/[repo]` → eigen org/repo) en vervang `@BenjaminSmitBBsS` in `.github/CODEOWNERS` door het eigen GitHub-account of team.
 2. Wijs in `STATUS.md` exact één variant aan als `LIVE` — statuscommit altijd vóór de DNS-mutatie (zie het wissel-overzicht).
 3. Schakel branch protection in op `main` in GitHub: required pull-request reviews (CODEOWNERS) + required statuscheck `Validate` — zie `AGENTS.md`, sectie 4.

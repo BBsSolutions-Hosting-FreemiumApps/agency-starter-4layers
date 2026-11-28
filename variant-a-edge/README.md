@@ -6,7 +6,7 @@
 Deze variant is een statische, light-weight opzet: een **dependency-vrije Node/Edge-renderer** (`src/`, pure ESM — geen framework, geen client-side JS). In de klantkopie mag dit evengoed als pure HTML5/CSS/JS of een statische site-bron worden uitgewerkt. De opmaak en structuur zijn gebaseerd op de centrale bron in `basis-0/`.
 
 ## Gebruikte bronnen uit Basis 0
-- **Tokens:** `basis-0/tokens/tokens.json` (enige bron) → `basis-0/tokens/tokens.css` (gegenereerd artefact — regenereer met `node scripts/generate-tokens-css.mjs`, niet direct bewerken; CSS custom properties voor kleuren, fonts, spacing, etc.)
+- **Tokens:** `basis-0/tokens/tokens.json` (enige bron) → `basis-0/tokens/tokens.css` (gegenereerd artefact — regenereer met `node scripts/generate-tokens-css.mjs`, niet direct bewerken; bevat UITSLUITEND `:root`-variabelen). De thematische toepassing (selectoren die `var(--...)` gebruiken) staat in `src/theme.css` — variant-eigen, zodat Variant B/C geen Edge-layout erven.
 - **Content:** `basis-0/content/pages.json` (structuur en teksten voor alle pagina's; elke `navigation`-slug verwijst naar een bestaande pagina in `pages[]`). Valideer bij elke sync tegen `basis-0/content/pages.schema.json` — daar staan de toegestane `sections[].type`-waarden en verplichte velden.
 
 ## Werkwijze
@@ -22,6 +22,6 @@ Deze variant is een statische, light-weight opzet: een **dependency-vrije Node/E
 
 ## Standaardopzet
 - **Framework:** geen — dependency-vrije Node ESM-renderer (`src/`); statische build naar `dist/` via `node src/build.mjs`
-- **Stijlen:** Gebaseerd op `tokens.css` (geen hardcoded waarden)
+- **Stijlen:** `tokens.css` (`:root`-variabelen) + `theme.css` (thematische toepassing, geen hardcoded waarden); de build kopieert beide naar `dist/` en de server serveert `/tokens.css` + `/theme.css`
 - **Content:** Dynamisch gegenereerd uit `pages.json`
 - **Hosting:** Cloudflare Pages (Edge)

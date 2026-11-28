@@ -40,6 +40,9 @@ jobs:
           node --test "variant-a-edge/test/*.test.mjs"
           node variant-a-edge/src/build.mjs
 
+      - name: Scripts — validator- en generator-tests (incl. e2e-fixtures)
+        run: node --test "scripts/test/*.test.mjs"
+
       - name: JSON Schema-validatie van pages.json (ajv, draft 2020-12)
         run: npx -y ajv-cli@5.0.0 validate --spec=draft2020 -s basis-0/content/pages.schema.json -d basis-0/content/pages.json
 

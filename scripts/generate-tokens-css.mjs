@@ -2,198 +2,95 @@
 // Genereert basis-0/tokens/tokens.css uit basis-0/tokens/tokens.json (enige bron).
 // tokens.css is een gegenereerd artefact — bewerk nooit direct, maar run dit script.
 //
+// Ondersteunde groepen in tokens.json: color, typography, spacing, breakpoints, radius,
+// shadow, zIndex (plus "meta" als intern blok) — zie scripts/tokens-shared.mjs.
+// Een ONBEKENDE groep faalt hard met een duidelijke melding; niets wordt stilletjes weggelaten.
+//
+// Het gegenereerde artefact bevat UITSLUITEND :root-variabelen. Thematische toepassing
+// (selectoren die var(--...) aanwenden) hoort bij de variant, niet bij de gedeelde bron:
+// Variant A houdt die in variant-a-edge/src/theme.css, zodat Variant B/C geen Edge-layout erven.
+//
 // Gebruik:
 //   node scripts/generate-tokens-css.mjs          schrijf tokens.css opnieuw
 //   node scripts/generate-tokens-css.mjs --check  faalt (exit 1) als tokens.css niet actueel is
 //
+// Een ontbrekende tokens.css wordt als lege basis behandeld: --check faalt dan met een
+// duidelijke melding en regeneratie schrijft het bestand gewoon (opnieuw) weg.
+//
 // Dependency-vrij: node scripts/generate-tokens-css.mjs --check
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync, realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
+import { SECTIONS, GROUP_NAMES, tokenSections, unknownGroups } from './tokens-shared.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const jsonPath = join(root, 'basis-0/tokens/tokens.json');
 const cssPath = join(root, 'basis-0/tokens/tokens.css');
 
-const tokens = JSON.parse(readFileSync(jsonPath, 'utf8'));
-
-// camelCase/PascalCase naar kebab-case (textMuted -> text-muted, containerMax -> container-max)
-const kebab = (s) => s.replace(/([a-z0-9])([A-Z])/g, '$1-$2').toLowerCase();
-
-// Vaste sectievolgorde: [groep in tokens.json, css-prefix, sectiecommentaar].
-// Bij 'typography' is de prefix leeg: fontSize.sm -> --font-size-sm, fontSans -> --font-sans.
-const SECTIONS = [
-  ['color', 'color', 'Kleuren'],
-  ['typography', '', 'Typografie'],
-  ['spacing', 'space', 'Spacing & Layout'],
-  ['radius', 'radius', 'Borders & Radius'],
-  ['shadow', 'shadow', 'Shadows & Z-index'],
-  ['zIndex', 'z', 'Shadows & Z-index'],
-];
-
-// Uitzondering op de prefixregel: containerMax is een layout-breedte, geen spacing-stap.
-const NAME_EXCEPTIONS = { 'spacing.containerMax': 'container-max' };
-
-const varLines = [];
-let lastComment = null;
-
-const emit = (group, prefix, key, value) => {
-  const name = NAME_EXCEPTIONS[`${group}.${key}`] ?? (prefix ? `${prefix}-${kebab(key)}` : kebab(key));
-  if (value !== null && typeof value === 'object') {
-    for (const [k, v] of Object.entries(value)) emit(group, name, k, v);
-  } else {
-    varLines.push(`  --${name}: ${String(value).trim()};`);
+// Rendert de volledige tokens.css (header + :root-blok) uit tokens.json.
+// Gooit bij een onbekende groep — fail-fast in plaats van stil weglaten.
+export function renderTokensCss(tokens, eol = '\n') {
+  const unknown = unknownGroups(tokens);
+  if (unknown.length)
+    throw new Error(
+      `onbekende groep(en) ${unknown.map((g) => `"${g}"`).join(', ')} in tokens.json — ondersteund: ${GROUP_NAMES.join(', ')} (plus "meta"); breid SECTIONS in scripts/tokens-shared.mjs uit of verwijder de groep`
+    );
+  const lines = [];
+  let lastComment = null;
+  for (const sec of tokenSections(tokens)) {
+    if (sec.comment !== lastComment) {
+      if (lastComment !== null) lines.push('');
+      lines.push(`  /* ${sec.comment} */`);
+      lastComment = sec.comment;
+    }
+    for (const [name, value] of sec.entries) lines.push(`  --${name}: ${value};`);
   }
-};
-
-for (const [group, prefix, comment] of SECTIONS) {
-  if (!(group in tokens)) {
-    console.error(`FAIL  groep "${group}" ontbreekt in tokens.json`);
-    process.exit(1);
-  }
-  if (comment !== lastComment) {
-    if (lastComment !== null) varLines.push('');
-    varLines.push(`  /* ${comment} */`);
-    lastComment = comment;
-  }
-  for (const [k, v] of Object.entries(tokens[group])) emit(group, prefix, k, v);
+  const header = [
+    '/* Basis 0 — Design Tokens (Gegenereerd artefact)',
+    ' * GEGENEREERD UIT tokens.json — NIET DIRECT BEWERKEN.',
+    ' * Wijzig kleuren, typografie, spacing, breakpoints en radius eerst in',
+    ' * basis-0/tokens/tokens.json (enige bron) en genereer/synchroniseer',
+    ' * dit bestand daarna opnieuw; sync vervolgens gericht naar de actieve variant.',
+    ' * Dit bestand bevat UITSLUITEND :root-variabelen — thematische toepassing',
+    ' * (selectoren met var(--...)) hoort bij de variant (bijv. variant-a-edge/src/theme.css).',
+    ' */',
+    '',
+    ':root {',
+  ];
+  return [...header, ...lines, '}', ''].join(eol);
 }
 
-const header = [
-  '/* Basis 0 — Design Tokens (Gegenereerd artefact)',
-  ' * GEGENEREERD UIT tokens.json — NIET DIRECT BEWERKEN.',
-  ' * Wijzig kleuren, typografie, spacing en radius eerst in',
-  ' * basis-0/tokens/tokens.json (enige bron) en genereer/synchroniseer',
-  ' * dit bestand daarna opnieuw; sync vervolgens gericht naar de actieve variant.',
-  ' */',
-  '',
-  ':root {',
-];
+// Een ontbrekend artefact is een lege basis — regenereerbaar zonder voorgaand bestand.
+export function loadExistingCss(path) {
+  return existsSync(path) ? readFileSync(path, 'utf8') : '';
+}
 
-// Vaste thematische sectie (onderdeel van de templating, geen handmatige bewerking):
-// past de :root-tokens daadwerkelijk toe op de Variant A-selectoren, zodat een
-// tokenwijziging in tokens.json zichtbaar effect heeft in de variant.
-const theme = [
-  '',
-  '/* Thematische toepassing (templating) — selectoren passen de :root-tokens toe */',
-  'body {',
-  '  margin: 0;',
-  '  background: var(--color-bg);',
-  '  color: var(--color-text);',
-  '  font-family: var(--font-sans);',
-  '  font-size: var(--font-size-base);',
-  '  line-height: var(--line-height-base);',
-  '}',
-  '',
-  'header {',
-  '  position: sticky;',
-  '  top: 0;',
-  '  z-index: var(--z-header);',
-  '  background: var(--color-surface);',
-  '  border-bottom: 1px solid var(--color-border);',
-  '  padding: var(--space-4) var(--space-6);',
-  '}',
-  '',
-  'header nav,',
-  'footer nav {',
-  '  display: flex;',
-  '  gap: var(--space-6);',
-  '  max-width: var(--container-max);',
-  '  margin: 0 auto;',
-  '}',
-  '',
-  '.hero,',
-  '.highlights,',
-  '.page-header,',
-  '.contact-block {',
-  '  max-width: var(--container-max);',
-  '  margin: 0 auto;',
-  '  padding: var(--space-8) var(--space-6);',
-  '}',
-  '',
-  '.hero h1,',
-  '.page-header h1 {',
-  '  margin: 0 0 var(--space-4);',
-  '  font-size: var(--font-size-2xl);',
-  '  line-height: var(--line-height-tight);',
-  '}',
-  '',
-  '.hero p,',
-  '.page-header p {',
-  '  margin: 0 0 var(--space-6);',
-  '  font-size: var(--font-size-lg);',
-  '  color: var(--color-text-muted);',
-  '}',
-  '',
-  '.cta {',
-  '  display: inline-block;',
-  '  padding: var(--space-3) var(--space-6);',
-  '  background: var(--color-primary);',
-  '  color: var(--color-primary-contrast);',
-  '  font-weight: 600;',
-  '  text-decoration: none;',
-  '  border-radius: var(--radius-md);',
-  '  box-shadow: var(--shadow-sm);',
-  '}',
-  '',
-  '.cta:hover,',
-  '.cta:focus {',
-  '  box-shadow: var(--shadow-md);',
-  '}',
-  '',
-  '.highlights h2,',
-  '.contact-block h2 {',
-  '  margin: 0 0 var(--space-4);',
-  '  font-size: var(--font-size-xl);',
-  '}',
-  '',
-  '.highlights ul {',
-  '  margin: 0;',
-  '  padding: 0;',
-  '  list-style: none;',
-  '  display: grid;',
-  '  gap: var(--space-6);',
-  '}',
-  '',
-  '.highlights h3 {',
-  '  margin: 0 0 var(--space-2);',
-  '  font-size: var(--font-size-lg);',
-  '}',
-  '',
-  '.highlights p,',
-  '.contact-block p {',
-  '  margin: 0;',
-  '  color: var(--color-text-muted);',
-  '}',
-  '',
-  'footer {',
-  '  margin-top: var(--space-12);',
-  '  padding: var(--space-6);',
-  '  background: var(--color-surface);',
-  '  border-top: 1px solid var(--color-border);',
-  '}',
-  '',
-  '.debug {',
-  '  max-width: var(--container-max);',
-  '  margin: var(--space-8) auto;',
-  '  padding: var(--space-4) var(--space-6);',
-  '  font-family: var(--font-mono);',
-  '  font-size: var(--font-size-sm);',
-  '}',
-];
+const isMain = process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url);
 
-const existing = readFileSync(cssPath, 'utf8');
-const eol = existing.includes('\r\n') ? '\r\n' : '\n';
-const output = [...header, ...varLines, '}', ...theme, ''].join(eol);
-
-if (process.argv.includes('--check')) {
-  if (output === existing) {
-    console.log('ok    tokens.css is actueel (synchroon met tokens.json)');
-  } else {
-    console.error('FAIL  tokens.css is niet actueel — run: node scripts/generate-tokens-css.mjs');
+if (isMain) {
+  try {
+    const jsonText = readFileSync(jsonPath, 'utf8');
+    const tokens = JSON.parse(jsonText);
+    const existing = loadExistingCss(cssPath);
+    const eol = (existing || jsonText).includes('\r\n') ? '\r\n' : '\n';
+    const output = renderTokensCss(tokens, eol);
+    if (process.argv.includes('--check')) {
+      if (!existsSync(cssPath)) {
+        console.error('FAIL  tokens.css ontbreekt — regenereerbaar met: node scripts/generate-tokens-css.mjs');
+        process.exit(1);
+      }
+      if (output === existing) {
+        console.log('ok    tokens.css is actueel (synchroon met tokens.json)');
+      } else {
+        console.error('FAIL  tokens.css is niet actueel — run: node scripts/generate-tokens-css.mjs');
+        process.exit(1);
+      }
+    } else {
+      writeFileSync(cssPath, output);
+      console.log('ok    tokens.css gegenereerd uit tokens.json');
+    }
+  } catch (err) {
+    console.error(`FAIL  ${err.message}`);
     process.exit(1);
   }
-} else {
-  writeFileSync(cssPath, output);
-  console.log('ok    tokens.css gegenereerd uit tokens.json');
 }
