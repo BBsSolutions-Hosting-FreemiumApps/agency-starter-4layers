@@ -2,6 +2,11 @@
 
 Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` doorgevoerd en hier vastgelegd voordat varianten worden bijgewerkt.
 
+## Conventies voor entries en checkboxes
+- Elke entry heeft een **datum**, een **auteur** (mens of agent) en een **reden**. Live-wissels registreren bovendien: vóór-/nástatus, artefact (deploy-commit), approver, routecontrole en rollbackdoel.
+- **Sync-checkboxsemantiek:** `[ ]` = sync/test voor die variant is nog niet uitgevoerd; `[x]` = uitgevoerd, met vermelding van het type (`bronwijziging`, `documentatie-sync`, `staging-geverifieerd`, `live-deployed`). Wie de wijziging doorvoert, vinkt af — met verwijzing naar de commit of PR waar dat vastligt.
+- Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
+
 ## [2026-11-28] - Initiële setup
 ### Toegevoegd
 - Template-repository `agency-starter-4layers` aangemaakt als neutrale private template (zonder klantspecifieke data).
@@ -22,7 +27,7 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 ### Gewijzigd
 - `AGENTS.md`: governance aangescherpt met behoud van de 1-Live-regel (maximaal 1 variant `LIVE`; bij een wissel eerst `STATUS.md` bijwerken en de oude variant direct op `STANDBY`). Nieuwe Stap 5 (preview- en publicatiecheck) en regels 5-7: publieke pagina's tonen nooit ruwe bron-, meta- of debug-JSON; preview/staging altijd `noindex`; template blijft neutraal zonder klantspecifieke testdata.
 - `STATUS.md`: neutraal gemaakt — placeholders in plaats van een vooraf ingestelde `LIVE`-variant en geen klantspecifieke syncdata.
-- `basis-0/content/pages.json` en `basis-0/tokens/tokens.json`: `meta`-blok gemarkeerd met `"visibility": "internal"` zodat het nooit op publieke pagina's wordt gerenderd; domeinplaceholder neutraal gemaakt.
+- `basis-0/content/pages.json` en `basis-0/tokens/tokens.json`: `meta`-blok gemarkeerd met `"visibility": "internal"` als intern classificatieveld — afdwinging dat interne keys nooit op publieke pagina's worden gerenderd gebeurt via de whitelist-renderregels (zie `basis-0/content/README.md`), niet via het label zelf; domeinplaceholder neutraal gemaakt.
 - `basis-0/content/README.md` (nieuw): renderregels voor varianten — alleen publieke content renderen, debug-JSON uitsluitend via `?debug=1` op `noindex`-staging in een ingeklapt `<details>`-blok onderaan.
 - `variant-a-edge/README.md`, `variant-b-wordpress/README.md`, `variant-c-app/README.md`: preview- en debugregels toegevoegd (geen bron-/debug-JSON op publieke pagina's, preview `noindex`); `variant-b` is in de template niet langer standaard `LIVE`.
 
@@ -35,3 +40,43 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 
 ### Sync-status naar varianten
 - [x] Preview-/debugregel in Variant B gelijkgetrokken met Variant A en C (documentatie-sync)
+
+## [2026-11-28] - Ronde 1 audit-fixes: wisselvolgorde, brondata en placeholders
+### Gewijzigd
+- **Live-wisselvolgorde op één lijn** in `AGENTS.md`, `STATUS.md` en de drie variant-README's: statuswijziging (oude variant op `STANDBY` + nieuwe op `LIVE`) atomair in één statuscommit, altijd vóór de DNS-mutatie, gevolgd door verificatie op live en rollback (DNS én status terug) bij falen. Hiermee is het dubbel-`LIVE`-window uit `STATUS.md` en `variant-b/README.md` gesloten.
+- `basis-0/content/pages.json`: ontbrekende pagina's `/over-ons` en `/privacy` toegevoegd aan `pages[]`, zodat de `navigation`-links (header/footer) niet langer naar gegarandeerde 404's wijzen. `basis-0/content/README.md` legt de nav↔`pages[]`-consistentie vast als renderregel.
+- **Tokens-bronverhouding vastgelegd:** `basis-0/tokens/tokens.json` is de enige bewerkbare bron (meta-veld `generates`); `tokens.css` is gemarkeerd als gegenereerd artefact ("niet direct bewerken"). Verwijzingen bijgewerkt in `AGENTS.md`, `basis-0/figma/README.md` en de README's van Variant A, B en C.
+- **DNS-neutrale placeholders:** alle resolverende placeholder-domeinen (`klantnaam.nl`, `a-klantnaam.pages.dev`, `app-klantnaam.vercel.app`, `staging.klantnaam.nl`) vervangen door `.example`-placeholders in `STATUS.md` en de variant-README's; `AGENTS.md` regel 7 en `content/README.md` schrijven DNS-neutrale placeholders nu voor.
+- `STATUS.md` en `variant-b-wordpress/README.md`: het live-hoofddomein is gelabeld als *bestemming* bij livegang — niet als actieve status van de `STANDBY`-variant B, die nu een eigen staging-placeholder heeft.
+
+### Sync-status naar varianten
+- [x] Documentatie-sync in README's van Variant A, B en C (wisselvolgorde, placeholders, tokens-verwijzing)
+
+## [2026-11-28] - Ronde 2 audit-fixes: machine-status, goedkeuring, schema en rendercontract
+### Toegevoegd
+- `STATUS.md`: machine-leesbare YAML-frontmatter (`schema_version`, `live_variant: none`, `variants.a/b/c` met `status`, `preview_url`, `basis0_commit`, `deploy_commit`, `test_status`, en `last_switch` met `date`/`from`/`to`/`approved_by`/`approval_ref`/`rollback_target`). Invarianten gedocumenteerd: `live_variant` maximaal één variant, frontmatter en tabel synchroon in één statuscommit.
+- `basis-0/content/pages.schema.json` (nieuw): JSON Schema (draft 2020-12) voor `pages.json` met de whitelist (`navigation`, `cta`, `pages`), verplichte `visibility: internal` op alle overige top-level keys, de `sections[].type`-enum (`hero`, `highlights`, `page-header`, `contact-block`) en verplichte velden per type. `$schema`-verwijzing toegevoegd in `pages.json`.
+- `CHANGELOG.md`: conventies-blok voor entries (datum/auteur/reden; live-wissels met vóór-/nástatus, artefact, approver, routecontrole, rollbackdoel) en checkboxsemantiek (`bronwijziging`/`documentatie-sync`/`staging-geverifieerd`/`live-deployed`; open vinkje blokkeert live-wissel).
+
+### Gewijzigd
+- **Goedkeuringspad vastgelegd** in `AGENTS.md` (Stap 4) en `STATUS.md` (sectie "Goedkeuring"): elke live-wissel/DNS-mutatie vereist voorafgaande goedkeuring van de benoemde approver (klantkopie: projecteigenaar/opdrachtgever; template: niemand benoemd), vastgelegd in `last_switch.approved_by`/`approval_ref` én de wissel-entry — zonder vastgelegde goedkeuring geen DNS-mutatie. Wissel-overzicht uitgebreid met goedkeurings- en `last_switch`-stappen.
+- **`visibility: internal`-renderregel gegeneraliseerd** in `AGENTS.md`, `basis-0/content/README.md` en de drie variant-README's: renderer-contract met exacte whitelist `navigation`/`cta`/`pages`; elke andere top-level key met `visibility: internal` wordt nooit gerenderd in geen enkele payload (HTML, bundles, RSC-data, API, sourcemaps); `visibility: internal` is een classificatieveld — de whitelist is de afdwinging; debug op live volledig uit (`?debug=1` genegeerd/404). Variant B heeft nu dezelfde expliciete allowlist als A en C.
+- Oude CHANGELOG-claim gecorrigeerd: `visibility: internal` "garandeert" geen lekpreventie — het is een classificatieveld dat via allowlist-rendering en controles wordt afgedwongen.
+- `basis-0/content/README.md` en `basis-0/figma/README.md`: sectietype-tabel en schema-verwijzing toegevoegd; `pages.schema.json` is gezaghebbend voor `sections[].type`.
+
+### Sync-status naar varianten
+- [x] Documentatie-sync in README's van Variant A, B en C (allowlist/debugcontract + schema-verwijzing)
+
+## [2026-11-28] - Ronde 3 audit-fixes: CI-gate, CODEOWNERS en PR-template
+### Toegevoegd
+- `.github/workflows/validate.yml` (nieuw): CI-gate op PR's en pushes naar `main` — JSON-syntaxis, `pages.json` tegen `pages.schema.json` (ajv, draft 2020-12), nav↔pages-invariant, tokens-drift, de 1-Live-regel (`count(live) ≤ 1`, frontmatter↔tabel-sync, hoofddomein niet actief bij `STANDBY`) en DNS-neutrale placeholders.
+- `scripts/validate-content.mjs` en `scripts/validate-governance.mjs` (nieuw): dependency-vrije validators die dezelfde checks lokaal en in CI draaien.
+- `.github/CODEOWNERS` (nieuw): verplichte review-eigenaren voor `basis-0/`, `AGENTS.md`, `STATUS.md`, `CHANGELOG.md`, `README.md`, `.github/` en `scripts/` — met `@[GITHUB-TEAM-NAAM]` als in te vullen placeholder in de klantkopie.
+- `.github/pull_request_template.md` (nieuw): PR-checklist met bron-/preview-eisen én het vastgelegde goedkeurings- en rollbackpad bij live-wissels (approver, statuscommit vóór DNS, `last_switch`/`rollback_target`, postdeploy-verificatie).
+- `AGENTS.md` sectie 4 "Afdwinging" (nieuw): verwijst naar CI, CODEOWNERS en PR-gate in plaats van alleen proza-regels.
+- `README.md`: aanlooproute toegevoegd (documentatie-index, klantkopie-start in 3 stappen, verwijzing naar branch protection).
+
+### Sync-status naar varianten
+- [ ] Variant A (Edge / Astro)
+- [ ] Variant B (WordPress)
+- [ ] Variant C (Next.js / App)

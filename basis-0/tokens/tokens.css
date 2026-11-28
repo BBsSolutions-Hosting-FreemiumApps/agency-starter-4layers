@@ -1,6 +1,8 @@
-/* Basis 0 — Design Tokens (Bron)
- * Pas kleuren, typografie, spacing en radius eerst hier aan
- * en synchroniseer daarna gericht naar de actieve variant.
+/* Basis 0 — Design Tokens (Gegenereerd artefact)
+ * GEGENEREERD UIT tokens.json — NIET DIRECT BEWERKEN.
+ * Wijzig kleuren, typografie, spacing en radius eerst in
+ * basis-0/tokens/tokens.json (enige bron) en genereer/synchroniseer
+ * dit bestand daarna opnieuw; sync vervolgens gericht naar de actieve variant.
  */
 
 :root {

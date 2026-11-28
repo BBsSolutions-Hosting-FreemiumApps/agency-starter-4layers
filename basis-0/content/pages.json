@@ -1,4 +1,5 @@
 {
+  "$schema": "./pages.schema.json",
   "meta": {
     "layer": "basis-0",
     "role": "content-source",
@@ -78,6 +79,19 @@
       ]
     },
     {
+      "id": "over-ons",
+      "slug": "/over-ons",
+      "title": "Over ons — [Klantnaam]",
+      "description": "Korte introductie van het team, de werkwijze en de achtergrond van het bedrijf.",
+      "sections": [
+        {
+          "type": "page-header",
+          "heading": "Over ons",
+          "subheading": "Korte introductie van het team en de werkwijze."
+        }
+      ]
+    },
+    {
       "id": "contact",
       "slug": "/contact",
       "title": "Contact — [Klantnaam]",
@@ -87,6 +101,19 @@
           "type": "contact-block",
           "heading": "Direct contact",
           "body": "Vul het formulier in of neem rechtstreeks contact op via de bekende kanalen."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "slug": "/privacy",
+      "title": "Privacy — [Klantnaam]",
+      "description": "Privacyverklaring en informatie over de verwerking van persoonsgegevens.",
+      "sections": [
+        {
+          "type": "page-header",
+          "heading": "Privacyverklaring",
+          "subheading": "Hoe wij omgaan met persoonsgegevens en welke rechten bezoekers hebben."
         }
       ]
     }
