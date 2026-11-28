@@ -30,6 +30,10 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - `variant-a-edge/README.md` met uitleg over de Edge/Astro/HTML5-variant en koppeling met `basis-0/tokens/tokens.css` en `basis-0/content/pages.json`.
 - `variant-b-wordpress/README.md` met uitleg over de WordPress + CrocoBuilder-variant en werkafspraak voor synchronisatie via staging.
 - `variant-c-app/README.md` met uitleg over de Next.js/App-variant en overdracht van tokens/content uit `basis-0/`.
+### Sync-status naar varianten
+- [x] Variant A (Edge / Node-renderer) — documentatie-sync (commit 21d794e: eigen variant-README met werkafspraak en koppeling naar Basis 0)
+- [x] Variant B (WordPress) — documentatie-sync (commit 21d794e; idem)
+- [x] Variant C (Next.js / App) — documentatie-sync (commit 21d794e; idem)
 
 ## [2026-11-28] - Preview-governance, neutraliteit en governance aangescherpt
 ### auteur
@@ -346,3 +350,21 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Edge / Node-renderer) — n.v.t. (alleen `scripts/` aangepast; geen variantcode geraakt)
 - [x] Variant B (WordPress) — n.v.t. (standby, geen code)
 - [x] Variant C (Next.js / App) — n.v.t. (standby, geen code)
+## [2026-11-28] - Ronde 16: LAAG consistenty-sweep — docs-drift, governance-uitlijning, Pages CMS, taal (issue #16)
+### auteur
+- Vibe (bouwer, ronde 16), in opdracht van de projecteigenaar via issue #16 (LAAG-bevindingen 9 t/m 12 uit het Antigravity-auditrapport van 28-11-2026).
+### reden
+- Documentatie, governance-tekst en taal volledig uitlijnen, zodat de template als klantkopie zonder interne inconsistenties verkocht kan worden.
+### Gewijzigd
+- `docs/index.html`: sync-regel conform `STATUS.md` (Variant A synchroon t/m `cfbdd83`, tests `pass 2026-11-28` — 71 tests, Ronde 15); "enige gepubliceerde pagina/content" bijgewerkt (`docs/` publiceert nu twee pagina's: index + checklist); map-links naar `docs/` zijn `tree/main`; test-aantal in het variant-a-card naar 71; "styligt" → "stijgt".
+- `docs/checklist.html`: Fase 6 Pages CMS conform de nieuwe AGENTS.md-definitie; "never" → "nooit"; "Styligt" → "Stijgt".
+- `AGENTS.md`: sectie 1 definieert "Pages CMS (content-only)" (git-based CMS op GitHub + Cloudflare Pages; klant bewerkt uitsluitend content en media via e-mailinvite, geen tokens/structuur; opbouw en config bij de projecteigenaar; schema-validatie + CHANGELOG-plicht); Stap 2 noemt de CHANGELOG-eisen (auteur + sync-checkboxes); Stap 3 noemt de echte mapnamen (`variant-a-edge/`, `variant-c-app/`); Stap 4 noemt `last_switch.built_by`/`reviewed_by`.
+- `CHANGELOG.md`: de tweede entry ("Starter-bestanden voor varianten") heeft alsnog een ### Sync-status-blok.
+- `.github/pull_request_template.md`: extra vinkjes voor LIVE-sync met Basis 0, staging-debug-auth en readme-sync; `last_switch` nu inclusief `built_by`/`reviewed_by`.
+- `variant-b-wordpress/README.md` en `variant-c-app/README.md`: "gebruikte" → "gebruikt".
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact; geen DNS-mutatie. Alleen documentatie en tekst gewijzigd — `basis-0/content` en de code in `variant-a-edge/src` zijn inhoudelijk ongewijzigd. Alle CI-stappen lokaal in workflow-volgorde groen (validate-content, tokens --check, variant-a tests + build, scripts tests, ajv, validate-governance).
+### Sync-status naar varianten
+- [x] Variant A (Edge / Node-renderer) — documentatie-sync in deze PR (alleen docs/; geen code geraakt)
+- [x] Variant B (WordPress) — documentatie-sync (README-taalfout)
+- [x] Variant C (Next.js / App) — documentatie-sync (README-taalfout)

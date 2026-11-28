@@ -3,7 +3,7 @@
 **Status:** `STANDBY` in de template — de `LIVE`-variant wordt pas in het klantproject aangewezen via `STATUS.md` (maximaal 1 variant live)
 
 ## Overzicht
-Deze variant gebruikte **WordPress** met **CrocoBuilder** (of Elementor + Crocoblock) voor een dynamische, CMS-gebaseerde opzet. De opmaak en content zijn gekoppeld aan de centrale bron in `basis-0/`.
+Deze variant gebruikt **WordPress** met **CrocoBuilder** (of Elementor + Crocoblock) voor een dynamische, CMS-gebaseerde opzet. De opmaak en content zijn gekoppeld aan de centrale bron in `basis-0/`.
 
 ## Werkwijze
 1. **Bron eerst:** Alle wijzigingen (tokens, teksten, structuur) worden **eerst** vastgelegd in `basis-0/`.
