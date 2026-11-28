@@ -47,7 +47,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 | Laag | Stack | Status | URL / Locatie |
 | :--- | :--- | :--- | :--- |
 | **Basis 0** | Figma + Tokens + Content | `BRON` | `/basis-0/` (intern) |
-| **Variant A** | Astro / HTML5 | `STANDBY` | `https://a.klantnaam.example` (staging/preview-placeholder) |
+| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `STANDBY` | `https://a.klantnaam.example` (staging/preview-placeholder) |
 | **Variant B** | WordPress + CrocoBuilder | `STANDBY` | `https://staging.klantnaam.example` (staging-placeholder — het hoofddomein is bestemming, geen actieve status) |
 | **Variant C** | Next.js / Sanity | `STANDBY` | `https://c.klantnaam.example` (staging/preview-placeholder) |
 

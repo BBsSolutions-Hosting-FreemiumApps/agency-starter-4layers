@@ -3,7 +3,7 @@
 **Status:** `STANDBY` (tenzij anders vermeld in `STATUS.md`)
 
 ## Overzicht
-Deze variant gebruikte **Next.js** (of een alternatieve headless CMS-opzet zoals Sanity + Astro) voor een dynamische, app-achtige ervaring. De opmaak en content zijn gekoppeld aan de centrale bron in `basis-0/`.
+Deze variant gebruikte **Next.js** (of een alternatieve headless CMS-opzet zoals Sanity + een statische frontend) voor een dynamische, app-achtige ervaring. De opmaak en content zijn gekoppeld aan de centrale bron in `basis-0/`.
 
 ## Gebruikte bronnen uit Basis 0
 - **Tokens:** `basis-0/tokens/tokens.json` (enige bron) → `tokens.css` (gegenereerd artefact — regenereer met `node scripts/generate-tokens-css.mjs`, niet direct bewerken) of een Next.js-compatibele vertaling (bijv. via `globals.css` of een design-system module).

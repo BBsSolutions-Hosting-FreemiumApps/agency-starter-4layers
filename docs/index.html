@@ -11,6 +11,8 @@
     Documentatiepagina (geen variant-render): styligt bewust zelfstandig, zonder koppeling
     naar basis-0/tokens/tokens.css, zodat er geen publiek pad naar de bronmap ontstaat.
     NB klantkopie: pas de org/repo-onderdelen van de github.com-verwijzingen aan.
+    De repository is privé: de github.com-links werken alleen voor teamleden met
+    repo-toegang — dit beleid staat zichtbaar vermeld op de pagina (zie AGENTS.md, Stap 5).
   -->
   <style>
     :root {
@@ -79,7 +81,7 @@
   <header class="site">
     <div class="container">
       <h1>agency-starter-4layers</h1>
-      <p class="tagline">Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (Edge/Astro, WordPress/CrocoBuilder, Next.js/App) — altijd maximaal 1 variant live.</p>
+      <p class="tagline">Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (Edge/Node-renderer, WordPress/CrocoBuilder, Next.js/App) — altijd maximaal 1 variant live.</p>
       <span class="badge">Documentatie-overzicht · template · geen variant LIVE</span>
     </div>
   </header>
@@ -95,7 +97,7 @@
           </thead>
           <tbody>
             <tr><td><strong>Basis 0</strong></td><td>Figma + Tokens + Content</td><td class="status">BRON</td><td><code>/basis-0/</code> (intern)</td></tr>
-            <tr><td><strong>Variant A</strong></td><td>Astro / HTML5</td><td class="status">STANDBY</td><td><code>https://a.klantnaam.example</code> (staging/preview-placeholder)</td></tr>
+            <tr><td><strong>Variant A</strong></td><td>Edge / Node-renderer (statisch, geen dependencies)</td><td class="status">STANDBY</td><td><code>https://a.klantnaam.example</code> (staging/preview-placeholder)</td></tr>
             <tr><td><strong>Variant B</strong></td><td>WordPress + CrocoBuilder</td><td class="status">STANDBY</td><td><code>https://staging.klantnaam.example</code> (staging-placeholder — het hoofddomein is bestemming, geen actieve status)</td></tr>
             <tr><td><strong>Variant C</strong></td><td>Next.js / Sanity</td><td class="status">STANDBY</td><td><code>https://c.klantnaam.example</code> (staging/preview-placeholder)</td></tr>
           </tbody>
@@ -106,6 +108,7 @@
 
     <section>
       <h2>Aanlooproute</h2>
+      <p class="muted">Deze GitHub-links werken alleen voor teamleden met toegang tot deze privé-repository; buitenstaanders zien de bronbestanden pas na toegang. De Pages-site zelf is publiek en staat op <code>noindex, nofollow</code>.</p>
       <ul>
         <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/blob/main/AGENTS.md"><code>AGENTS.md</code></a> — vaste workflow- en governanceregels; lees dit eerst (inclusief het goedkeurings- en rollbackpad én de vaste agentrollen en taakvolgorde, sectie 5).</li>
         <li><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/blob/main/STATUS.md"><code>STATUS.md</code></a> — huidige live-status: machine-leesbare frontmatter, statustabel en het canonieke wissel-overzicht (status altijd vóór DNS).</li>
@@ -130,7 +133,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/variant-a-edge">variant-a-edge/ — Edge / Astro / HTML5 (STANDBY)</a></h3>
+        <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/variant-a-edge">variant-a-edge/ — Edge / Node-renderer (STANDBY)</a></h3>
         <ul>
           <li>Reference-renderer met runtime-afdwinging van het publieke contract: <code>src/allowlist.mjs</code> (DTO-whitelist), <code>src/guard.mjs</code> (harde lek-blokkade), <code>src/render.mjs</code>, <code>src/server.mjs</code> (noindex, basic auth, debug hard-off in productie), <code>src/build.mjs</code> en <code>src/serve.mjs</code>.</li>
           <li><code>test/</code> — 19 tests (allowlist, guard, server, build-smoke); draaien mee in de CI-gate.</li>
@@ -145,7 +148,7 @@
       <div class="card">
         <h3><a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers/tree/main/variant-c-app">variant-c-app/ — Next.js / App (STANDBY)</a></h3>
         <ul>
-          <li>Headless-alternatief (Next.js of bijv. Sanity + Astro); tokens/content overgenomen uit <code>basis-0/</code> volgens hetzelfde renderer-contract.</li>
+          <li>Headless-alternatief (Next.js of bijv. Sanity + een statische frontend); tokens/content overgenomen uit <code>basis-0/</code> volgens hetzelfde renderer-contract.</li>
         </ul>
       </div>
       <div class="card">
@@ -168,7 +171,7 @@
     <section>
       <h2>Zo start je een klantkopie</h2>
       <ol>
-        <li>Kopieer deze template en vul de placeholders in: <code>[Klantnaam]</code>, de DNS-neutrale domeinplaceholders (<code>.example</code> → het echte klantdomein) en <code>@[GITHUB-TEAM-NAAM]</code> in <code>.github/CODEOWNERS</code>.</li>
+        <li>Kopieer deze template en vul de placeholders in: <code>[Klantnaam]</code>, de DNS-neutrale domeinplaceholders (<code>.example</code> → het echte klantdomein) en vervang <code>@BenjaminSmitBBsS</code> in <code>.github/CODEOWNERS</code> door het eigen GitHub-account of team.</li>
         <li>Wijs in <code>STATUS.md</code> exact één variant aan als <code>LIVE</code> — statuscommit altijd vóór de DNS-mutatie (zie het wissel-overzicht).</li>
         <li>Schakel branch protection in op <code>main</code> in GitHub: required pull-request reviews (CODEOWNERS) + required statuscheck <code>Validate</code> — zie <code>AGENTS.md</code>, sectie 4.</li>
       </ol>
@@ -177,7 +180,7 @@
 
   <footer class="site">
     <div class="container">
-      <p>Deze pagina is de enige gepubliceerde content van deze repository op GitHub Pages en staat op <code>noindex, nofollow</code>. Bron van waarheid is de repository zelf: <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers">agency-starter-4layers op GitHub</a>. De actuele LIVE/STANDBY-stand staat altijd in <code>STATUS.md</code>.</p>
+      <p>Deze pagina is de enige gepubliceerde content van deze repository op GitHub Pages en staat op <code>noindex, nofollow</code>. Bron van waarheid is de repository zelf: <a href="https://github.com/BBsSolutions-Hosting-FreemiumApps/agency-starter-4layers">agency-starter-4layers op GitHub</a> (privé — de link werkt alleen voor teamleden met repo-toegang). De actuele LIVE/STANDBY-stand staat altijd in <code>STATUS.md</code>.</p>
     </div>
   </footer>
 </body>

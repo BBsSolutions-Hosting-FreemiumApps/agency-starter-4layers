@@ -253,3 +253,21 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact. `basis-0/content` en `basis-0/tokens` zijn niet aangeraakt; geen content- of tokens-wijziging. `node scripts/validate-content.mjs` en `node scripts/validate-governance.mjs` geslaagd.
 ### Sync-status naar varianten
 - [x] Documentatie-sync (governance-fix zonder variantimpact; `basis-0/` ongewijzigd)
+
+## [2026-11-28] - Ronde 12: resterende LAAG-bevindingen Devin-audit (issue #8)
+### auteur
+- Vibe (bouwer, ronde 12), in opdracht van de projecteigenaar via issue #8 (slotronde van de Devin-audit van 28-11-2026).
+### reden
+- Zes LAAG-bevindingen uit de audit waren open: ongedefinieerde term "readme-sync", Variant A abusievelijk "Astro" terwijl de code een dependency-vrije Node-renderer is, Gemini alleen in de taakvolgorde en niet in de rollenlijst, geen branch-hygiëne-afspraak, een ongeldige `@[GITHUB-TEAM-NAAM]`-placeholder in CODEOWNERS, en GitHub-links in de publieke docs die voor buitenstaanders een 404 geven bij een privé-repo.
+### Gewijzigd
+- `AGENTS.md`: **readme-sync gedefinieerd** (sectie 5: geen aparte readme-branch — `README.md`/`docs/` worden in dezelfde PR/commit als de wijziging bijgewerkt); **Variant A-naamgeving** gecorrigeerd naar "Edge / Node-renderer (statisch, geen dependencies)" (sectie 1; "Sanity + Astro" → "Sanity + statische frontend"); **Gemini toegevoegd aan de rollenlijst** (late architectuur- en templatereview: Antigravity/Gemini, matching met taakvolgorde stap 5); **branch-hygiëne-afspraak** vastgelegd (gemergde head-branches direct na merge verwijderd; instelling "Automatically delete head branches" door de projecteigenaar); regel 7 en sectie 4 aangepast aan de geldige CODEOWNERS-eigenaar; **docs-linksbeleid** vastgelegd in Stap 5 (Pages-site publiek, repo privé — links in `docs/` werken alleen voor teamleden met repo-toegang, zichtbaar vermeld in de docs).
+- `.github/CODEOWNERS`: ongeldige placeholder `@[GITHUB-TEAM-NAAM]` vervangen door `@BenjaminSmitBBsS` (geldig template-owner), met comment dat elke klantkopie dit door het eigen account/team vervangt (verplichte stap, zie `MIGRATION.md` sectie 4).
+- `README.md`, `STATUS.md`, `docs/index.html`: Variant A consistent hernoemd (Edge/Node-renderer); CODEOWNERS-instructie bijgewerkt (`@BenjaminSmitBBsS` vervangen in de klantkopie).
+- `docs/index.html`: zichtbare melding dat de GitHub-links alleen werken voor teamleden met toegang tot de privé-repo; `docs/checklist.html`: fase-1-item mee bijgewerkt.
+- `variant-a-edge/README.md` en `variant-c-app/README.md`: naamgeving consistent met de werkelijke code (Node/Edge-renderer zonder dependencies); **geen code-wijziging** in de varianten.
+- `MIGRATION.md` sectie 4: CODEOWNERS-vervanging als verplichte stap bij de klantkopie gedocumenteerd.
+- **Branch-opruim:** de gemergde remote branches `vibe/ronde-7-agentrollen`, `vibe/ronde-9-checklist`, `vibe/ronde-10-merge-regels` en `vibe/ronde-11-changelog-status` zijn na merge verwijderd.
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact. `basis-0/content`, `basis-0/tokens` en de code van de varianten zijn niet aangeraakt. `node scripts/validate-content.mjs` en `node scripts/validate-governance.mjs` geslaagd.
+### Sync-status naar varianten
+- [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` en variant-code ongewijzigd)
