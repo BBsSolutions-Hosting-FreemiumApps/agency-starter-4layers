@@ -150,17 +150,16 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 ### Sync-status naar varianten
 - [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` ongewijzigd)
 
-## [2026-11-28] - Ronde 8: MIGRATIE.md (migratie-recept bestaande site naar Basis 0) + Engelse vertaling
+## [2026-11-28] - Ronde 8: MIGRATION.md (migratie-recept bestaande site naar Basis 0)
 ### reden
 - De 4-lagenstructuur had geen vast recept voor de omgekeerde richting: een bestaande site of systeem (WordPress, headless zoals Sanity, of een code-variant) overzetten naar Basis 0. Zonder recept dreigt ad-hoc reverse-engineering en directe variant-naar-variant-conversie, in strijd met de één-bron-regel.
 
 ### Toegevoegd
-- `MIGRATIE.md` (nieuw, canoniek): vast migratie-recept — audit eerst (alleen rapporteren), sectietypes vaststellen en zo nodig eerst `pages.schema.json` + `basis-0/content/README.md` uitbreiden, design terug naar `tokens.json` (regenereren via de generator), content normaliseren naar `pages.json` (whitelist + validatie), bron eerst en daarna pas uitzetten naar variant(en), testen op staging. Inclusief moeilijkheidsindicatie per brontype (statisch laag, headless middel, WordPress hoog) en de harde regels: altijd via Basis 0, nooit direct variant-naar-variant, de live bron-site uitsluitend lezen.
-- `MIGRATION.md` (nieuw): Engelse vertaling van het recept; bij verschil is `MIGRATIE.md` canoniek.
+- `MIGRATION.md` (nieuw): vast migratie-recept — audit eerst (alleen rapporteren), sectietypes vaststellen en zo nodig eerst `pages.schema.json` + `basis-0/content/README.md` uitbreiden, design terug naar `tokens.json` (regenereren via de generator), content normaliseren naar `pages.json` (whitelist + validatie), bron eerst en daarna pas uitzetten naar variant(en), testen op staging. Inclusief moeilijkheidsindicatie per brontype (statisch laag, headless middel, WordPress hoog) en de harde regels: altijd via Basis 0, nooit direct variant-naar-variant, de live bron-site uitsluitend lezen.
 
 ### Gewijzigd
 - `AGENTS.md`: verwijzing naar het migratie-recept in sectie 1 (onder de Live-regel).
-- `README.md` en `docs/index.html`: `MIGRATIE.md`/`MIGRATION.md` opgenomen in de aanlooproute.
+- `README.md` en `docs/index.html`: `MIGRATION.md` opgenomen in de aanlooproute.
 
 ### Governance-check
 - Geen live-wissel: `live_variant: none`; de 1-Live-regel is intact. `basis-0/` en de variant-mappen zijn niet aangeraakt; geen content- of tokens-wijziging. `STATUS.md` in deze ronde ongewijzigd.

@@ -1,37 +1,37 @@
-# Migration recipe: existing site to Basis 0
+# Migratie-recept: bestaande site naar Basis 0
 
-This file is the English translation of `MIGRATIE.md`. The Dutch version (`MIGRATIE.md`) is canonical; in case of conflict, the Dutch version prevails.
+Vast recept voor het overzetten van een bestaande site of systeem (WordPress, headless zoals Sanity, of een statische/code-variant) naar de 4-lagenstructuur van deze repo.
 
-## 1. Core rule
-Every migration runs through **Basis 0**. Never convert directly from one variant to another, and never modify the live source site during the migration. The existing site is read-only input (work on a copy/staging); all output lands in `basis-0/` first with a `CHANGELOG.md` entry, and only then are variants generated or updated.
+## 1. Kernregel
+Elke migratie loopt via **Basis 0**. Nooit direct van variant naar variant, en nooit de live bron-site aanpassen tijdens de migratie. De bestaande site is read-only invoer (werk op een kopie/staging); alle output komt eerst in `basis-0/` met een `CHANGELOG.md`-entry, en pas daarna worden varianten gegenereerd of bijgewerkt.
 
-## 2. Difficulty per source type
-| Source | Difficulty | Notes |
+## 2. Moeilijkheid per brontype
+| Bron | Moeilijkheid | Toelichting |
 | :--- | :--- | :--- |
-| Static HTML/CSS (or code variant A/C) | low | Structure and styles live in the code; extracting them into `pages.json` and `tokens.json` is reading work. |
-| Headless (e.g. Sanity) | medium | Content is already structured; export as JSON and map it field by field onto `pages.json`. The work is in section-type mapping. |
-| WordPress (CrocoBuilder/Elementor) | high | Content lives in the database plus builder widget trees; styles and sections must be remodelled page by page. |
+| Statische HTML/CSS (of code-variant A/C) | laag | Structuur en stijlen staan in de code; uitkleden naar `pages.json` en `tokens.json` is leeswerk. |
+| Headless (bijv. Sanity) | middel | Content is al gestructureerd; exporteer als JSON en map veld-voor-veld op `pages.json`. Het werk zit in de sectietype-mapping. |
+| WordPress (CrocoBuilder/Elementor) | hoog | Content zit in de database plus builder-widgetbomen; stijlen en secties moeten per pagina gehermodelleerd worden. |
 
-## 3. Fixed step plan
-### Step 0 — Audit first (report only)
-The audit round inventories the source site and only reports: page overview, sections per page, texts, media, links, forms, styles used (colours, fonts, spacing) and dependencies (plugins, embeds, external scripts). A migration/fix round only starts after explicit approval by the project owner.
+## 3. Vast stappenplan
+### Stap 0 — Audit eerst (alleen rapporteren)
+De auditronde inventariseert de bron-site en rapporteert uitsluitend: pagina-overzicht, secties per pagina, teksten, media, links, formulieren, gebruikte stijlen (kleuren, fonts, spacing) en afhankelijkheden (plugins, embeds, externe scripts). Een migratie-/fixronde start pas na expliciete goedkeuring van de projecteigenaar.
 
-### Step 1 — Determine section types
-Compare the inventoried sections against the allowed `sections[].type` values in `pages.schema.json`. If a type is missing, extend the schema first: new type in `pages.schema.json` + the table in `basis-0/content/README.md` + a `CHANGELOG.md` entry, before any renderer uses it.
+### Stap 1 — Sectietypes vaststellen
+Vergelijk de geïnventariseerde secties met de toegestane `sections[].type`-waarden in `pages.schema.json`. Ontbreekt een type, dan wordt dat eerst uitgebreid: nieuw type in `pages.schema.json` + de tabel in `basis-0/content/README.md` + een `CHANGELOG.md`-entry, vóórdat renderers het gebruiken.
 
-### Step 2 — Reverse the design into tokens
-Normalise colours, fonts, spacing and breakpoints into `basis-0/tokens/tokens.json` (the only source) and regenerate `tokens.css` with `node scripts/generate-tokens-css.mjs`. Never carry over hardcoded values where a token exists.
+### Stap 2 — Design terug naar tokens
+Normaliseer kleuren, fonts, spacing en breakpoints naar `basis-0/tokens/tokens.json` (enige bron) en regenereer `tokens.css` met `node scripts/generate-tokens-css.mjs`. Geen hardcoded waarden overnemen als er een token bestaat.
 
-### Step 3 — Normalise content
-Convert texts and structure into `basis-0/content/pages.json`: only the whitelist `navigation`, `cta` and `pages`; every other top-level key gets `"visibility": "internal"`. Every `navigation` slug points to an existing page in `pages[]`. Validate against `pages.schema.json` and run the validators locally (`validate-content.mjs`, `validate-governance.mjs`).
+### Stap 3 — Content normaliseren
+Zet teksten en structuur om naar `basis-0/content/pages.json`: alleen de whitelist `navigation`, `cta` en `pages`; alle andere top-level keys krijgen `"visibility": "internal"`. Elke `navigation`-slug verwijst naar een bestaande pagina in `pages[]`. Valideer tegen `pages.schema.json` en draai de validators lokaal (`validate-content.mjs`, `validate-governance.mjs`).
 
-### Step 4 — Source first, then fan out
-Record everything in `basis-0/` with a `CHANGELOG.md` entry (date, author, reason; sync checkboxes). Only then fan out to the requested variant(s): A and C via tokens/content sync, B via the CrocoBuilder/Novamira workflow on staging. Direct source-variant to target-variant conversion without Basis 0 is forbidden.
+### Stap 4 — Bron eerst, dan uitzetten
+Leg alles vast in `basis-0/` met een `CHANGELOG.md`-entry (datum, auteur, reden; sync-checkboxes). Zet pas daarna uit naar de gevraagde variant(en): A en C via tokens/content-sync, B via de CrocoBuilder/Novamira-workflow op staging. Direct van bron-variant naar doel-variant zonder Basis 0 is verboden.
 
-### Step 5 — Test and wrap up
-Test on staging (desktop/mobile, links, forms, console errors; `noindex`). Report per change which layer and files were changed and whether the LIVE variant is still in sync with Basis 0. If the migration results in a live switch, the canonical switch overview in `STATUS.md` applies (status commit before DNS).
+### Stap 5 — Testen en afronden
+Test op staging (desktop/mobiel, links, formulieren, console-fouten; `noindex`). Rapporteer per wijziging welke laag en bestanden zijn aangepast en of de LIVE-variant synchroon loopt met Basis 0. Levert de migratie een live-wissel op, dan geldt het canonieke wissel-overzicht in `STATUS.md` (statuscommit vóór DNS).
 
-## 4. Agreements
-- One migration phase or finding per issue/prompt; one GitHub issue with acceptance criteria and a definition of done per phase.
-- One AI tool at a time on the same repo (`AGENTS.md`, section 5); the builder delivers branch + PR.
-- Client copy: placeholders and DNS-neutral domains (`.example`/`.invalid`) until client provisioning; the migration runs on a copy/staging, never on the live source site.
+## 4. Afspraken
+- Eén migratiefase of bevinding per opdracht/prompt; per fase een GitHub-issue met acceptatiecriteria en definitie van klaar.
+- Eén AI-tool tegelijk op dezelfde repo (`AGENTS.md`, sectie 5); de bouwer levert branch + PR.
+- Klantkopie: placeholders en DNS-neutrale domeinen (`.example`/`.invalid`) tot klantprovisioning; de migratie draait op een kopie/staging, nooit op de live bron-site.
