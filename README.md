@@ -9,6 +9,7 @@ Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (
 - `basis-0/` — bron van waarheid: `tokens/tokens.json` (enige bron; `tokens.css` is gegenereerd), `content/pages.json` + `pages.schema.json`, `content/README.md` (renderer-contract), `figma/`.
 - `variant-a-edge/`, `variant-b-wordpress/`, `variant-c-app/` — de drie varianten (hooguit één `LIVE`, de rest `STANDBY` op staging/preview).
 - `.github/` — CI-gate (`workflows/validate.yml`), `CODEOWNERS` en de PR-template; `scripts/` bevat de validators en de tokens-generator (`generate-tokens-css.mjs`, incl. `--check` voor CI).
+- `docs/` — statische documentatie-overzichtspagina voor GitHub Pages (`docs/index.html`, `noindex, nofollow`); publiceer uitsluitend deze map (Pages-source: `main` / `docs`) zodat `basis-0/`, `scripts/` en variant-code niet publiek bereikbaar zijn.
 
 ## Zo start je een klantkopie
 1. Kopieer deze template en vul de placeholders in: `[Klantnaam]`, de DNS-neutrale domeinplaceholders (`.example` → het echte klantdomein) en `@[GITHUB-TEAM-NAAM]` in `.github/CODEOWNERS`.

@@ -74,6 +74,8 @@ const SKIP = new Set([
 ]);
 const ALLOWED_HOSTS = new Set([
   'json-schema.org', 'devin.ai', 'www.w3.org', 'w3.org', 'ietf.org', 'rfc-editor.org',
+  // Infrastructuur-host (geen klantdomein): klikbare GitHub-verwijzingen in docs/index.html
+  'github.com',
 ]);
 const RESOLVABLE = /(?:[\w-]+\.)+(?:nl|be|de|eu|io|co|dev|app|com|net|org|info|xyz)\b/g;
 const files = execSync('git ls-files', { cwd: root, encoding: 'utf8' }).split('\n').filter(Boolean);
