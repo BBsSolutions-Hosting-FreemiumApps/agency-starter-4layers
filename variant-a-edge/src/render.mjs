@@ -38,7 +38,7 @@ const renderSection = (s, cta) => {
   <p>${escapeHtml(s.body)}</p>
 </section>`;
     default:
-      throw new Error(`onbekend sectietype "${s?.type}" — erweit in pages.schema.json`);
+      throw new Error(`onbekend sectietype "${s?.type}" — uitbreiden in pages.schema.json`);
   }
 };
 
@@ -64,6 +64,7 @@ export function renderPage({ source, slug, noindex = false, debug = false }) {
 <html lang="nl">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 ${robots}  <title>${escapeHtml(page.title)}</title>
   <meta name="description" content="${escapeHtml(page.description)}">
   <link rel="stylesheet" href="/tokens.css">

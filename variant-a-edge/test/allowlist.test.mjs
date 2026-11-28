@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { toPublicDto, internalTopLevelKeys } from '../src/allowlist.mjs';
+import { toPublicDto, internalTopLevelKeys, assertSafePath } from '../src/allowlist.mjs';
 
 const realSource = JSON.parse(readFileSync(new URL('../../basis-0/content/pages.json', import.meta.url), 'utf8'));
 
@@ -36,4 +36,24 @@ test('missende whitelist key → fail-fast (contractschending), geen stille part
   const broken = structuredClone(realSource);
   delete broken.cta;
   assert.throws(() => toPublicDto(broken), /cta/);
+});
+
+// --- HOOG-fix (Ronde 14): same-origin slug/href-validatie in de allowlist — fail-fast ---
+test('assertSafePath accepteert alléén same-origin paden', () => {
+  for (const ok of ['/', '/diensten', '/over-ons', '/a/b-c-1'])
+    assert.doesNotThrow(() => assertSafePath(ok, 'test'), `${ok} moet worden toegestaan`);
+  for (const bad of ['//extern.example', 'javascript:alert(1)', 'https://extern.example/x', '/a/../b', '..\\x', 'relatief', ''])
+    assert.throws(() => assertSafePath(bad, 'test'), /onveilige/, `${bad} moet geweigerd worden`);
+});
+
+test('toPublicDto weigert non-same-origin slugs/hrefs fail-fast (//, javascript:, .., extern)', () => {
+  const variant = (mutate) => { const s = structuredClone(realSource); mutate(s); return s; };
+  assert.throws(() => toPublicDto(variant((s) => { s.cta.primary.href = '//extern.example/x'; })), /cta\.primary\.href/);
+  assert.throws(() => toPublicDto(variant((s) => { s.cta.secondary.href = 'javascript:alert(1)'; })), /cta\.secondary\.href/);
+  assert.throws(() => toPublicDto(variant((s) => { s.navigation.header[0].slug = '//evil.example'; })), /navigation\.header/);
+  assert.throws(() => toPublicDto(variant((s) => { s.navigation.footer[0].slug = '/a/../b'; })), /navigation\.footer/);
+  assert.throws(() => toPublicDto(variant((s) => { s.pages[1].slug = '/diensten/../geheim'; })), /pages\[\]\.slug/);
+  assert.throws(() => toPublicDto(variant((s) => { s.pages[1].slug = 'https://extern.example/diensten'; })), /pages\[\]\.slug/);
+  // de geldige same-origin bron blijft gewoon werken
+  assert.equal(toPublicDto(realSource).pages.length, 5);
 });

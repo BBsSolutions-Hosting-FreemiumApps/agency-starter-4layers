@@ -74,3 +74,25 @@ test('legitieme geauthenticeerde debugweergave werkt: renderPage(debug:true) app
   const clean = renderPage({ source: realSource, slug: '/', noindex: true, debug: false });
   assert.doesNotThrow(() => assertNoInternalLeak(clean, realSource));
 });
+
+// --- HOOG-fix (Ronde 14): veldlek — élke interne veldwaarde als naald (ruw én geëscapet) ---
+test('guard blokkeert één losse interne veldwaarde in de output (ruw, geëscapet en in script-context)', () => {
+  const source = { ...structuredClone(realSource), meta: { ...realSource.meta, internVeld: 'ZEEK- geheime-waarde-123' } };
+  assert.throws(() => assertNoInternalLeak(`<p>${source.meta.internVeld}</p>`, source), /INTERNAL LEAK/);
+  assert.throws(() => assertNoInternalLeak(`<p>${escapeHtml(source.meta.internVeld)}</p>`, source), /INTERNAL LEAK/);
+  assert.throws(() => assertNoInternalLeak(`<script>const v = "${source.meta.internVeld}";</script>`, source), /veldwaarde/);
+});
+
+test('guard blokkeert een interne veldwaarde van een geneste interne key', () => {
+  const source = { ...structuredClone(realSource), internNotities: { visibility: 'internal', nested: { geheim: 'GENEST-LEK-456' } } };
+  assert.throws(() => assertNoInternalLeak('<div>GENEST-LEK-456</div>', source), /INTERNAL LEAK/);
+});
+
+test('gedeelde placeholders ([Klantnaam]) en publieke waarden zijn géén false positives', () => {
+  const html = renderPage({ source: realSource, slug: '/', noindex: true, debug: false });
+  assert.ok(html.includes('[Klantnaam]'), 'placeholder hoort in de publieke titel');
+  assert.doesNotThrow(() => assertNoInternalLeak(html, realSource));
+  assert.doesNotThrow(() => assertNoInternalLeak('<h1>[Klantnaam] — publieke titel</h1>', realSource));
+  // te korte interne waarden (bijv. meta.language "nl") mogen de pagina niet blokkeren
+  assert.doesNotThrow(() => assertNoInternalLeak('<html lang="nl"><body>Alles in het Nederlands</body></html>', realSource));
+});

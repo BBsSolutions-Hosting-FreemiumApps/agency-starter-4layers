@@ -6,15 +6,17 @@
 //   debug staat in een <details>-blok onderaan.
 // - Alleen whitelist-routes: pagina-slugs + /api/pages (DTO-only) + /tokens.css (statische asset). Alles else → 404.
 // - De guard blokkeert een response (→ 404) zodra interne bron-data in de output zou zitten.
+// - Fail-safe: alleen een expliciete NODE_ENV=production is productie; bij een ontbrekende NODE_ENV
+//   gedraagt de server zich als preview (noindex) — een stille livegang is onmogelijk.
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { renderPage, renderApiJson, appendDebugBlock } from './render.mjs';
-import { assertNoInternalLeak } from './guard.mjs';
+import { assertNoInternalLeak, collectStringValues } from './guard.mjs';
 
 const defaultSourcePath = join(dirname(fileURLToPath(import.meta.url)), '../../basis-0/content/pages.json');
-
 const defaultTokensCssPath = join(dirname(fileURLToPath(import.meta.url)), '../../basis-0/tokens/tokens.css');
+const defaultTokensSourcePath = join(dirname(fileURLToPath(import.meta.url)), '../../basis-0/tokens/tokens.json');
 
 const NOINDEX = { 'x-robots-tag': 'noindex, nofollow' };
 
@@ -26,7 +28,9 @@ const isAuthorized = (request, env) => {
 export async function handleRequest(request, env = {}, deps = {}) {
   const url = new URL(request.url);
   const path = url.pathname;
-  const isProduction = (env.NODE_ENV ?? 'production') === 'production';
+  // Fail-safe: ALLEEN een expliciete NODE_ENV=production is productie. Ontbreekt NODE_ENV, dan is
+  // het preview-gedrag (noindex) — in plaats van de oude stille livegang bij ontbrekende env.
+  const isProduction = env.NODE_ENV === 'production';
   const source = deps.source ?? JSON.parse(readFileSync(deps.sourcePath ?? defaultSourcePath, 'utf8'));
 
   const baseHeaders = { 'content-type': 'text/html; charset=utf-8', ...(isProduction ? {} : NOINDEX) };
@@ -53,9 +57,14 @@ export async function handleRequest(request, env = {}, deps = {}) {
       });
     }
 
-    // 4. Statische asset: /tokens.css serveert het gegenereerde basis-0/tokens/tokens.css
+    // 4. Statische asset: /tokens.css serveert het gegenereerde basis-0/tokens/tokens.css.
+    //    Ook hier de harde leak-guard (zelfde blokkade als HTML/JSON → 404 bij lek). De gegenereerde
+    //    CSS is een publiek artefact waarvan de provenance-header o.a. de laag "basis-0" noemt:
+    //    waarden uit tokens.json-meta zijn daarmee gedeeld met dit asset en geen lek.
     if (path === '/tokens.css') {
       const css = readFileSync(deps.tokensCssPath ?? defaultTokensCssPath, 'utf8');
+      const tokensSource = deps.tokensSource ?? JSON.parse(readFileSync(deps.tokensSourcePath ?? defaultTokensSourcePath, 'utf8'));
+      assertNoInternalLeak(css, source, { allowValues: collectStringValues(tokensSource?.meta ?? {}) });
       return new Response(css, {
         status: 200,
         headers: { 'content-type': 'text/css; charset=utf-8', ...(isProduction ? {} : NOINDEX) },

@@ -2,7 +2,9 @@
 // Plus punt 1/2 op routeniveau: 404 bij lek, DTO-only API, geen ruwe bron-route.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { handleRequest } from '../src/server.mjs';
 
 const source = JSON.parse(readFileSync(new URL('../../basis-0/content/pages.json', import.meta.url), 'utf8'));
@@ -129,4 +131,39 @@ test('guard-blokkade → harde 404, interne data nooit in response-body', async 
   assert.equal(res.status, 404);
   const body = await res.text();
   assert.ok(!body.includes('TOPGEHEIM-404'), 'geblokkeerde payload lekt alsnog');
+});
+
+// --- HOOG-fix (Ronde 14): fail-safe NODE_ENV — ontbrekende NODE_ENV = preview (noindex), nooit stille live ---
+test('NODE_ENV ontbreekt → preview-gedrag: 200 mét X-Robots-Tag noindex én meta-robots, ?debug=1 → 404', async () => {
+  const res = await call('/', {}); // expres géén NODE_ENV
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get('x-robots-tag'), 'noindex, nofollow');
+  const body = await res.text();
+  assert.ok(body.includes('<meta name="robots" content="noindex, nofollow">'), 'meta-robots ontbreekt bij ontbrekende NODE_ENV');
+  assert.ok(body.includes('<meta name="viewport" content="width=device-width, initial-scale=1">'), 'viewport-meta ontbreekt');
+  assert.ok(!body.includes('<details'));
+  const resDebug = await call('/?debug=1', {});
+  assert.equal(resDebug.status, 404, 'debug moet fail-closed zijn zonder expliciete productie-env');
+  assert.ok(!(await resDebug.text()).includes('<details'));
+});
+
+// --- Meenemer (Ronde 14): /tokens.css door dezelfde leak-guard als HTML/JSON ---
+test('/tokens.css passeert de leak-guard; een CSS met een interne veldwaarde → harde 404', async () => {
+  const leakySource = structuredClone(source);
+  leakySource.meta = { ...source.meta, cssLek: 'CSS-INTERNE-WAARDE-987' };
+  const leakyCss = join(tmpdir(), `variant-a-leaky-${process.pid}.css`);
+  const cleanCss = join(tmpdir(), `variant-a-clean-${process.pid}.css`);
+  writeFileSync(leakyCss, `/* ${leakySource.meta.cssLek} */\nbody { color: red; }\n`);
+  writeFileSync(cleanCss, 'body { color: red; }\n');
+  try {
+    const res = await call('/tokens.css', PROD, {}, { source: leakySource, tokensCssPath: leakyCss });
+    assert.equal(res.status, 404, 'CSS met interne veldwaarde moet geblokkeerd worden');
+    assert.ok(!(await res.text()).includes('CSS-INTERNE-WAARDE-987'), 'geblokkeerde CSS-waarde lekt alsnog');
+    const resOk = await call('/tokens.css', PROD, {}, { tokensCssPath: cleanCss });
+    assert.equal(resOk.status, 200, 'schone CSS moet door de guard heen');
+    assert.match(resOk.headers.get('content-type'), /^text\/css/);
+  } finally {
+    rmSync(leakyCss, { force: true });
+    rmSync(cleanCss, { force: true });
+  }
 });

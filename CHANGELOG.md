@@ -291,3 +291,24 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Edge / Node-renderer) — code- en tokens-sync in deze PR (`server.mjs`/`guard.mjs`/`render.mjs` + gegenereerde `tokens.css`; build-smoke naar `dist/` groen)
 - [x] Variant B (WordPress) — n.v.t. in de template (standby, geen code)
 - [x] Variant C (Next.js / App) — n.v.t. in de template (standby, geen code)
+
+## [2026-11-28] - Ronde 14: vier HOOG-bevindingen Copilot-app-audit + meenemers (issue #12)
+### auteur
+- Vibe (bouwer, ronde 14), in opdracht van de projecteigenaar via issue #12 (vier HOOG-bevindingen uit de Copilot-app-audit van 28-11-2026 op main c508fa1, onafhankelijk geverifieerd door de regisseur, plus drie meenemers).
+### reden
+- Vier reële HOOG-bevindingen: (1) live/preview-conflict — de build hardcodeerde `noindex` + `_headers` zonder productie-optie en de server deed `(NODE_ENV ?? 'production')`, dus een ontbrekende NODE_ENV betekende stille livegang (indexeerbaar, zonder auth); (2) onveilige build — `rmSync` op elk willekeurig `--out`-pad (incl. `--out .`) en ongevalideerde slugs in de output-map (traversal met `..`); (3) guard-veldlek — een losse interne veldwaarde (bijv. `meta.render`) ging ongehinderd door de guard; (4) geen slug/href-validatie in de allowlist — `//extern.example` werd een protocol-relatieve off-site link. Meenemers: typo "erweit" in `render.mjs`, ontbrekende viewport-meta, `/tokens.css` niet door de leak-guard.
+### Gewijzigd
+- `variant-a-edge/src/build.mjs`: nieuwe `--production`-optie (géén noindex-meta, géén `_headers`; preview blijft de default met noindex); `assertSafeOutDir()` weigert vóór enige `rmSync` de repo-root, variant-root, `src/`, `test/`, `.` en alle paden dáárboven (binnen de repo is alléén `variant-a-edge/dist` een geldige output-root); `assertSafeSlug()` eist `/` of `^/[a-z0-9-]+(/[a-z0-9-]+)*$` — fail-fast bij `..`-traversal; CLI exit 1 met duidelijke foutmelding.
+- `variant-a-edge/src/server.mjs`: fail-safe — alléén expliciete `NODE_ENV=production` is productie; bij ontbrekende NODE_ENV preview-gedrag (noindex). `/tokens.css` passeert nu óók `assertNoInternalLeak` (→ 404 bij lek; waarden uit `tokens.json`-meta gelden voor dit gegenereerde asset als gedeelde provenance-waarden).
+- `variant-a-edge/src/guard.mjs`: veldlek gedicht — élke stringwaarde uit interne top-level keys is een naald (ruw én geëscapet), met uitsluiting van gedeelde placeholders (`[Klantnaam]` e.d.), waarden die óók publiek voorkomen, te korte waarden (< 4 tekens, bijv. `"nl"`) en expliciete `allowValues`.
+- `variant-a-edge/src/allowlist.mjs`: `assertSafePath()` — navigation-slugs, cta-hrefs en page-slugs moeten same-origin paden zijn (begint met `/`, geen `//`, geen `..`, geen scheme zoals `javascript:`); schending → fail-fast in `toPublicDto`.
+- `variant-a-edge/src/render.mjs`: viewport-meta (`width=device-width, initial-scale=1`) op élke pagina; typo "erweit" → "uitbreiden" (de "noint"-typo in de comment was op main c508fa1 al hersteld naar "noindex").
+- `variant-a-edge/src/serve.mjs`: logregel/comment fail-safe NODE_ENV (ontbrekend → preview/noindex).
+- `variant-a-edge/README.md`: build-contract gedocumenteerd (preview default noindex; `--production` voor live; fail-safe NODE_ENV).
+- Tests: 29 → 39 (`node --test`, alle groen): productie-build zónder noindex/`_headers` mét viewport, preview-default ongewijzigd noindex, onveilige output-mappen geweigerd, slug-traversal geweigerd, NODE_ENV-ontbrekend → noindex + `?debug=1` 404, `/tokens.css`-guard blokkeert een interne veldwaarde (404) en laat schone CSS door, guard blokkeert een losse interne veldwaarde (ruw/geëscapet/genest) zónder false positives op placeholders, allowlist weigert `//`, `javascript:`, `..` en externe URL's.
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact; geen DNS-mutatie. `basis-0/content` en de DTO/allowlist-structuur zijn ongewijzigd (alleen validatie toegevoegd). `node --test` (39 pass), `node scripts/validate-content.mjs`, `node scripts/validate-governance.mjs` en `node scripts/generate-tokens-css.mjs --check` geslaagd. Geen ruwe bron-, meta- of debug-JSON op publieke pagina's; `?debug=1` blijft noindex, achter auth, in een ingeklapt `<details>`-blok onderaan.
+### Sync-status naar varianten
+- [x] Variant A (Edge / Node-renderer) — code-sync in deze PR (`build.mjs`/`server.mjs`/`guard.mjs`/`allowlist.mjs`/`render.mjs`/`serve.mjs` + tests; `basis-0/` ongewijzigd)
+- [x] Variant B (WordPress) — n.v.t. in de template (standby, geen code)
+- [x] Variant C (Next.js / App) — n.v.t. in de template (standby, geen code)
