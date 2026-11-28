@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { assertNoInternalLeak } from '../src/guard.mjs';
 import { renderPage, renderApiJson } from '../src/render.mjs';
+import { escapeHtml } from '../src/html.mjs';
 
 const realSource = JSON.parse(readFileSync(new URL('../../basis-0/content/pages.json', import.meta.url), 'utf8'));
 
@@ -36,4 +37,40 @@ test('renderApiJson is DTO-only: interne key absent uit JSON-response', () => {
   assert.deepEqual(Object.keys(parsed).sort(), ['cta', 'navigation', 'pages']);
   assert.ok(!json.includes('"meta"'));
   assert.ok(!json.includes('visibility'));
+});
+
+// --- HOOG-fix: escape-bug — de GEËSCAPETE naald moet in de output worden gezocht ---
+test('guard blokkeert een geëscapet lek in HTML (escapeHtml(serialized meta) in output)', () => {
+  const source = { ...structuredClone(realSource), meta: { visibility: 'internal', secret: 'TOPGEHEIM' } };
+  const escapedLeak = `<div data-x="${escapeHtml(JSON.stringify(source.meta))}"></div>`;
+  assert.throws(() => assertNoInternalLeak(escapedLeak, source), /INTERNAL LEAK/);
+});
+
+test('guard blokkeert de geëscapete "visibility"-marker in HTML-output', () => {
+  const source = { ...structuredClone(realSource), meta: { visibility: 'internal' } };
+  const escapedMarker = `<div>${escapeHtml('"visibility":"internal"')}</div>`; // → &quot;visibility&quot;:...
+  assert.throws(() => assertNoInternalLeak(escapedMarker, source), /visibility/);
+});
+
+test('guard blokkeert het pretty-printed debug-blok (geformatteerde JSON), ruw én geëscapet', () => {
+  const source = structuredClone(realSource); // bevat meta met visibility: internal
+  const prettyRaw = `<pre>${JSON.stringify(source, null, 2)}</pre>`;
+  assert.throws(() => assertNoInternalLeak(prettyRaw, source), /INTERNAL LEAK/);
+  const prettyEscaped = `<details class="debug"><pre>${escapeHtml(JSON.stringify(source, null, 2))}</pre></details>`;
+  assert.throws(() => assertNoInternalLeak(prettyEscaped, source), /INTERNAL LEAK/);
+});
+
+test('guard blokkeert per-veld geëscapete waarden van een interne key', () => {
+  const source = { ...structuredClone(realSource), meta: { visibility: 'internal', secret: 'TOP<GEHEIM' } };
+  const perFieldEscaped = JSON.stringify(source.meta, (k, v) => (typeof v === 'string' ? escapeHtml(v) : v));
+  const html = `<script>const m = ${perFieldEscaped};</script>`;
+  assert.throws(() => assertNoInternalLeak(html, source), /INTERNAL LEAK/);
+});
+
+test('legitieme geauthenticeerde debugweergave werkt: renderPage(debug:true) append ná de guard', () => {
+  const html = renderPage({ source: realSource, slug: '/', noindex: true, debug: true });
+  assert.ok(html.includes('<details class="debug">'), 'debugblok ontbreekt');
+  // de publieke pagina zónder debugblok gaat ongehinderd door de guard
+  const clean = renderPage({ source: realSource, slug: '/', noindex: true, debug: false });
+  assert.doesNotThrow(() => assertNoInternalLeak(clean, realSource));
 });
