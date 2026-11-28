@@ -3,7 +3,7 @@
 Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (Edge/Astro, WordPress/CrocoBuilder, Next.js/App) — altijd maximaal 1 variant live.
 
 ## Aanlooproute
-- `AGENTS.md` — vaste workflow- en governanceregels; lees dit eerst (inclusief het goedkeurings- en rollbackpad).
+- `AGENTS.md` — vaste workflow- en governanceregels; lees dit eerst (inclusief het goedkeurings- en rollbackpad én de vaste agentrollen en taakvolgorde, sectie 5).
 - `STATUS.md` — huidige live-status: machine-leesbare frontmatter, status­tabel en het canonieke wissel-overzicht (status vóór DNS).
 - `CHANGELOG.md` — log van wijzigingen, sync-status en live-wissels (incl. checkboxsemantiek).
 - `basis-0/` — bron van waarheid: `tokens/tokens.json` (enige bron; `tokens.css` is gegenereerd), `content/pages.json` + `pages.schema.json`, `content/README.md` (renderer-contract), `figma/`.
