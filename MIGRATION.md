@@ -35,3 +35,4 @@ Test op staging (desktop/mobiel, links, formulieren, console-fouten; `noindex`).
 - Eén migratiefase of bevinding per opdracht/prompt; per fase een GitHub-issue met acceptatiecriteria en definitie van klaar.
 - Eén AI-tool tegelijk op dezelfde repo (`AGENTS.md`, sectie 5); de bouwer levert branch + PR.
 - Klantkopie: placeholders en DNS-neutrale domeinen (`.example`/`.invalid`) tot klantprovisioning; de migratie draait op een kopie/staging, nooit op de live bron-site.
+- Klantkopie: vervang in `.github/CODEOWNERS` de template-eigenaar `@BenjaminSmitBBsS` door de eigen GitHub-gebruiker of het eigen team — dit is een verplichte stap (een ongeldige owner afdwingen niets); zie ook `docs/checklist.html`, fase 1.

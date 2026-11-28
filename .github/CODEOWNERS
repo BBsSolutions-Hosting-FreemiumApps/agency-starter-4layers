@@ -1,22 +1,24 @@
 # CODEOWNERS — verplichte review voor kritieke paden
 # Laatste matchende regel geldt. Zie AGENTS.md (sectie 4, Afdwinging).
 #
-# Bij de klantkopie: vervang @[GITHUB-TEAM-NAAM] overal door de echte
-# GitHub-gebruiker of het echte team (benoemde approver-eigenaar).
-# De template zelf blijft neutraal — geen echte gebruikers of teams.
+# Template-stand: @BenjaminSmitBBsS (eigenaar van de template) is owner,
+# zodat dit bestand geldig is en review-eisen afdwingt.
+# Bij de klantkopie: vervang @BenjaminSmitBBsS overal door de eigen
+# GitHub-gebruiker of het eigen team — dit is een verplichte stap
+# (zie MIGRATION.md sectie 4 en docs/checklist.html, fase 1).
 
 # Bron van waarheid — Basis 0 (content, schema's, tokens, Figma-afspraken)
-/basis-0/                 @[GITHUB-TEAM-NAAM]
+/basis-0/                 @BenjaminSmitBBsS
 
 # Governance- en statusdocumenten (1-Live-regel, goedkeuringspad, log)
-/AGENTS.md                @[GITHUB-TEAM-NAAM]
-/STATUS.md                @[GITHUB-TEAM-NAAM]
-/CHANGELOG.md             @[GITHUB-TEAM-NAAM]
-/README.md                @[GITHUB-TEAM-NAAM]
+/AGENTS.md                @BenjaminSmitBBsS
+/STATUS.md                @BenjaminSmitBBsS
+/CHANGELOG.md             @BenjaminSmitBBsS
+/README.md                @BenjaminSmitBBsS
 
 # CI, workflows, PR-template en dit CODEOWNERS-bestand zelf
-/.github/                 @[GITHUB-TEAM-NAAM]
-/scripts/                 @[GITHUB-TEAM-NAAM]
+/.github/                 @BenjaminSmitBBsS
+/scripts/                 @BenjaminSmitBBsS
 
 # GitHub Pages-documentatie (enige gepubliceerde map op de Pages-site)
-/docs/                    @[GITHUB-TEAM-NAAM]
+/docs/                    @BenjaminSmitBBsS

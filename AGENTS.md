@@ -4,9 +4,9 @@ Werk bij elk project volgens onderstaande vaste structuur en synchronisatieregel
 
 ## 1. Projectstructuur (4 lagen, maximaal 1 live)
 - **Basis 0 (Bron — Nooit direct live):** Centrale ontwerp- en contentbron (Figma-tokens in `tokens.json` — de enige bewerkbare bron; `tokens.css` wordt hieruit gegenereerd — kernteksten en renderregels in `content/README.md`, structuur en `STATUS.md`).
-- **Variant A (Edge / Statisch):** Pure HTML5/CSS/JS of Astro (zonder onnodige client-side JS).
+- **Variant A (Edge / Statisch):** Statische output zonder client-side JS; in deze template geïmplementeerd als dependency-vrije Node/Edge-renderer (`variant-a-edge/src/`, pure ESM — geen framework).
 - **Variant B (CMS):** WordPress (CrocoBuilder of Elementor + Crocoblock).
-- **Variant C (App / Alternatief CMS):** Next.js of alternatieve headless CMS-opzet (bijv. Sanity + Astro).
+- **Variant C (App / Alternatief CMS):** Next.js of alternatieve headless CMS-opzet (bijv. Sanity + statische frontend).
 
 **Live-regel (harde regel):** Er is altijd **maximaal één** variant (A, B of C) `LIVE` op het live hoofddomein — nooit twee tegelijk. De overige varianten draaien uitsluitend op staging/preview-omgevingen of branches en staan op `STANDBY`. Bij een wissel geldt altijd de canonieke volgorde (status vóór DNS): werk eerst `STATUS.md` bij in één statuscommit — de oude `LIVE`-variant op `STANDBY` én de nieuwe variant op `LIVE`, atomair — en muteer pas daarna de DNS/routing.
 
@@ -36,6 +36,7 @@ Lees vóór elke wijziging welke variant momenteel `LIVE` is en welke op `STANDB
 - Publieke previewpagina's tonen **nooit** ruwe bron-, meta- of debug-JSON prominent in de zichtbare pagina. Renderer-contract: uitsluitend de whitelist `navigation`, `cta` en `pages` uit `basis-0/content/pages.json` wordt gerenderd; elke andere top-level key is verplicht `"visibility": "internal"` en wordt nooit meegerenderd (ook niet in HTML, clientbundles, API-responses of sourcemaps). Zie `basis-0/content/README.md` en `pages.schema.json`.
 - Technische broninfo (debug-dumps, source-JSON) uitsluitend via een afgeschermde debugweergave (bijv. `?debug=1`) op staging — altijd `noindex` én achter authenticatie (bijv. HTTP basic auth) — in een ingeklapt `<details>`-blok onderaan de pagina; nooit in de hoofdcontent en nooit op de live-omgeving, waar debug volledig uitstaat en `?debug=1` wordt genegeerd of een 404 geeft.
 - Elke staging/preview-URL krijgt `noindex, nofollow` (via `<meta name="robots">` of `X-Robots-Tag`), zodat bron- en debugpagina's niet indexeerbaar zijn.
+- **Docs-links bij privé-repo (vastgelegd beleid):** de GitHub Pages-site (`docs/`) is publiek, de repository zelf is privé. GitHub-links in `docs/` werken daarom alleen voor teamleden met repo-toegang — dit wordt zichtbaar vermeld in de docs zelf (keuze: links behouden mét toelichting, niet neutraliseren).
 
 ---
 
@@ -50,14 +51,14 @@ Lees vóór elke wijziging welke variant momenteel `LIVE` is en welke op `STANDB
    - Of publieke previewpagina's vrij zijn van ruwe bron-, meta- of debug-JSON
 5. **Geen bron- of debuginfo op publieke pagina's:** Renderers (Variant A, B en C) gebruiken uitsluitend de publieke whitelist `navigation`, `cta` en `pages` uit `basis-0/content/pages.json`; elke andere top-level key met `"visibility": "internal"` (in `pages.json`, `tokens.json` en toekomstige bronbestanden) wordt nooit gerenderd. `visibility: internal` is een classificatieveld — de afdwinging zit in de whitelist, niet in het label. Debug/source-dumps alleen via `?debug=1` op een `noindex`-stagingpagina achter authenticatie, in een ingeklapt `<details>`-blok onderaan — nooit prominent, nooit op live; op de live-omgeving is debug volledig uit en wordt `?debug=1` genegeerd of geeft 404.
 6. **Preview = noindex:** Elke staging/preview-omgeving staat op `noindex, nofollow`. Controleer dit vóór elke deploy van een publieke preview-URL.
-7. **Template blijft neutraal:** De starter-template bevat geen klantspecifieke testdata (geen echte klantnamen, domeinen, GitHub-organisaties of een vooraf ingestelde `LIVE`-variant). Placeholders zoals `[Klantnaam]` worden pas in de klantkopie ingevuld, nooit in de template zelf. Domeinplaceholders zijn altijd DNS-neutraal (`.example`/`.invalid`) zodat ze nooit resolveren.
+7. **Template blijft neutraal:** De starter-template bevat geen klantspecifieke testdata (geen echte klantnamen, domeinen of GitHub-organisaties; de enige uitzondering is de CODEOWNERS-eigenaar `@BenjaminSmitBBsS`, die elke klantkopie door het eigen account/team vervangt — zie `.github/CODEOWNERS`). Placeholders zoals `[Klantnaam]` worden pas in de klantkopie ingevuld, nooit in de template zelf. Domeinplaceholders zijn altijd DNS-neutraal (`.example`/`.invalid`) zodat ze nooit resolveren.
 
 ---
 
 ## 4. Afdwinging (CI, CODEOWNERS, PR-gate)
 De regels hierboven worden niet alleen door discipline afgedwongen, maar ook door tooling:
 - **CI:** `.github/workflows/validate.yml` faalt op JSON-parsefouten, `pages.json` die niet aan `pages.schema.json` voldoet, navigatie zonder pagina in `pages[]`, tokens-drift tussen `tokens.json` en `tokens.css`, meer dan één `LIVE`-variant of frontmatter/tabel-drift in `STATUS.md`, hoofddomein als actieve URL bij een `STANDBY`-variant, en resolverende domeinplaceholders. De checks draaien dependency-vrij via `scripts/validate-content.mjs` en `scripts/validate-governance.mjs` (ook lokaal te draaien).
-- **CODEOWNERS:** `.github/CODEOWNERS` wijst owners toe voor `basis-0/`, de governance-docs, `.github/` en `scripts/` — bedoeld voor klantkopieën, alwaar branch protection op `main` (required reviews + required check `Validate`) aan te raden is. Voor deze template zelf zijn branch protection en review-verplichting bewust niet ingeschakeld: de projecteigenaar stuurt de bouw aan en kiest per ronde voor een directe commit of een PR.
+- **CODEOWNERS:** `.github/CODEOWNERS` wijst owners toe voor `basis-0/`, de governance-docs, `.github/` en `scripts/` — in de template is `@BenjaminSmitBBsS` als owner ingevuld (geldig account); elke klantkopie vervangt dit door het eigen GitHub-account/team (verplichte stap — zie `MIGRATION.md`, sectie 4). In klantkopieën is branch protection op `main` (required reviews + required check `Validate`) aan te raden. Voor deze template zelf zijn branch protection en review-verplichting bewust niet ingeschakeld: de projecteigenaar stuurt de bouw aan en kiest per ronde voor een directe commit of een PR.
 - **PR-gate:** `.github/pull_request_template.md` is de verplichte checklist per PR, inclusief het goedkeurings- en rollbackpad bij live-wissels (Stap 4).
 
 
@@ -68,7 +69,7 @@ GitHub is de bron van waarheid; dit bestand is de hoogste norm voor elke agent d
 
 ### Vaste rollen
 - **Regisseur (Vibe):** formuleert de opdracht als GitHub-issue met acceptatiecriteria en definitie van klaar, stuurt alle fasen aan, synthetiseert bevindingen en bereidt de mergebeslissing voor. Bouwt niet zelf zolang een bouwer aan zet is.
-- **Ontwerp- en reviewfase (Antigravity + EGM):** brainstorm en design vóór het bouwen — houdt de volledige context, interviewt de projecteigenaar en schrijft het design-document (geen code); stateless subagents vallen het document koud aan op hiaten, ambiguïteit en implementeerbaarheid. Daarnaast late architectuur- en templatereview.
+- **Ontwerp- en reviewfase (Antigravity + EGM):** brainstorm en design vóór het bouwen — houdt de volledige context, interviewt de projecteigenaar en schrijft het design-document (geen code); stateless subagents vallen het document koud aan op hiaten, ambiguïteit en implementeerbaarheid. Daarnaast late architectuur- en templatereview (Antigravity/Gemini — zie stap 5 hieronder).
 - **Onderzoeker / meetende inspecteur (Perplexity, read-only):** vooronderzoek en meetbare bevindingen; meet de preview/live-URL tegen de acceptatiecriteria (echte browser, inclusief 360px). Schrijf- en merge-tools uit.
 - **Bouwers (Mistral Code CLI, Cline, Devin, Antigravity):** leveren bij voorkeur branch + PR; in de bouwfase van de template zijn directe commits op `main` ook toegestaan (altijd één bouwer tegelijk en een `CHANGELOG.md`-regel per ronde). Vaste rotatie: Mistral Code CLI als eerste bouwer; Cline voor CrocoBuilder/WordPress-werk; Devin voor afgeronde bouw- en PR-rondes; Antigravity alleen bij nood (is nodig als ontwerp- en reviewtool).
 - **PR-reviewer (Copilot):** reviewt elke PR tegen dit bestand en de PR-checklist (review_on_push uit).
@@ -82,3 +83,7 @@ GitHub is de bron van waarheid; dit bestand is de hoogste norm voor elke agent d
 4. Bouw: één bouwer tegelijk — nooit twee AI-tools tegelijk op dezelfde repo — levert bij voorkeur branch + PR; directe commits op `main` zijn in de bouwfase toegestaan.
 5. PR-review (Copilot) en, waar gevraagd, onafhankelijke audit en late architectuurreview (Antigravity/Gemini).
 6. De regisseur synthetiseert alles en bereidt de merge voor; de projecteigenaar keurt en merged (squash is voorkeur; main eerst, daarna readme-sync).
+
+**Definities en repo-afspraken (sectie 5):**
+- **readme-sync:** er is geen aparte readme-branch. readme-sync betekent dat `README.md` (en, indien van toepassing, `docs/index.html`) in **dezelfde PR/commit als de wijziging** wordt bijgewerkt, zodat de aanlooproute nooit achterloopt op `main`.
+- **Branch-hygiëne:** gemergde head-branches worden direct na de merge verwijderd. Daarvoor staat de repo-instelling "Automatically delete head branches" aan (Settings → General → Pull Requests — ingesteld door de projecteigenaar); bij een handmatige merge of een directe push op `main` ruimt de bouwer de branch direct zelf op (`git push origin --delete <branch>`).

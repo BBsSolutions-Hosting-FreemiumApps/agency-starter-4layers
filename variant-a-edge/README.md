@@ -1,9 +1,9 @@
-# Variant A: Edge / Astro / HTML5
+# Variant A: Edge / Node-renderer (statisch, geen dependencies)
 
 **Status:** `STANDBY` (tenzij anders vermeld in `STATUS.md`)
 
 ## Overzicht
-Deze variant gebruikte **Astro** of pure **HTML5/CSS/JS** voor een statische, light-weight opzet. De opmaak en structuur zijn gebaseerd op de centrale bron in `basis-0/`.
+Deze variant is een statische, light-weight opzet: een **dependency-vrije Node/Edge-renderer** (`src/`, pure ESM — geen framework, geen client-side JS). In de klantkopie mag dit evengoed als pure HTML5/CSS/JS of een statische site-bron worden uitgewerkt. De opmaak en structuur zijn gebaseerd op de centrale bron in `basis-0/`.
 
 ## Gebruikte bronnen uit Basis 0
 - **Tokens:** `basis-0/tokens/tokens.json` (enige bron) → `basis-0/tokens/tokens.css` (gegenereerd artefact — regenereer met `node scripts/generate-tokens-css.mjs`, niet direct bewerken; CSS custom properties voor kleuren, fonts, spacing, etc.)
@@ -11,7 +11,7 @@ Deze variant gebruikte **Astro** of pure **HTML5/CSS/JS** voor een statische, li
 
 ## Werkwijze
 1. **Synchronisatie:** Haal altijd de nieuwste versie van `tokens.json`/`tokens.css` en `pages.json` op voordat je wijzigingen doorvoert.
-2. **Lokale ontwikkeling:** Draai Astro of een statische server (bijv. `npx astro dev` of `npx serve`).
+2. **Lokale ontwikkeling:** `node src/serve.mjs` (lokale preview-server) of `node src/build.mjs` gevolgd door een statische server over `dist/`.
 3. **Testen:** Controleer op desktop/mobiel: layout, links, formulieren en console-fouten.
 4. **Deploy:** Na goedkeuring wordt de build gepusht naar `https://a.klantnaam.example` (preview-placeholder, DNS-neutraal) met `X-Robots-Tag: noindex, nofollow` op de preview-omgeving.
 5. **Live-wissel (status altijd vóór DNS):** bij een wissel naar deze variant eerst `STATUS.md` bijwerken in één statuscommit — oude variant op `STANDBY` én deze variant op `LIVE`, atomair — en pas daarna DNS/routing muteren; daarna verificatie op live en rollback (DNS én status terug) bij falen. Zie het wissel-overzicht in `STATUS.md`.
@@ -21,7 +21,7 @@ Deze variant gebruikte **Astro** of pure **HTML5/CSS/JS** voor een statische, li
 - Geen ruwe bron-, meta- of debug-JSON in de zichtbare pagina. Debug-info (bijv. via `?debug=1`) alleen op staging (`noindex`, achter authenticatie), in een ingeklapt `<details>`-blok onderaan de pagina — nooit prominent, nooit op live; op de live-omgeving is debug volledig uit en wordt `?debug=1` genegeerd of geeft 404.
 
 ## Standaardopzet
-- **Framework:** Astro (statisch) of pure HTML5/CSS/JS
+- **Framework:** geen — dependency-vrije Node ESM-renderer (`src/`); statische build naar `dist/` via `node src/build.mjs`
 - **Stijlen:** Gebaseerd op `tokens.css` (geen hardcoded waarden)
 - **Content:** Dynamisch gegenereerd uit `pages.json`
 - **Hosting:** Cloudflare Pages (Edge)
