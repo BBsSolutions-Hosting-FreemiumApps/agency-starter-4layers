@@ -333,3 +333,16 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Edge / Node-renderer) — code-sync in deze PR (`server.mjs`/`render.mjs`/`build.mjs` + `src/theme.css` + tests; `basis-0/tokens/tokens.css` `:root`-only)
 - [x] Variant B (WordPress) — documentatie-sync (README: gedeelde `tokens.css` is `:root`-only, geen Edge-layout-erfenis); in de template verder n.v.t. (standby, geen code)
 - [x] Variant C (Next.js / App) — n.v.t. in de template (standby, geen code)
+## [2026-11-28] - Ronde 15 (CI-fix): governance-scan skipte de eigen validator-tests niet (PR #15, CI-faal op 366b683)
+### auteur
+- Vibe (fixronde na CI-faal "Content & governance checks" op commit 366b683).
+### reden
+- `scripts/validate-governance.mjs` scant álle getrackte bestanden op resolverende domeinen; de in Ronde 15 toegevoegde `scripts/test/validators.test.mjs` bevat expres niet-neutrale domeinen en een kale IP als negatieve fixtures (o.a. een `.ai`-host, `echtdomein.nl`, `.cloud`/`.fr`/`.uk`-hosts en een camelCase-identifier), dus CI faalde op de DNS-neutraliteitscheck. CRLF-vs-LF is getoetst en géén oorzaak: de git-blobs zijn LF (`i/lf`), de Windows-working-tree is CRLF (`w/crlf`), maar de fout is byte-identiek in beide omgevingen (lokaal CRLF én in een LF-clone), en `generate-tokens-css.mjs --check` is in beide groen.
+### Gewijzigd
+- `scripts/validate-governance.mjs`: `scripts/test/validators.test.mjs` toegevoegd aan de SKIP-lijst — zelfde categorie als de validator zelf (bevat de domeinpatronen/negatieve fixtures expres). De e2e-fixtures in dat testbestand kopieerden `scripts/test/` al expres niet; nu scant ook de echte repo-scan het bestand niet meer.
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact; geen DNS-mutatie. Alle CI-stappen lokaal in workflow-volgorde groen: `validate-content.mjs`, `generate-tokens-css.mjs --check`, `node --test "variant-a-edge/test/*.test.mjs"`, `variant-a-edge/src/build.mjs`, `node --test "scripts/test/*.test.mjs"`, ajv (draft2020) en `validate-governance.mjs`.
+### Sync-status naar varianten
+- [x] Variant A (Edge / Node-renderer) — n.v.t. (alleen `scripts/` aangepast; geen variantcode geraakt)
+- [x] Variant B (WordPress) — n.v.t. (standby, geen code)
+- [x] Variant C (Next.js / App) — n.v.t. (standby, geen code)

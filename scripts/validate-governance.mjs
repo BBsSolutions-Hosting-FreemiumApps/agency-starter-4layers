@@ -168,6 +168,9 @@ if (isMain) {
   //    (code-identifiers zoals request.url zijn geen domeinen).
   const SKIP = new Set([
     'scripts/validate-governance.mjs', // bevat de domeinpatronen zelf
+    // De tests van deze validator bevatten expres niet-neutrale domeinen als negatieve
+    // fixtures (bijv. 'api.klantnaam.ai', kale IP's) — zelfde categorie als bovenstaande.
+    'scripts/test/validators.test.mjs',
   ]);
   const ALLOWED_HOSTS = new Set([
     'json-schema.org', 'devin.ai', 'www.w3.org', 'w3.org', 'ietf.org', 'rfc-editor.org',
