@@ -166,3 +166,17 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 
 ### Sync-status naar varianten
 - [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` ongewijzigd)
+
+## [2026-11-28] - Ronde 9: interactieve startchecklist (docs/checklist.html)
+### reden
+- "Website beginnen" met de template vroeg om een praktische afvinklijst: wat is al geregeld, wat moet nog. De documentatiepagina beschrijft de route, maar biedt geen klikbare status per project.
+
+### Toegevoegd
+- `docs/checklist.html` (nieuw): interactieve startchecklist in zes fasen (repo & template, Basis 0, migratie bestaande site, variant, live-wissel, nazorg). Vinkjes worden per projectnaam uitsluitend lokaal in de browser bewaard (localStorage, geen server); voortgang per fase; export als kant-en-klare GitHub-issue-tekst met acceptatiecriteria en download als Markdown-bestand. Volledig client-side en dependency-vrij, `noindex, nofollow`, geen koppeling naar interne bronbestanden.
+- `README.md` en `docs/index.html`: verwijzingen naar de startchecklist (aanlooproute en mappenoverzicht).
+
+### Governance-check
+- Geen live-wissel: `live_variant: none`; de 1-Live-regel is intact. `basis-0/` en de variant-mappen zijn niet aangeraakt; `STATUS.md` ongewijzigd; geen resolverende domeinen toegevoegd.
+
+### Sync-status naar varianten
+- [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` ongewijzigd)
