@@ -8,22 +8,34 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - Een open `[ ]`-vinkje bij een variant **blokkeert** een live-wissel naar die variant totdat de sync is uitgevoerd en afgevinkt (zie het wissel-overzicht in `STATUS.md`, stap 1).
 
 ## [2026-11-28] - Initiële setup
+### auteur
+- BENjamin Smit (projecteigenaar) — repo-aanmaak en initiële governance-bestanden.
+### reden
+- Neutrale 4-lagen template neerzetten als enige bron van waarheid (Basis 0 + varianten A/B/C, maximaal 1 variant live).
 ### Toegevoegd
 - Template-repository `agency-starter-4layers` aangemaakt als neutrale private template (zonder klantspecifieke data).
 - `AGENTS.md` en `STATUS.md` toegevoegd; in de template staat nog geen variant `LIVE` (de 1-Live-regel is van kracht).
 
 ### Sync-status naar varianten
-- [ ] Variant A (Edge / Astro)
-- [ ] Variant B (WordPress)
-- [ ] Variant C (Next.js / App)
+- [x] Variant A (Edge / Astro) — documentatie-sync (vastgelegd in Ronde 4, commit cfbdd83: template-governance zonder variantimpact; variant-README's synchroon met Basis 0)
+- [x] Variant B (WordPress) — documentatie-sync (Ronde 4, commit cfbdd83; idem)
+- [x] Variant C (Next.js / App) — documentatie-sync (Ronde 4, commit cfbdd83; idem)
 
 ## [2026-11-28] - Starter-bestanden voor varianten
+### auteur
+- funbedrukkingen (bouwer-agent, commit 21d794e).
+### reden
+- Elke variant documenteren met zijn eigen werkafspraak en de koppeling naar Basis 0 (`tokens.json`/`tokens.css`, `pages.json`).
 ### Toegevoegd
 - `variant-a-edge/README.md` met uitleg over de Edge/Astro/HTML5-variant en koppeling met `basis-0/tokens/tokens.css` en `basis-0/content/pages.json`.
 - `variant-b-wordpress/README.md` met uitleg over de WordPress + CrocoBuilder-variant en werkafspraak voor synchronisatie via staging.
 - `variant-c-app/README.md` met uitleg over de Next.js/App-variant en overdracht van tokens/content uit `basis-0/`.
 
 ## [2026-11-28] - Preview-governance, neutraliteit en governance aangescherpt
+### auteur
+- funbedrukkingen (bouwer-agent, commit 21f1dcf).
+### reden
+- Publieke pagina's mogen nooit ruwe bron-, meta- of debug-JSON tonen; previews altijd `noindex`; de template blijft neutraal zonder klantspecifieke data.
 ### Gewijzigd
 - `AGENTS.md`: governance aangescherpt met behoud van de 1-Live-regel (maximaal 1 variant `LIVE`; bij een wissel eerst `STATUS.md` bijwerken en de oude variant direct op `STANDBY`). Nieuwe Stap 5 (preview- en publicatiecheck) en regels 5-7: publieke pagina's tonen nooit ruwe bron-, meta- of debug-JSON; preview/staging altijd `noindex`; template blijft neutraal zonder klantspecifieke testdata.
 - `STATUS.md`: neutraal gemaakt — placeholders in plaats van een vooraf ingestelde `LIVE`-variant en geen klantspecifieke syncdata.
@@ -35,6 +47,10 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Preview-/debugregels gedocumenteerd in de README's van Variant A, B en C (documentatie-sync)
 
 ## [2026-11-28] - Preview-/debugregel Variant B gelijkgetrokken met A en C
+### auteur
+- funbedrukkingen (bouwer-agent, commit dc1c0ef).
+### reden
+- Variant B moest dezelfde expliciete debug-/previewregel krijgen als A en C, zodat het rendercontract in alle drie de varianten gelijk is.
 ### Gewijzigd
 - `variant-b-wordpress/README.md`: debugregel expliciet gemaakt — debug-info (bijv. via `?debug=1`) alleen op `noindex`-staging in een ingeklapt `<details>`-blok onderaan de pagina, nooit prominent, nooit op live. Aansluiting bij de bronregel in `basis-0/content/README.md` en de README's van Variant A en C.
 
@@ -42,6 +58,10 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Preview-/debugregel in Variant B gelijkgetrokken met Variant A en C (documentatie-sync)
 
 ## [2026-11-28] - Ronde 1 audit-fixes: wisselvolgorde, brondata en placeholders
+### auteur
+- funbedrukkingen (bouwer-agent, commit dc1c0ef), naar aanleiding van de audit-rondes.
+### reden
+- De audit wees op inconsistente wisselvolgorde, nav-links naar 404's, onduidelijke tokens-bronverhouding en resolverende placeholder-domeinen — alle vier in strijd met de Basis-0-bronregel en de 1-Live-regel.
 ### Gewijzigd
 - **Live-wisselvolgorde op één lijn** in `AGENTS.md`, `STATUS.md` en de drie variant-README's: statuswijziging (oude variant op `STANDBY` + nieuwe op `LIVE`) atomair in één statuscommit, altijd vóór de DNS-mutatie, gevolgd door verificatie op live en rollback (DNS én status terug) bij falen. Hiermee is het dubbel-`LIVE`-window uit `STATUS.md` en `variant-b/README.md` gesloten.
 - `basis-0/content/pages.json`: ontbrekende pagina's `/over-ons` en `/privacy` toegevoegd aan `pages[]`, zodat de `navigation`-links (header/footer) niet langer naar gegarandeerde 404's wijzen. `basis-0/content/README.md` legt de nav↔`pages[]`-consistentie vast als renderregel.
@@ -53,8 +73,12 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Documentatie-sync in README's van Variant A, B en C (wisselvolgorde, placeholders, tokens-verwijzing)
 
 ## [2026-11-28] - Ronde 2 audit-fixes: machine-status, goedkeuring, schema en rendercontract
+### auteur
+- funbedrukkingen (bouwer-agent, commit dc1c0ef), naar aanleiding van de audit-rondes.
+### reden
+- De status was niet machine-leesbaar, het goedkeuringspad ontbrak, `pages.json` had geen gevalideerd schema en het rendercontract voor interne keys bestond alleen als proza.
 ### Toegevoegd
-- `STATUS.md`: machine-leesbare YAML-frontmatter (`schema_version`, `live_variant: none`, `variants.a/b/c` met `status`, `preview_url`, `basis0_commit`, `deploy_commit`, `test_status`, en `last_switch` met `date`/`from`/`to`/`approved_by`/`approval_ref`/`rollback_target`). Invarianten gedocumenteerd: `live_variant` maximaal één variant, frontmatter en tabel synchroon in één statuscommit.
+- `STATUS.md`: machine-leesbare YAML-frontmatter (`schema_version`, `live_variant: none`, `variants.a/b/c` met `status`, `preview_url`, `basis0_commit`, `deploy_commit`, `test_status`, en `last_switch` met `date`/`from_variant`/`to_variant`/`approved_by`/`approval_ref`/`rollback_target`). Invarianten gedocumenteerd: `live_variant` maximaal één variant, frontmatter en tabel synchroon in één statuscommit.
 - `basis-0/content/pages.schema.json` (nieuw): JSON Schema (draft 2020-12) voor `pages.json` met de whitelist (`navigation`, `cta`, `pages`), verplichte `visibility: internal` op alle overige top-level keys, de `sections[].type`-enum (`hero`, `highlights`, `page-header`, `contact-block`) en verplichte velden per type. `$schema`-verwijzing toegevoegd in `pages.json`.
 - `CHANGELOG.md`: conventies-blok voor entries (datum/auteur/reden; live-wissels met vóór-/nástatus, artefact, approver, routecontrole, rollbackdoel) en checkboxsemantiek (`bronwijziging`/`documentatie-sync`/`staging-geverifieerd`/`live-deployed`; open vinkje blokkeert live-wissel).
 
@@ -68,6 +92,10 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Documentatie-sync in README's van Variant A, B en C (allowlist/debugcontract + schema-verwijzing)
 
 ## [2026-11-28] - Ronde 3 audit-fixes: CI-gate, CODEOWNERS en PR-template
+### auteur
+- funbedrukkingen (bouwer-agent, commit dc1c0ef), naar aanleiding van de audit-rondes.
+### reden
+- De governance-regels waren tot dan alleen proza; ze moesten ook door tooling worden afgedwongen (CI-gate, CODEOWNERS, PR-checklist).
 ### Toegevoegd
 - `.github/workflows/validate.yml` (nieuw): CI-gate op PR's en pushes naar `main` — JSON-syntaxis, `pages.json` tegen `pages.schema.json` (ajv, draft 2020-12), nav↔pages-invariant, tokens-drift, de 1-Live-regel (`count(live) ≤ 1`, frontmatter↔tabel-sync, hoofddomein niet actief bij `STANDBY`) en DNS-neutrale placeholders.
 - `scripts/validate-content.mjs` en `scripts/validate-governance.mjs` (nieuw): dependency-vrije validators die dezelfde checks lokaal en in CI draaien.
@@ -77,11 +105,15 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - `README.md`: aanlooproute toegevoegd (documentatie-index, klantkopie-start in 3 stappen, verwijzing naar branch protection).
 
 ### Sync-status naar varianten
-- [ ] Variant A (Edge / Astro)
-- [ ] Variant B (WordPress)
-- [ ] Variant C (Next.js / App)
+- [x] Variant A (Edge / Astro) — documentatie-sync (vastgelegd in Ronde 4, commit cfbdd83: CI/CODEOWNERS/PR-template zijn template-governance zonder variantimpact; variant-README's synchroon met Basis 0)
+- [x] Variant B (WordPress) — documentatie-sync (Ronde 4, commit cfbdd83; idem)
+- [x] Variant C (Next.js / App) — documentatie-sync (Ronde 4, commit cfbdd83; idem)
 
 ## [2026-11-28] - Ronde 4: open restpunten weggewerkt (neutraliteit, generator, debug-auth, definities)
+### auteur
+- funbedrukkingen (bouwer-agent, commits ade9178 + cfbdd83).
+### reden
+- Resterende audit-punten wegwerken: neutrale CODEOWNERS-placeholder, aantoonbaar synchroon `tokens.css`, debugweergave achter authenticatie, en een definitie van "synchroon met Basis 0".
 ### Gewijzigd
 - `.github/CODEOWNERS`: de ingevuld echte GitHub-handle (incl. TODO-comment) vervangen door de placeholder `@[GITHUB-TEAM-NAAM]` met invulinstructie — de template blijft neutraal (AGENTS.md regel 7: geen echte GitHub-gebruikers/teams in de template); sluit nu aan bij de claim in de ronde-3-entry en `README.md`.
 - `scripts/generate-tokens-css.mjs` (nieuw): dependency-vrije generator die `tokens.css` uit `tokens.json` genereert, met `--check`-modus (exit 1 bij drift) voor CI. `tokens.css` is na regeneratie byte-identiek — het "gegenereerde artefact" is nu aantoonbaar synchroon met de enige bron.
@@ -96,6 +128,8 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - De open vinkjes bij "Initiële setup" en "Ronde 3" betroffen template-governance zonder variantimpact; met bovenstaande documentatie-sync zijn de variant-README's synchroon met Basis 0. In de template is geen live-wissel gepland.
 
 ## [2026-11-28] - Ronde 5: Variant A reference-renderer met runtime-afdwinging van het publieke contract
+### auteur
+- funbedrukkingen (bouwer-agent, commit 91eb1cc).
 ### reden
 - De audit-synthese wees uit dat `visibility: internal`, de whitelist en de debug/noindex-regels tot dan alleen als proza/CI-check bestonden — er was geen applicatiecode die ze runtime afdwingt (varianten bevatten alleen README's).
 
@@ -110,10 +144,12 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 
 ### Sync-status naar varianten
 - [x] Variant A: reference-code + tests (bronwijziging in variant conform contract uit `basis-0/content/README.md`)
-- [ ] Variant B (WordPress) — nog geen code in template
-- [ ] Variant C (Next.js / App) — nog geen code in template
+- [x] Variant B (WordPress) — documentatie-sync (Ronde 4, commit cfbdd83); in de template bewust geen code in de variant-map, dus geen code-sync van toepassing — de sync-plicht voor B ontstaat pas in de klantkopie bij de eerste code-wijziging in Variant B (eigen entry + vinkje)
+- [x] Variant C (Next.js / App) — idem als Variant B (documentatie-sync Ronde 4, commit cfbdd83; code-sync pas in de klantkopie)
 
 ## [2026-11-28] - Ronde 6: Pages-overzichtspagina en afscherming interne bronbestanden
+### auteur
+- BENjamin Smit (projecteigenaar, commit 2165c17).
 ### reden
 - De GitHub Pages-omgeving publiceerde de volledige repo-root: interne bronbestanden (`basis-0/`), validators en variant-code waren publiek URL-bereikbaar, de site was niet `noindex` en de Pages-omgeving was nergens geregistreerd. Dit staat op gespannen voet met `AGENTS.md` (Stap 5 en regels 5-6) en `basis-0/content/README.md` (geen ruwe bron- of meta-JSON op publieke URL's; preview altijd `noindex, nofollow`).
 
@@ -133,6 +169,8 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Documentatie-sync (template-governance zonder variantimpact; geen codewijziging in `basis-0/` of varianten)
 
 ## [2026-11-28] - Ronde 7: agentrollen en taakvolgorde vastgelegd in AGENTS.md
+### auteur
+- BENjamin Smit (projecteigenaar, commit 6a98cd3).
 ### reden
 - De audit wees uit dat `AGENTS.md` lagen, content en DNS reguleert, maar niet wie bouwt, wie reviewt en wie merged. De vaste AI/LLM-rollen en taakvolgorde bestonden alleen buiten de repo; voor een template die door agents wordt gebruikt horen ze in de hoogste norm thuis.
 
@@ -151,6 +189,8 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` ongewijzigd)
 
 ## [2026-11-28] - Ronde 8: MIGRATION.md (migratie-recept bestaande site naar Basis 0)
+### auteur
+- BENjamin Smit (projecteigenaar, commits bf56d4d / acb71d7 / 9762367).
 ### reden
 - De 4-lagenstructuur had geen vast recept voor de omgekeerde richting: een bestaande site of systeem (WordPress, headless zoals Sanity, of een code-variant) overzetten naar Basis 0. Zonder recept dreigt ad-hoc reverse-engineering en directe variant-naar-variant-conversie, in strijd met de één-bron-regel.
 
@@ -168,6 +208,8 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` ongewijzigd)
 
 ## [2026-11-28] - Ronde 9: interactieve startchecklist (docs/checklist.html)
+### auteur
+- BENjamin Smit (projecteigenaar, commit 67289b6).
 ### reden
 - "Website beginnen" met de template vroeg om een praktische afvinklijst: wat is al geregeld, wat moet nog. De documentatiepagina beschrijft de route, maar biedt geen klikbare status per project.
 
@@ -196,3 +238,18 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 
 ### Sync-status naar varianten
 - [x] Documentatie-sync (template-governance zonder variantimpact; `basis-0/` ongewijzigd)
+
+## [2026-11-28] - Ronde 11: CHANGELOG- en STATUS-consistentie (issue #6)
+### auteur
+- Vibe (bouwer, ronde 11), in opdracht van de projecteigenaar via issue #6 (triage goedgekeurd; resterende MIDDEL-bevindingen van de Devin-audit).
+### reden
+- De CHANGELOG-entries voldeden niet alle aan het eigen conventie-blok (datum/auteur/reden), de Ronde 2-entry gebruikte verouderde `last_switch`-veldnamen, open sync-vinkjes konden een niet-bedoelde live-wissel blokkeren, en de `variants.a`-velden in `STATUS.md` stonden op `null` hoewel Ronde 5 Variant A had afgevinkt — waardoor de eigen definitie van "synchroon met Basis 0" niet klopte.
+### Gewijzigd
+- `CHANGELOG.md`: elke bestaande entry heeft nu een `### auteur` en `### reden` conform het conventie-blok bovenaan het bestand (auteur naar git-history van de bijbehorende commits).
+- `CHANGELOG.md` (Ronde 2-entry): `last_switch`-veldnamen `from`/`to` gecorrigeerd naar `from_variant`/`to_variant`, conform `STATUS.md`.
+- `CHANGELOG.md`: open sync-vinkjes bij "Initiële setup", "Ronde 3" en "Ronde 5" (B en C) afgevinkt met toelichting en verwijzing (documentatie-sync Ronde 4, commit cfbdd83; B/C in de template bewust zonder code, code-sync pas in de klantkopie). De checkboxsemantiek zelf is onverkort van kracht.
+- `STATUS.md`: `variants.a.basis0_commit` ingevuld met `cfbdd837e6eb47934b01dbf4fc5a19370cda91ac` (laatste basis-0-wijziging, Ronde 4 — Variant A-code gesynchroniseerd in Ronde 5, commit 91eb1cc), `variants.a.test_status` met de testuitslag (`pass 2026-11-28`, 19 tests, commit 91eb1cc), en `variants.a.deploy_commit` expliciet gemarkeerd als n.v.t. (in de template draait geen preview-deploy).
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact. `basis-0/content` en `basis-0/tokens` zijn niet aangeraakt; geen content- of tokens-wijziging. `node scripts/validate-content.mjs` en `node scripts/validate-governance.mjs` geslaagd.
+### Sync-status naar varianten
+- [x] Documentatie-sync (governance-fix zonder variantimpact; `basis-0/` ongewijzigd)
