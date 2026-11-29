@@ -406,3 +406,22 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Statisch / SSG) — documentatie-sync (labels in deze ronde hernoemd; variant-README synchroon in dezelfde PR)
 - [ ] Variant B (WordPress) — n.v.t. (standby; geen labelwijziging in deze ronde)
 - [x] Variant C (Next.js / Astro + headless CMS) — documentatie-sync (labels in deze ronde hernoemd; variant-README synchroon in dezelfde PR)
+## [2026-11-29] - Ronde 19: Variant A-map hernoemd naar `variant-a-static/`; laatste "Edge"-verwijzingen uit de lopende tekst
+### auteur
+- Vibe (regisseur/bouwer, ronde 19), in opdracht van de projecteigenaar (mapnaamwijziging + label-opschoning; geen functionele codewijzigingen).
+### reden
+- De mapnaam `variant-a-edge/` droeg het oude categorielabel nog mee. De map heet nu `variant-a-static/`, passend bij "Statisch / SSG (geen framework, geen server)" uit ronde 18. "Edge" blijft uitsluitend bestaan als hosting-notitie (Cloudflare Pages (Edge), Vercel Edge) en als Astro-term (edge-adapter), nooit als variant-aanduiding. Alle pad-verwijzingen (CI-workflow, docs, README's, code-comments) zijn synchroon meegewijzigd; "Edge-layout"-verwijzingen zijn nu "variant-A-layout".
+### Gewijzigd
+- Mapnaam `variant-a-edge/` → `variant-a-static/` (15 bestanden op nieuwe paden; oude paden in dezelfde PR verwijderd).
+- `.github/workflows/validate.yml`: test- en build-paden naar `variant-a-static/`.
+- `AGENTS.md` (sectie 1 + Stap 3), `README.md` (aanlooproute) en `docs/index.html` (variant-lijst + kaartkop): pad-verwijzingen naar `variant-a-static/`.
+- `scripts/generate-tokens-css.mjs` (comment + header-template) en het gegenereerde `basis-0/tokens/tokens.css` (header-regel): voorbeeldverwijzing naar `variant-a-static/src/theme.css`; `--check` groen.
+- `variant-a-static/README.md`: "Node/Edge-renderer" → "Node-renderer"; "geen Edge-layout erven" → "geen variant-A-layout erven"; hosting-regel "Cloudflare Pages (Edge)" behouden.
+- `variant-a-static/package.json` (name), `src/render.mjs` (regel 1), `src/server.mjs` (regel 1), `src/build.mjs` (comment), `src/theme.css` (comment), `test/build.test.mjs` (comment) en `test/server.test.mjs` (comments/testnamen): pad- en labelverwijzingen.
+- `variant-b-wordpress/README.md`: "erft géén Edge-layout" → "erft géén variant-A-layout".
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact; geen DNS-mutatie; geen nieuwe variant-letter. Variant-logica ongewijzigd: alleen comments, paden en documentatie; `STATUS.md`, `MIGRATION.md`, validators en workflow-stappen onaangeroerd. Publieke previews blijven vrij van bron-/debug-JSON. Alle CI-stappen lokaal in workflow-volgorde groen: validate-content, tokens `--check`, variant-a tests (49) + build, scripts tests (22), schema-validatie van pages.json (ajv draait in CI op GitHub), validate-governance.
+### Sync-status naar varianten
+- [x] Variant A (Statisch / SSG) — documentatie-sync (mapnaam + pad-verwijzingen in deze ronde doorgevoerd, in dezelfde PR)
+- [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
+- [x] Variant C (Next.js / Astro + headless CMS) — documentatie-sync (geen wijziging nodig; "Vercel Edge"/"edge-adapter" zijn toegestane hosting-/Astro-termen)
