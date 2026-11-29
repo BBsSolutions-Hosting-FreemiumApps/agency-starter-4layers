@@ -316,7 +316,7 @@ test('e2e validate-governance: live_variant=a zónder approved_by/approval_ref/r
     let s = read(d, 'STATUS.md');
     s = s.replace('live_variant: none', 'live_variant: a');
     s = s.replace(/^  a:\r?\n\s+status: standby/m, '  a:\n    status: live');
-    s = s.replace('| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `STANDBY`', '| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `LIVE`');
+    s = s.replace('| **Variant A** | Statisch / SSG (geen framework, geen server) | `STANDBY`', '| **Variant A** | Statisch / SSG (geen framework, geen server) | `LIVE`');
     write(d, 'STATUS.md', s);
   });
   try {
@@ -332,7 +332,7 @@ test('e2e validate-governance: live_variant=a zónder approved_by/approval_ref/r
     let s = read(d, 'STATUS.md');
     s = s.replace('live_variant: none', 'live_variant: a');
     s = s.replace(/^  a:\r?\n\s+status: standby/m, '  a:\n    status: LIVE'); // uppercase → genormaliseerd
-    s = s.replace('| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `STANDBY`', '| **Variant A** | Edge / Node-renderer (statisch, geen dependencies) | `LIVE`');
+    s = s.replace('| **Variant A** | Statisch / SSG (geen framework, geen server) | `STANDBY`', '| **Variant A** | Statisch / SSG (geen framework, geen server) | `LIVE`');
     s = s.replace('approved_by: null', 'approved_by: "Projecteigenaar"');
     s = s.replace('approval_ref: null', 'approval_ref: "PR #99"');
     s = s.replace('rollback_target: null', 'rollback_target: "a"');

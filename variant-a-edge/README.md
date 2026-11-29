@@ -1,4 +1,4 @@
-# Variant A: Edge / Node-renderer (statisch, geen dependencies)
+# Variant A: Statisch / SSG (geen framework, geen server)
 
 **Status:** `STANDBY` (tenzij anders vermeld in `STATUS.md`)
 
@@ -21,7 +21,8 @@ Deze variant is een statische, light-weight opzet: een **dependency-vrije Node/E
 - Geen ruwe bron-, meta- of debug-JSON in de zichtbare pagina. Debug-info (bijv. via `?debug=1`) alleen op staging (`noindex`, achter authenticatie), in een ingeklapt `<details>`-blok onderaan de pagina — nooit prominent, nooit op live; op de live-omgeving is debug volledig uit en wordt `?debug=1` genegeerd of geeft 404.
 
 ## Standaardopzet
-- **Framework:** geen — dependency-vrije Node ESM-renderer (`src/`); statische build naar `dist/` via `node src/build.mjs`
+- **Categorie:** Statisch / SSG — geen framework, geen server (geen client-side JS)
+- **Renderer:** dependency-vrije Node ESM-renderer (`src/`); statische build naar `dist/` via `node src/build.mjs`
 - **Stijlen:** `tokens.css` (`:root`-variabelen) + `theme.css` (thematische toepassing, geen hardcoded waarden); de build kopieert beide naar `dist/` en de server serveert `/tokens.css` + `/theme.css`
 - **Content:** Dynamisch gegenereerd uit `pages.json`
 - **Hosting:** Cloudflare Pages (Edge)

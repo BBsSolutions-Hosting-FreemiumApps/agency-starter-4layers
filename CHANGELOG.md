@@ -384,3 +384,25 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Edge / Node-renderer) — n.v.t. (alleen `docs/` aangepast; geen variantcode geraakt)
 - [x] Variant B (WordPress) — n.v.t. (standby, geen code)
 - [x] Variant C (Next.js / App) — n.v.t. (standby, geen code)
+## [2026-11-29] - Ronde 18: Variant A naar "Statisch / SSG", Variant C naar "Next.js / Astro + headless CMS" (C2 = Astro)
+### auteur
+- Vibe (regisseur/bouwer, ronde 18), in opdracht van de projecteigenaar (docs/labels-ronde: categorischnamen van Variant A en C hernoemen; geen functionele codewijzigingen).
+### reden
+- Het label "Edge / Node-renderer (statisch, geen dependencies)" beschreef de implementatie in plaats van de categorie. Variant A is per definitie statisch/SSG: geen framework, geen server; "Edge" blijft uitsluitend bestaan als hosting-notitie (bijv. Cloudflare Pages (Edge)), nooit in de categorischnaam. Variant C krijgt Astro als tweede implementatie naast Next.js: C1 = Next.js/App (Vercel Edge); C2 = Astro (static output of edge-adapter) + headless CMS / visuele editor (Sanity, Decap of Builder.io) die content via `basis-0/` aanlevert. Er komen geen A2/A21/A22-namen: A blijft één implementatie.
+### Gewijzigd
+- `AGENTS.md` sectie 1: Variant A-regel (regel 7) hernoemd naar "Statisch / SSG — geen framework, geen server" inclusief hosting-notitie; Variant C-regel (regel 9) hernoemd naar "Next.js / Astro + headless CMS — visual builder" met C1/C2-uitwerking.
+- `STATUS.md`: uitsluitend de tabelregels van Variant A (regel 50) en Variant C (regel 52) gewijzigd; frontmatter byte-identiek (`live_variant: none`, variants a/b/c ongewijzigd).
+- `README.md` regel 3: variantlijst nu "(Statisch/SSG, WordPress/CrocoBuilder, Next.js/Astro + headless CMS)".
+- `docs/index.html`: tagline, varianttabel (A- en C-rij) en variant-secties (kaartkoppen en C1/C2-bullets) op de nieuwe labels.
+- `docs/checklist.html` regel 111: Fase 4-variantkeuze nu "C (Next.js / Astro + headless CMS)".
+- `variant-a-edge/README.md`: titel + Standaardopzet op "Statisch / SSG"; hosting-regel behouden als "Cloudflare Pages (Edge)".
+- `variant-a-edge/package.json` (description-veld) en `variant-a-edge/src/theme.css` (headercomment): label "Statisch / SSG"; geen functionele codewijziging.
+- `variant-c-app/README.md`: titel, Overzicht en Standaardopzet met C1/C2.
+- `basis-0/tokens/tokens.json` (het description-veld in het `meta`-blok): zonder "Edge/Node-renderer", nu "statisch/SSG" en "Next.js/Astro + headless CMS"; de `tokens.css`-header is statische tekst (geen regeneratie nodig; `--check` groen).
+- `scripts/test/validators.test.mjs`: de twee STATUS-tabel-fixturestrings (regels 319 en 335) meegewijzigd naar de nieuwe rij-tekst, anders falen de script-tests.
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact; geen DNS-mutatie; geen nieuwe variant-letter (geen "D", geen A2/A21/A22); mapnamen ongewijzigd (CI-paden stabiel). Alleen documentatie/labels: geen logica-wijzigingen in `variant-a-edge/src/`, geen validators of workflow geraakt. Publieke previews blijven vrij van bron-/debug-JSON. Alle CI-stappen lokaal in workflow-volgorde groen: validate-content, tokens `--check`, variant-a tests (49) + build, scripts tests (22), schema-validatie van pages.json (ajv draait in CI op GitHub), validate-governance.
+### Sync-status naar varianten
+- [x] Variant A (Statisch / SSG) — documentatie-sync (labels in deze ronde hernoemd; variant-README synchroon in dezelfde PR)
+- [ ] Variant B (WordPress) — n.v.t. (standby; geen labelwijziging in deze ronde)
+- [x] Variant C (Next.js / Astro + headless CMS) — documentatie-sync (labels in deze ronde hernoemd; variant-README synchroon in dezelfde PR)
