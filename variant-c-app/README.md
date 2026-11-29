@@ -1,9 +1,9 @@
-# Variant C: Next.js / Astro + headless CMS (visual builder)
+# Variant C: Framework (Next.js / Astro + headless CMS)
 
 **Status:** `STANDBY` (tenzij anders vermeld in `STATUS.md`)
 
 ## Overzicht
-Deze variant combineert een app-renderer met een headless CMS: **C1 = Next.js/App (Vercel Edge)** en **C2 = Astro (static output of edge-adapter) + headless CMS / visuele editor (Sanity, Decap of Builder.io)** die content via `basis-0/` aanlevert. De opmaak en content zijn gekoppeld aan de centrale bron in `basis-0/`.
+Deze variant combineert een framework-renderer met een headless CMS: **C1 = Next.js/App (Vercel Edge)** en **C2 = Astro (static output of edge-adapter) + headless CMS / visuele editor (Sanity, Decap of Builder.io)** die content via `basis-0/` aanlevert. De opmaak en content zijn gekoppeld aan de centrale bron in `basis-0/`.
 
 ## Gebruikte bronnen uit Basis 0
 - **Tokens:** `basis-0/tokens/tokens.json` (enige bron) → `tokens.css` (gegenereerd artefact — regenereer met `node scripts/generate-tokens-css.mjs`, niet direct bewerken) of een framework-compatibele vertaling (bijv. via `globals.css` of een design-system module).
