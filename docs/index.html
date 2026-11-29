@@ -9,10 +9,13 @@
   <!--
     Onderdeel van de GitHub Pages-site (Pages-source: main /docs) — samen met
     checklist.html de enige gepubliceerde content van de repository.
-    Documentatiepagina (geen variant-render): stijgt bewust zelfstandig, zonder koppeling
+    Documentatiepagina (geen variant-render): staat bewust zelfstandig, zonder koppeling
     naar basis-0/tokens/tokens.css, zodat er geen publiek pad naar de bronmap ontstaat.
     NB klantkopie: vervang de org/repo-placeholders ([org]/[repo]) in alle
     github.com-verwijzingen hieronder door de eigen GitHub-org en -repo.
+    De github.com-placeholders worden op de gepubliceerde Pages-site client-side
+    opgelost door het resolutie-script onderaan deze pagina (alleen actief op *.github.io);
+    in de klantkopie is de plaatsingsstap hierboven leidend en is het script een no-op.
     De repository is privé: de github.com-links werken alleen voor teamleden met
     repo-toegang — dit beleid staat zichtbaar vermeld op de pagina (zie AGENTS.md, Stap 5).
   -->
@@ -185,5 +188,23 @@
       <p>Deze pagina en <a href="checklist.html"><code>checklist.html</code></a> zijn de enige gepubliceerde content van deze repository op GitHub Pages; beide staan op <code>noindex, nofollow</code>. Bron van waarheid is de repository zelf: <a href="https://github.com/[org]/[repo]">agency-starter-4layers op GitHub</a> (privé — de link werkt alleen voor teamleden met repo-toegang). De actuele LIVE/STANDBY-stand staat altijd in <code>STATUS.md</code>.</p>
     </div>
   </footer>
+  <script>
+    // Placeholder-resolutie (alleen docs/, geen variant-render): op de GitHub Pages-site
+    // (*.github.io/<repo>) worden de [org]/[repo]-placeholders in de hrefs op deze pagina
+    // vervangen door de werkelijke org en repo uit de URL. De template blijft daarmee
+    // neutraal (AGENTS.md, sectie 3, regel 7); in een klantkopie vult Fase 1 de placeholders
+    // al in en is dit script een no-op. Lokaal (file://) of op een andere host verandert er niets.
+    (function () {
+      var host = window.location.hostname;
+      if (!/\.github\.io$/.test(host)) { return; }
+      var org = host.slice(0, -".github.io".length);
+      var repo = decodeURIComponent((window.location.pathname.split("/")[1] || "").trim());
+      if (!org || !repo) { return; }
+      var links = document.querySelectorAll('a[href*="[org]/[repo]"]');
+      for (var i = 0; i < links.length; i = i + 1) {
+        links[i].href = links[i].getAttribute("href").replace("[org]/[repo]", org + "/" + repo);
+      }
+    })();
+  </script>
 </body>
 </html>

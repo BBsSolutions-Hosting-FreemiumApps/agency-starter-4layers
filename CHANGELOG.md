@@ -368,3 +368,18 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Edge / Node-renderer) — documentatie-sync in deze PR (alleen docs/; geen code geraakt)
 - [x] Variant B (WordPress) — documentatie-sync (README-taalfout)
 - [x] Variant C (Next.js / App) — documentatie-sync (README-taalfout)
+## [2026-11-29] - Ronde 17: vervolglinks op de eigen Pages-site hersteld (issue #18)
+### auteur
+- Vibe (bouwer, ronde 17), in opdracht van de projecteigenaar via issue #18 (alle github.com-vervolglinks op de gepubliceerde template-Pages-site 404-en sinds de placeholder-conversie uit Ronde 15).
+### reden
+- Sinds Ronde 15 verwijzen álle github.com-vervolglinks in `docs/index.html` naar `github.com/[org]/[repo]/...` — op de gepubliceerde template-Pages-site een gegarandeerde 404. De links moeten op de eigen Pages-site weer naar de juiste bestanden en mappen verwijzen, zónder de neutraliteitsregel (AGENTS.md sectie 3, regel 7) te breken en zónder de klantkopie-aanlooproute te veranderen.
+### Toegevoegd
+- `docs/index.html`: client-side placeholder-resolutie (inline, dependency-vrij — `docs/checklist.html` gebruikt al inline JS) — op `*.github.io`-project-Pages worden de `[org]/[repo]`-placeholders in de hrefs vervangen door de org (uit de hostname) en de repo (uit het eerste padsegment). Lokaal (`file://`) en op andere hosts blijven de hrefs ongewijzigd; in een klantkopie waarin Fase 1 de placeholders invult, is het script een no-op. Ingreep beperkt tot `docs/`: geen variantcode, geen validator-raakvlak (geen enkele validator heeft naalden op deze hrefs).
+### Gewijzigd
+- `docs/index.html`: commentblok aangevuld met de resolutie-regel; taalfout "stijgt bewust zelfstandig" → "staat bewust zelfstandig" (restant uit de Ronde-16-sweep).
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; de 1-Live-regel is intact; geen DNS-mutatie. Alleen `docs/` en deze changelog gewijzigd — `basis-0/content`, variantcode en `AGENTS.md` zijn onaangetast. `scripts/validate-content.mjs` en `scripts/validate-governance.mjs` hebben geen naalden op `docs/index.html`, dus de CI-gate blijft onaangetast.
+### Sync-status naar varianten
+- [x] Variant A (Edge / Node-renderer) — n.v.t. (alleen `docs/` aangepast; geen variantcode geraakt)
+- [x] Variant B (WordPress) — n.v.t. (standby, geen code)
+- [x] Variant C (Next.js / App) — n.v.t. (standby, geen code)
