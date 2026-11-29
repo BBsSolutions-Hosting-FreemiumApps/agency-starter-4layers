@@ -8,7 +8,7 @@
 //
 // Het gegenereerde artefact bevat UITSLUITEND :root-variabelen. Thematische toepassing
 // (selectoren die var(--...) aanwenden) hoort bij de variant, niet bij de gedeelde bron:
-// Variant A houdt die in variant-a-edge/src/theme.css, zodat Variant B/C geen Edge-layout erven.
+// Variant A houdt die in variant-a-static/src/theme.css, zodat Variant B/C geen variant-A-layout erven.
 //
 // Gebruik:
 //   node scripts/generate-tokens-css.mjs          schrijf tokens.css opnieuw
@@ -52,7 +52,7 @@ export function renderTokensCss(tokens, eol = '\n') {
     ' * basis-0/tokens/tokens.json (enige bron) en genereer/synchroniseer',
     ' * dit bestand daarna opnieuw; sync vervolgens gericht naar de actieve variant.',
     ' * Dit bestand bevat UITSLUITEND :root-variabelen — thematische toepassing',
-    ' * (selectoren met var(--...)) hoort bij de variant (bijv. variant-a-edge/src/theme.css).',
+    ' * (selectoren met var(--...)) hoort bij de variant (bijv. variant-a-static/src/theme.css).',
     ' */',
     '',
     ':root {',
