@@ -6,7 +6,7 @@ Werk bij elk project volgens onderstaande vaste structuur en synchronisatieregel
 - **Basis 0 (Bron — Nooit direct live):** Centrale ontwerp- en contentbron (Figma-tokens in `tokens.json` — de enige bewerkbare bron; `tokens.css` wordt hieruit gegenereerd — kernteksten en renderregels in `content/README.md`, structuur en `STATUS.md`).
 - **Variant A (Statisch / SSG — geen framework, geen server):** Statische output zonder client-side JS; in deze template geïmplementeerd als dependency-vrije Node-renderer (`variant-a-static/src/`, pure ESM — geen framework). Hosting: elke static host, bijv. Cloudflare Pages (Edge).
 - **Variant B (CMS):** WordPress (CrocoBuilder of Elementor + Crocoblock).
-- **Variant C (Next.js / Astro + headless CMS — visual builder):** C1 = Next.js/App (Vercel Edge); C2 = Astro (static output of edge-adapter) + headless CMS / visuele editor (Sanity, Decap of Builder.io) die content via `basis-0/` aanlevert.
+- **Variant C (Framework — Next.js / Astro + headless CMS):** C1 = Next.js/App (Vercel Edge); C2 = Astro (static output of edge-adapter) + headless CMS / visuele editor (Sanity, Decap of Builder.io) die content via `basis-0/` aanlevert.
 
 **Live-regel (harde regel):** Er is altijd **maximaal één** variant (A, B of C) `LIVE` op het live hoofddomein — nooit twee tegelijk. De overige varianten draaien uitsluitend op staging/preview-omgevingen of branches en staan op `STANDBY`. Bij een wissel geldt altijd de canonieke volgorde (status vóór DNS): werk eerst `STATUS.md` bij in één statuscommit — de oude `LIVE`-variant op `STANDBY` én de nieuwe variant op `LIVE`, atomair — en muteer pas daarna de DNS/routing.
 

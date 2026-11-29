@@ -49,7 +49,7 @@ De YAML-frontmatter bovenaan is de **machine-leesbare bron** van de status; de t
 | **Basis 0** | Figma + Tokens + Content | `BRON` | `/basis-0/` (intern) |
 | **Variant A** | Statisch / SSG (geen framework, geen server) | `STANDBY` | `https://a.klantnaam.example` (staging/preview-placeholder) |
 | **Variant B** | WordPress + CrocoBuilder | `STANDBY` | `https://staging.klantnaam.example` (staging-placeholder — het hoofddomein is bestemming, geen actieve status) |
-| **Variant C** | Next.js / Astro + headless CMS | `STANDBY` | `https://c.klantnaam.example` (staging/preview-placeholder) |
+| **Variant C** | Framework (Next.js / Astro) | `STANDBY` | `https://c.klantnaam.example` (staging/preview-placeholder) |
 
 ## Kort wissel-overzicht (maximaal 1 variant LIVE — status altijd vóór DNS)
 1. Controleer of de doelvariant synchroon loopt met `basis-0/` en `CHANGELOG.md`: `synchroon` = `variants.<id>.basis0_commit` is ingevuld en gelijk aan de commit van de doorgevoerde basis-0-wijziging, én er staat geen open sync-vinkje (`[ ]`) voor die variant in `CHANGELOG.md`.

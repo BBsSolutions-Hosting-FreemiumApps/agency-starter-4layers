@@ -425,3 +425,22 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Statisch / SSG) — documentatie-sync (mapnaam + pad-verwijzingen in deze ronde doorgevoerd, in dezelfde PR)
 - [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
 - [x] Variant C (Next.js / Astro + headless CMS) — documentatie-sync (geen wijziging nodig; "Vercel Edge"/"edge-adapter" zijn toegestane hosting-/Astro-termen)
+## [2026-11-29] - Ronde 20: Variant C-categorienaam korter: "Framework" (uitwerking Next.js / Astro + headless CMS ongewijzigd)
+### auteur
+- Vibe (regisseur/bouwer, ronde 20), in opdracht van de projecteigenaar (label inkorten; geen functionele codewijziging).
+### reden
+- Het C-label "Next.js / Astro + headless CMS — visual builder" noemde implementaties in plaats van de categorie en was het langste van de drie. De categorienaam is nu "Framework": A = geen framework (statisch/SSG), B = gekoppeld CMS (WordPress), C = framework + headless CMS. De C1/C2-uitwerking (C1 Next.js/App, C2 Astro + headless CMS/visuele editor) staat ongewijzigd in de detailtekst; de "visual builder"-vermelding valt samen met de bestaande "visuele editor"-uitwerking. Mapnaam `variant-c-app/` is bewust ongewijzigd.
+### Gewijzigd
+- `AGENTS.md` sectie 1: C-regel nu "**Variant C (Framework — Next.js / Astro + headless CMS)**".
+- `README.md` regel 3 en `docs/index.html`-tagline: variantlijst nu "(Statisch/SSG, WordPress/CrocoBuilder, Framework)".
+- `STATUS.md` tabelrij C en `docs/index.html`-tabelrij: stackcel nu "Framework (Next.js / Astro)"; frontmatter byte-identiek (geen status/URL-wijziging).
+- `docs/index.html` C-kaartkop: "variant-c-app/ — Framework (STANDBY)".
+- `docs/checklist.html` Fase 4: "C (Framework)".
+- `variant-c-app/README.md`: titel "Variant C: Framework (Next.js / Astro + headless CMS)"; overzicht nu "framework-renderer" i.p.v. "app-renderer".
+- `basis-0/tokens/tokens.json` (meta description): "..., WordPress en Framework)". `tokens.css` ongewijzigd (header is statische tekst; `--check` groen).
+### Governance-check
+- Geen live-wissel: `live_variant: none` ongewijzigd; 1-Live-regel intact; geen DNS-mutatie. Geen codewijzigingen: validators, workflow, variant-logica en STATUS-frontmatter onaangeroerd; scripts/test-fixtures raken dit label niet (0 verwijzingen, gecontroleerd). Publieke previews blijven vrij van bron-/debug-JSON. Nieuwe labeltekst tegen de domein-scan van validate-governance gecheckt (0 flags). CI draait volledig op de PR: validate-content, tokens `--check`, variant-a tests + build, scripts tests, ajv-schema, validate-governance.
+### Sync-status naar varianten
+- [ ] Variant A (Statisch / SSG) — n.v.t. (standby; geen wijziging in deze ronde)
+- [ ] Variant B (WordPress) — n.v.t. (standby; geen wijziging in deze ronde)
+- [x] Variant C (Framework — Next.js / Astro + headless CMS) — documentatie-sync (labelwijziging in dezelfde PR)
