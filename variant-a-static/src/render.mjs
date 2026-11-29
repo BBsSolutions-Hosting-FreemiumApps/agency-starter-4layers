@@ -1,4 +1,4 @@
-// Renderer voor Variant A (statisch/edge, geen client-side JS).
+// Renderer voor Variant A (statisch/SSG, geen client-side JS).
 // Rendert UITSLUITEND de publieke whitelist (navigation, cta, pages) uit basis-0/content/pages.json
 // en draait de guard vóór elke output — interne keys kunnen nooit meekomen.
 import { toPublicDto } from './allowlist.mjs';

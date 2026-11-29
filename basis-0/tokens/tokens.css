@@ -4,7 +4,7 @@
  * basis-0/tokens/tokens.json (enige bron) en genereer/synchroniseer
  * dit bestand daarna opnieuw; sync vervolgens gericht naar de actieve variant.
  * Dit bestand bevat UITSLUITEND :root-variabelen — thematische toepassing
- * (selectoren met var(--...)) hoort bij de variant (bijv. variant-a-edge/src/theme.css).
+ * (selectoren met var(--...)) hoort bij de variant (bijv. variant-a-static/src/theme.css).
  */
 
 :root {

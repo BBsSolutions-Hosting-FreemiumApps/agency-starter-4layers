@@ -35,7 +35,7 @@ test('build genereert per pagina index.html met noindex meta, plus _headers en t
     assert.ok(existsSync(join(out, 'theme.css')), 'theme.css ontbreekt in dist');
 
     // Het GEDEELDE artefact (tokens.css) bevat uitsluitend :root-variabelen — geen selectoren,
-    // zodat Variant B/C geen Edge-layout erven. De thematische toepassing staat in theme.css.
+    // zodat Variant B/C geen variant-A-layout erven. De thematische toepassing staat in theme.css.
     const css = readFileSync(join(out, 'tokens.css'), 'utf8');
     assert.ok(css.includes(':root') && css.includes('--color-primary:'), 'tokens.css bevat geen :root-variabelen');
     assert.ok(!/^[a-z.]+\s*\{/m.test(css.replace(/:root\s*\{/, '')), 'tokens.css bevat selectoren buiten :root');

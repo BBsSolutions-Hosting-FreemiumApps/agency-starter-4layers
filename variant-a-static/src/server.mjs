@@ -1,4 +1,4 @@
-// Edge-style request handler voor Variant A.
+// Statische request handler voor Variant A.
 // - Elke non-production response krijgt X-Robots-Tag: noindex, nofollow (staging/preview).
 // - Staging/preview kan achter HTTP basic auth (STAGING_USER/STAGING_PASS). Auth is ALLEEN
 //   actief als BEIDE zijn gezet; een lege/ontbrekende STAGING_PASS is ongeldig → fail-closed:

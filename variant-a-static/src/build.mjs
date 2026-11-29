@@ -38,7 +38,7 @@ export function assertSafeSlug(slug) {
 
 // Valideert de output-root vóórdat er ook maar iets wordt gewist:
 //   1. nooit de repo zelf of een pad dáárboven (bijv. `--out .` / `--out ..` / `--out /`);
-//   2. binnen de repo is alléén de dist-root (variant-a-edge/dist) een geldige output-map —
+//   2. binnen de repo is alléén de dist-root (variant-a-static/dist) een geldige output-map —
 //      src/, test/, .git/, basis-0/ e.d. zijn hard geweigerd;
 //   3. een meegegeven bronbestand (sourcePath) mag evenmin onder de output-map liggen.
 export function assertSafeOutDir(outDir, src = sourcePath) {

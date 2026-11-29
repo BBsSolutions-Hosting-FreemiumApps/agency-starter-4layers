@@ -4,7 +4,7 @@ Werk bij elk project volgens onderstaande vaste structuur en synchronisatieregel
 
 ## 1. Projectstructuur (4 lagen, maximaal 1 live)
 - **Basis 0 (Bron — Nooit direct live):** Centrale ontwerp- en contentbron (Figma-tokens in `tokens.json` — de enige bewerkbare bron; `tokens.css` wordt hieruit gegenereerd — kernteksten en renderregels in `content/README.md`, structuur en `STATUS.md`).
-- **Variant A (Statisch / SSG — geen framework, geen server):** Statische output zonder client-side JS; in deze template geïmplementeerd als dependency-vrije Node-renderer (`variant-a-edge/src/`, pure ESM — geen framework). Hosting: elke static host, bijv. Cloudflare Pages (Edge).
+- **Variant A (Statisch / SSG — geen framework, geen server):** Statische output zonder client-side JS; in deze template geïmplementeerd als dependency-vrije Node-renderer (`variant-a-static/src/`, pure ESM — geen framework). Hosting: elke static host, bijv. Cloudflare Pages (Edge).
 - **Variant B (CMS):** WordPress (CrocoBuilder of Elementor + Crocoblock).
 - **Variant C (Next.js / Astro + headless CMS — visual builder):** C1 = Next.js/App (Vercel Edge); C2 = Astro (static output of edge-adapter) + headless CMS / visuele editor (Sanity, Decap of Builder.io) die content via `basis-0/` aanlevert.
 
@@ -26,7 +26,7 @@ Lees vóór elke wijziging welke variant momenteel `LIVE` is en welke op `STANDB
 - Voeg één entry toe aan `CHANGELOG.md` met datum, wat er is gewijzigd en waarom — plus auteur en de sync-checkboxes per variant (zie de conventies bovenaan `CHANGELOG.md`).
 
 ### Stap 3: Synchroniseer gericht naar de gevraagde variant(en)
-- **Code-varianten (A en C):** Werk `tokens.json` bij (enige bron — regenereer `tokens.css` daarna met `node scripts/generate-tokens-css.mjs`; CI controleert de sync met `--check`) en gedeelde componenten in de bijbehorende map (`variant-a-edge/`, `variant-c-app/`) of Git-branch (`variant-a`, `variant-c`). Houd HTML semantisch en CSS gebaseerd op gedeelde variabelen. **Map vs. branch:** in deze template leven de varianten als mappen in deze repo (`variant-a-edge/`, `variant-c-app/`); in de klantkopie mogen varianten A en C ook als aparte branches (`variant-a`, `variant-c`) worden bijgehouden — `STATUS.md` en `CHANGELOG.md` op `main` blijven daarbij de enige gezaghebbende bron.
+- **Code-varianten (A en C):** Werk `tokens.json` bij (enige bron — regenereer `tokens.css` daarna met `node scripts/generate-tokens-css.mjs`; CI controleert de sync met `--check`) en gedeelde componenten in de bijbehorende map (`variant-a-static/`, `variant-c-app/`) of Git-branch (`variant-a`, `variant-c`). Houd HTML semantisch en CSS gebaseerd op gedeelde variabelen. **Map vs. branch:** in deze template leven de varianten als mappen in deze repo (`variant-a-static/`, `variant-c-app/`); in de klantkopie mogen varianten A en C ook als aparte branches (`variant-a`, `variant-c`) worden bijgehouden — `STATUS.md` en `CHANGELOG.md` op `main` blijven daarbij de enige gezaghebbende bron.
 - **WordPress-variant (B):** Pas alleen de betrokken globale stijlen, templates of secties aan op staging/kopie (via CrocoBuilder / Elementor / MCP-workflow met goedkeuring vooraf). Bouw nooit onnodig de hele site opnieuw op.
 
 ### Stap 4: Test op staging vóór live-wissel

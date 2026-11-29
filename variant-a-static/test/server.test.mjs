@@ -168,8 +168,8 @@ test('/tokens.css passeert de leak-guard; een CSS met een interne veldwaarde →
   }
 });
 
-// --- Ronde 15: /theme.css-route (variant-eigen thematische CSS uit variant-a-edge/src) ---
-test('productie: /theme.css → 200 text/css met exact de inhoud van variant-a-edge/src/theme.css', async () => {
+// --- Ronde 15: /theme.css-route (variant-eigen thematische CSS uit variant-a-static/src) ---
+test('productie: /theme.css → 200 text/css met exact de inhoud van variant-a-static/src/theme.css', async () => {
   const res = await call('/theme.css', PROD);
   assert.equal(res.status, 200);
   assert.match(res.headers.get('content-type'), /^text\/css/);

@@ -37,8 +37,8 @@ jobs:
 
       - name: Variant A — reference-renderer tests (allowlist/guard/debug/noindex) + build-smoke
         run: |
-          node --test "variant-a-edge/test/*.test.mjs"
-          node variant-a-edge/src/build.mjs
+          node --test "variant-a-static/test/*.test.mjs"
+          node variant-a-static/src/build.mjs
 
       - name: Scripts — validator- en generator-tests (incl. e2e-fixtures)
         run: node --test "scripts/test/*.test.mjs"
