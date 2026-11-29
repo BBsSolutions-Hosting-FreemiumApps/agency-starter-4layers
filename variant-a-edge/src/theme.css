@@ -1,4 +1,4 @@
-/* Variant A (Edge / Node-renderer) — thematische toepassing van de Basis 0-tokens.
+/* Variant A (Statisch / SSG) — thematische toepassing van de Basis 0-tokens.
  *
  * Dit bestand is variant-eigen: het gedeelde basis-0/tokens/tokens.css bevat uitsluitend
  * :root-variabelen (gegenereerd uit tokens.json), zodat Variant B/C geen Edge-layout erven.

@@ -1,6 +1,6 @@
 # agency-starter-4layers
 
-Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (Edge/Node-renderer, WordPress/CrocoBuilder, Next.js/App) — altijd maximaal 1 variant live.
+Agency starter-template met Basis 0 (Figma tokens &amp; content) + 3 varianten (Statisch/SSG, WordPress/CrocoBuilder, Next.js/Astro + headless CMS) — altijd maximaal 1 variant live.
 
 ## Aanlooproute
 - `AGENTS.md` — vaste workflow- en governanceregels; lees dit eerst (inclusief het goedkeurings- en rollbackpad én de vaste agentrollen en taakvolgorde, sectie 5).
