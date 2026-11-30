@@ -444,3 +444,17 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [ ] Variant A (Statisch / SSG) — n.v.t. (standby; geen wijziging in deze ronde)
 - [ ] Variant B (WordPress) — n.v.t. (standby; geen wijziging in deze ronde)
 - [x] Variant C (Framework — Next.js / Astro + headless CMS) — documentatie-sync (labelwijziging in dezelfde PR)
+## [2026-11-30] - Ronde 21: AGENTS.md — Hugo als alternatieve Variant A-implementatie en React+Vite als C3 (uitsluitend op expliciete vraag)
+### auteur
+- Vibe (regisseur/bouwer, ronde 21), in opdracht van de projecteigenaar (GitHub API; issue #23).
+### reden
+- Voorbereiding op klantvragen: Hugo (SSG in Go) vastgelegd als alternatieve statische implementatie binnen Variant A en React + Vite als lichtere C-implementatie naast Next.js, beide uitsluitend bij expliciete klanteis; daarnaast de Remix/React Router-afweging vastgelegd.
+### Gewijzigd
+- `AGENTS.md` sectie 1, Variant A: Hugo toegevoegd als alternatieve implementatie bij expliciete klanteis; de dependency-vrije Node-renderer blijft de standaard; Hugo valt onder de bestaande A-regels (Basis 0-sync, `CHANGELOG.md`-plicht, maximaal één live).
+- `AGENTS.md` sectie 1, Variant C: C3 = React + Vite (SPA, geen SSR) toegevoegd — uitsluitend op expliciete vraag en uitsluitend voor interactieve tools zonder SEO-behoefte (boekingsoverzicht, kanban, intern dashboard); Variant A blijft de standaard voor SEO-gevoelige sites. Remix-afweging vastgelegd: Remix is opgegaan in React Router (v7+); keuze tussen C1 (Next.js) en C3 (React + Vite).
+### Governance-check
+- Geen live-wissel (`live_variant: none` ongewijzigd), geen DNS-mutatie, geen codewijziging: validators, workflow, variant-logica en `STATUS.md` onaangeroerd; `tokens.json`/`tokens.css`, `pages.json` en variant-mappen ongewijzigd. Publieke previews blijven vrij van bron-/debug-JSON. Nieuwe labelteksten (Hugo, React + Vite, React Router) bevatten geen resolverende domeinen (domein-scan validate-governance: 0 flags verwacht). CI draait volledig op de PR.
+### Sync-status naar varianten
+- [x] Variant A (Statisch / SSG) — documentatie-sync (Hugo als alternatieve A-implementatie vastgelegd in dezelfde PR; geen codegewijziging)
+- [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
+- [x] Variant C (Framework — Next.js / Astro + headless CMS) — documentatie-sync (C3 React+Vite vastgelegd in dezelfde PR; geen codegewijziging)
