@@ -444,6 +444,7 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [ ] Variant A (Statisch / SSG) — n.v.t. (standby; geen wijziging in deze ronde)
 - [ ] Variant B (WordPress) — n.v.t. (standby; geen wijziging in deze ronde)
 - [x] Variant C (Framework — Next.js / Astro + headless CMS) — documentatie-sync (labelwijziging in dezelfde PR)
+
 ## [2026-11-30] - Ronde 21: AGENTS.md — Hugo als alternatieve Variant A-implementatie en React+Vite als C3 (uitsluitend op expliciete vraag)
 ### auteur
 - Vibe (regisseur/bouwer, ronde 21), in opdracht van de projecteigenaar (GitHub API; issue #23).
