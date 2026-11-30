@@ -459,3 +459,15 @@ Alle structurele, visuele en tekstuele wijzigingen worden eerst in `basis-0/` do
 - [x] Variant A (Statisch / SSG) — documentatie-sync (Hugo als alternatieve A-implementatie vastgelegd in dezelfde PR; geen codegewijziging)
 - [ ] Variant B (WordPress) — n.v.t. (standby; geen basis-0-sync deze ronde)
 - [x] Variant C (Framework — Next.js / Astro + headless CMS) — documentatie-sync (C3 React+Vite vastgelegd in dezelfde PR; geen codegewijziging)
+
+## [2026-11-30] - Ronde 22: CMS-beleid in AGENTS.md: vaste CMS-rolgroep en opportunische routes (issue #25)
+### auteur
+- Vibe (regisseur) - opdracht van Ben TurnOK (projecteigenaar).
+### reden
+- De CMS-keuzes uit de evaluaties van 30-11-2026 vastleggen als norm voor alle agents: vaste rolgroep Pages CMS, Sveltia CMS, Front Matter en Keystatic; database-backed CMS'en (Ghost, Strapi, Directus) en de opportunische routes (Grav, Laravel: PagibleAI/Statamic) expliciet beperkt tot expliciete klantvraag.
+### Toegevoegd
+- `AGENTS.md` sectie 1: paragraaf **CMS-beleid (vaste rolgroep)** direct na het Pages CMS-blok. Geen code, tokens of `STATUS.md` gewijzigd; geen live-wissel; `live_variant` blijft `none`.
+### Sync-status naar varianten
+- [x] Variant A (Statisch / SSG) - documentatie-sync (CMS-beleid vastgelegd in dezelfde PR; geen codegewijziging)
+- [ ] Variant B (WordPress) - n.v.t. (standby; geen basis-0-sync deze ronde)
+- [x] Variant C (Framework - Next.js / Astro + headless CMS) - documentatie-sync (Keystatic genoemd als editor-optie; geen codegewijziging)
